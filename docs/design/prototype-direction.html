@@ -1,6 +1,7 @@
 <!doctype html>
 <!-- PROTOTYPE, throwaway. Design directions for the "Prototype: design direction" ticket (#17). Not production.
      Three looks for the home and Projects pages, switchable via ?v=A|B|C and ?page=home|projects.
+     F's Webinars section is the #18 list: Prismic fields, sold-out state, past ones hidden by a date check; the "No webinars" switch hides the section and its menu link.
      F is the Firm's pick (replaces D and E): D's layout on B's light ground; projects are A's large photos with a short description, no detail pages.
      Uses the real tokens (logo/tokens/tokens.css) and Lockup SVGs. Photos are tinted placeholders; aspect ratio and placement are the point. -->
 <html lang="en">
@@ -96,6 +97,23 @@
   .vB .thumb-s { display:none; }
   @media (max-width:859px) { .vB .pv .preview { display:none; } .vB .thumb-s { display:table-cell; width:72px; } .vB td.thumb-s .ph { --r:4/3; width:64px; } }
 
+  /* F Webinars list (#18): one row per upcoming Webinar; stacks on phones */
+  .vB .wl { list-style:none; margin:0; padding:0; }
+  .vB .wi { display:grid; gap:2px 24px; padding:16px 0; border-bottom:1px solid var(--color-border);
+            grid-template-columns:1fr auto; grid-template-areas:"when act" "what what" "meta meta"; align-items:baseline; }
+  .vB .wi:first-child { padding-top:0; } .vB .wi:last-child { border-bottom:0; }
+  .vB .wi .when { grid-area:when; font-size:var(--text-small); } .vB .wi .when b { font-weight:var(--weight-semibold); color:var(--color-text); }
+  .vB .wi .what { grid-area:what; padding-top:4px; } .vB .wi h3 { font-size:var(--text-h4); }
+  .vB .wi .meta { grid-area:meta; font-size:var(--text-small); padding-top:6px; }
+  .vB .wi .act { grid-area:act; font-size:var(--text-small); text-align:right; white-space:nowrap; }
+  .vB .wi .sold { border:1px solid var(--color-border-strong); padding:2px 10px; color:var(--color-text-muted); }
+  .vB .wi.is-sold h3 { color:var(--color-text-muted); }
+  @media (min-width:860px) {
+    .vB .wi { grid-template-columns:150px 1fr auto 190px; grid-template-areas:"when what meta act"; }
+    .vB .wi .when, .vB .wi .meta { padding-top:6px; } .vB .wi .what { padding-top:0; }
+    .vB .wi .when span { display:block; }
+  }
+
   /* ---------- C. Constructed: dark ground, geometric blocks echo the Mark ---------- */
   .vC header { display:flex; justify-content:space-between; align-items:center; padding:24px 0; }
   .vC header img { height:36px; }
@@ -145,6 +163,8 @@
   <button id="prev" aria-label="Previous direction">←</button><span class="lbl" id="lbl"></span><button id="next" aria-label="Next direction">→</button>
   <span class="sep"></span>
   <button data-page="home">Home</button><button data-page="projects">Projects</button>
+  <span class="sep"></span>
+  <button id="nowebs" aria-pressed="false">No webinars</button>
 </div>
 <script>
 // Placeholder content. Names, places and quotes are invented for the prototype.
@@ -174,6 +194,22 @@ const W = [
   { d:'14 Dec 2026', n:'Reading a site: climate, light and plot in Chennai', price:'₹999' },
   { d:'11 Jan 2027', n:'Portfolio review for young architects', price:'₹999' },
 ];
+// F (#18): the fields staff enter per Webinar in Prismic. Start time is stored with its IST offset.
+// The first one is in the past, so the date check hides it; the third is sold out.
+const WF = [
+  { at:'2026-11-30T18:30:00+05:30', n:'Light in small homes', d:'How we plan windows, shade and courtyards for tight urban plots.', min:60, price:799, sold:false, url:'https://webinar.gg/webinar-page/example-1' },
+  { at:'2026-12-14T18:30:00+05:30', n:'Reading a site: climate, light and plot in Chennai', d:'What we look for on a first site visit, and how it shapes the plan.', min:90, price:999, sold:false, url:'https://webinar.gg/webinar-page/example-2' },
+  { at:'2027-01-11T11:00:00+05:30', n:'Portfolio review for young architects', d:'Bring three projects; we review how they read to a practice hiring.', min:120, price:999, sold:true, url:'https://webinar.gg/webinar-page/example-3' },
+  { at:'2027-02-08T18:30:00+05:30', n:'Renovating a 1990s apartment', d:'What to keep, what to open up, and what it costs in Chennai today.', min:90, price:999, sold:false, url:'https://webinar.gg/webinar-page/example-4' },
+];
+let noWebinars = false; // prototype switch: see what happens when nothing is upcoming
+const ist = (at, o) => new Intl.DateTimeFormat('en-IN', { timeZone:'Asia/Kolkata', ...o }).format(new Date(at));
+const upcoming = () => noWebinars ? [] : WF.filter(w => new Date(w.at) > Date.now()); // the date check the real site runs in the browser
+const webinarRow = (w) => `<li class="wi${w.sold ? ' is-sold' : ''}">
+  <p class="when muted"><b>${ist(w.at, { weekday:'short', day:'numeric', month:'short' })}</b> <span>${ist(w.at, { hour:'numeric', minute:'2-digit' })} IST</span></p>
+  <div class="what"><h3>${w.n}</h3><p class="muted">${w.d}</p></div>
+  <p class="meta muted num">${w.min} min · ₹${w.price.toLocaleString('en-IN')}</p>
+  <p class="act">${w.sold ? '<span class="sold">Sold out</span>' : `<a href="${w.url}" data-out>Book on webinar.gg →</a>`}</p></li>`;
 const Q = { q:'They listened for months before drawing a line. The house feels like it was always ours.', who:'Homeowner, Courtyard House' };
 
 const ph = (p, label = 'photo', r = p.r) => `<div class="ph" style="--t:${p.t};--r:${r}"><span>${label}: ${p.n}</span></div>`;
@@ -298,7 +334,7 @@ V.E.projects = V.E.home;
 // F: the Firm's revised pick (replaces D and E). D's layout on B's light ground. Projects are not links (no detail pages in v1).
 V.F = { name:'D layout, light, with descriptions', dark:false, cls:'vA vB', home: () => `
     <div class="wrap">
-      <header>${logo()}<nav class="site">${[['Projects','projects'],['Services','services'],['About','about'],['Webinars','webinars'],['Contact','contact']].map(([x, id]) => `<a href="#${id}">${x}</a>`).join('')}</nav></header>
+      <header>${logo()}<nav class="site">${[['Projects','projects'],['Services','services'],['About','about'],...(upcoming().length ? [['Webinars','webinars']] : []),['Contact','contact']].map(([x, id]) => `<a href="#${id}">${x}</a>`).join('')}</nav></header>
       <section class="hero" id="about"><h1>Homes built <em>around</em> light, air <em>and</em> the people in them.</h1>
         <div class="side"><p class="muted">An architecture practice in Chennai designing contemporary houses and interiors.</p><a class="btn" href="#contact">Start a project</a></div></section>
       <section id="projects"><h2 class="ptitle">Projects</h2>
@@ -307,7 +343,7 @@ V.F = { name:'D layout, light, with descriptions', dark:false, cls:'vA vB', home
           <p class="muted" style="max-width:52ch;padding-top:6px">${PD[i]}</p></div>`).join('')}</div></section>
       <section class="sec" id="services" style="border-top:var(--rule)"><p class="label">Services</p><div class="svc">${S.map(([h, d], i) => `<div><p class="num">0${i + 1}</p><h3>${h}</h3><p class="muted">${d}</p></div>`).join('')}</div></section>
       <section class="sec"><p class="label">Clients</p><div><p style="font-size:var(--text-h3);font-weight:300;line-height:1.3;max-width:28ch">“${Q.q}”</p><p class="muted" style="margin-top:12px">${Q.who}</p></div></section>
-      <section class="sec" id="webinars"><p class="label">Webinars</p><table><tbody>${W.map(w => `<tr><td class="num" style="width:120px">${w.d}</td><td>${w.n}</td><td class="hide-s num">${w.price}</td><td style="text-align:right"><a href="#">Book on webinar.gg →</a></td></tr>`).join('')}</tbody></table></section>
+      ${upcoming().length ? `<section class="sec" id="webinars"><p class="label">Webinars</p><ul class="wl">${upcoming().map(webinarRow).join('')}</ul></section>` : ''}
       <footer id="contact"><span>One Dream Architecture · Chennai</span><span>hello@example.com · Instagram</span></footer>
     </div>` };
 V.F.projects = V.F.home;
@@ -343,7 +379,9 @@ document.addEventListener('click', e => {
   const go = e.target.closest('[data-go]'); if (go && go.dataset.go) { e.preventDefault(); page = go.dataset.go; render(); return; }
   const f = e.target.closest('.vB .filters button');
   if (f) f.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === f));
+  if (e.target.closest('#nowebs')) { noWebinars = !noWebinars; e.target.setAttribute('aria-pressed', noWebinars); render(); return; }
   const a = e.target.closest('#app a'); if (!a) return;
+  if (a.hasAttribute('data-out')) { e.preventDefault(); return; } // prototype: example links go nowhere
   e.preventDefault();
   const id = a.getAttribute('href').slice(1);
   if (id) document.getElementById(id)?.scrollIntoView({ behavior:'smooth' });
