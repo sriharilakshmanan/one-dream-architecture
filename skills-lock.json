@@ -1,17 +1,24 @@
 {
-  "version": 2,
   "skills": {
     "caveman-commit": {
-      "source": "juliusbrussee/caveman",
-      "sourceType": "github",
+      "computedHash": "2c1472fb59eedd3cfba0b6512dc470a00287343ade421db55c21a6fb52afbe86",
       "skillPath": "skills/caveman-commit/SKILL.md",
-      "computedHash": "2c1472fb59eedd3cfba0b6512dc470a00287343ade421db55c21a6fb52afbe86"
+      "source": "juliusbrussee/caveman",
+      "sourceType": "github"
     },
     "frontend-design": {
-      "source": "anthropics/skills",
-      "sourceType": "github",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
       "skillPath": "skills/frontend-design/SKILL.md",
-      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c"
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "prismic": {
+      "commit": "8292c3a79520bbcbdaee24a36c325032759d1e73",
+      "computedHash": "7fe30074b4e79f8782a6a33e4a3c8a6a7e17bb30940eedf67712b4079c834774",
+      "skillPath": "skills/prismic/SKILL.md",
+      "source": "prismicio/skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
