@@ -5,5 +5,20 @@
       "maxFindings": 5,
       "maxChars": 8000
     }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "docs/design/prototype-direction.html"
+        ],
+        "createdAt": "2026-12-08T07:08:14.624Z",
+        "reason": "Brand token --oda-limewash (#ECEAE3) from Palette F, a PRODUCT.md Brand Commitment; flagged as a false positive in the critique's detector pass"
+      }
+    ]
   }
 }

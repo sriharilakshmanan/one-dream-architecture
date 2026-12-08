@@ -2,6 +2,8 @@
 <!-- PROTOTYPE, throwaway. Look F, the Firm's pick from "Prototype: design direction" (#17): a one-page home with the large-type ruled hero,
      large offset project photos with short descriptions (no detail pages), and the Webinars list from #18 (Prismic fields, sold-out state,
      past Webinars hidden by a date check; the section and its menu link disappear when none are upcoming).
+     Ends on the Contact section (critique F2): details plus the Web3Forms form with validation, sending, sent and failed states.
+     Add ?webinar=reading-a-site for the /thank-you variant, ?send=fail for the failed-send state.
      Uses the real tokens (logo/tokens/tokens.css) and Lockup SVGs. Photos are tinted placeholders; names, places and quotes are invented. -->
 <html lang="en">
 <head>
@@ -73,6 +75,58 @@
     .wi .when span { display:block; }
   }
 
+  ::selection { background:var(--oda-slate); color:var(--oda-limewash); }
+  a { text-underline-offset:.2em; }
+  :focus-visible { outline:2px solid var(--color-focus); outline-offset:2px; }
+
+  /* Contact (F2): the closing bookend to the hero. Same light/medium type, 3/9 grid, details beside the form. */
+  .contact { --error:#8E4A2E; /* proposed token: deep terracotta for errors, 5.5:1 on limewash */
+             border-top:var(--rule); padding:56px 0 72px; display:grid; gap:40px; }
+  .contact h2 { font-size:clamp(2.4rem, 6.5vw, 5.25rem); line-height:1; letter-spacing:-.03em; max-width:15ch; text-wrap:balance; }
+  .contact h2.ty { font-size:clamp(2rem, 4.6vw, 3.8rem); line-height:1.05; max-width:20ch; }
+  .contact h2 em { font-style:normal; font-weight:var(--weight-light); }
+  .contact .lead { font-size:var(--text-lead); font-weight:var(--weight-light); line-height:1.5; max-width:44ch; margin-top:20px; text-wrap:pretty; }
+  .cgrid { display:grid; gap:40px; }
+  @media (min-width:860px) { .contact { padding:80px 0 96px; gap:56px; } .cgrid { grid-template-columns:3fr 9fr; } }
+  .cdl { margin:0; display:grid; gap:16px 32px; align-content:start; overflow-wrap:anywhere; }
+  @media (min-width:600px) and (max-width:859px) { .cdl { grid-template-columns:1fr 1fr; } }
+  .cdl dd { margin:4px 0 0; }
+  .cdl a { display:inline-block; padding:6px 0; }
+  .tbd { font-size:var(--text-small); color:var(--color-text-muted); }
+
+  .cf { display:grid; gap:28px; max-width:780px; }
+  .cf fieldset { border:0; padding:0; margin:0; min-inline-size:0; }
+  .f { display:grid; gap:6px; align-content:start; }
+  .f > label, .cf legend { font-size:var(--text-small); font-weight:var(--weight-semibold); padding:0; }
+  .f .opt { font-weight:var(--weight-regular); color:var(--color-text-muted); }
+  .cf :is(input[type=text],input[type=email],input[type=tel],textarea) { font:inherit; color:inherit; width:100%; min-height:48px; padding:11px 14px;
+        background:color-mix(in srgb, var(--color-bg) 35%, #fff); border:1px solid var(--color-border-strong); border-radius:0; }
+  .cf .f textarea { min-height:9.5rem; field-sizing:content; resize:vertical; }
+  .cf [aria-invalid=true] { border-color:var(--error); box-shadow:inset 0 0 0 1px var(--error); }
+  .err { color:var(--error); font-size:var(--text-small); font-weight:var(--weight-medium); }
+  .err:empty { display:none; }
+  .pair { display:grid; gap:28px; }
+  @media (min-width:720px) { .pair { grid-template-columns:1fr 1fr; } }
+  .pills { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 2px; }
+  .pills label { position:relative; display:inline-flex; align-items:center; min-height:44px; padding:0 16px; cursor:pointer;
+        border:1px solid var(--color-border-strong); font-size:var(--text-small); transition:background-color .15s, color .15s; }
+  .pills input { position:absolute; inset:0; margin:0; opacity:0; cursor:pointer; }
+  .pills label:hover { background:var(--color-bg-subtle); }
+  .pills label:has(:checked) { background:var(--color-action-bg); border-color:var(--color-action-bg); color:var(--color-action-text); }
+  .pills label:has(:focus-visible) { outline:2px solid var(--color-focus); outline-offset:2px; }
+  .is-bad .pills label { border-color:var(--error); }
+  .send { display:grid; gap:12px; justify-items:start; }
+  button.btn { border:0; font-family:inherit; cursor:pointer; min-height:48px; padding:0 28px; }
+  button.btn[disabled] { opacity:.65; cursor:progress; }
+  .privacy { font-size:var(--text-small); color:var(--color-text-muted); }
+  .privacy a { color:inherit; }
+  .fail { border:1px solid var(--error); padding:14px 16px; max-width:60ch; }
+  .fail b { color:var(--error); font-weight:var(--weight-semibold); }
+  .sent { display:grid; gap:12px; max-width:52ch; padding-top:4px; }
+  .sent h3 { font-size:var(--text-h3); line-height:1.2; letter-spacing:-.005em; }
+  .sent:focus { outline:none; }
+  .vh { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
   footer { border-top:1px solid var(--color-border); padding:24px 0; font-size:var(--text-small); display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; }
 </style>
 </head>
@@ -105,10 +159,10 @@ const S = [
 // #18: the fields staff enter per Webinar in Prismic. Start time is stored with its IST offset.
 // The first one is in the past, so the date check hides it; the third is sold out.
 const WF = [
-  { at:'2026-11-30T18:30:00+05:30', n:'Light in small homes', d:'How we plan windows, shade and courtyards for tight urban plots.', min:60, price:799, sold:false, url:'https://webinar.gg/webinar-page/example-1' },
-  { at:'2026-12-14T18:30:00+05:30', n:'Reading a site: climate, light and plot in Chennai', d:'What we look for on a first site visit, and how it shapes the plan.', min:90, price:999, sold:false, url:'https://webinar.gg/webinar-page/example-2' },
-  { at:'2027-01-11T11:00:00+05:30', n:'Portfolio review for young architects', d:'Bring three projects; we review how they read to a practice hiring.', min:120, price:999, sold:true, url:'https://webinar.gg/webinar-page/example-3' },
-  { at:'2027-02-08T18:30:00+05:30', n:'Renovating a 1990s apartment', d:'What to keep, what to open up, and what it costs in Chennai today.', min:90, price:999, sold:false, url:'https://webinar.gg/webinar-page/example-4' },
+  { slug:'light-small-homes', at:'2026-11-30T18:30:00+05:30', n:'Light in small homes', d:'How we plan windows, shade and courtyards for tight urban plots.', min:60, price:799, sold:false, url:'https://webinar.gg/webinar-page/example-1' },
+  { slug:'reading-a-site', at:'2026-12-14T18:30:00+05:30', n:'Reading a site: climate, light and plot in Chennai', d:'What we look for on a first site visit, and how it shapes the plan.', min:90, price:999, sold:false, url:'https://webinar.gg/webinar-page/example-2' },
+  { slug:'portfolio-review', at:'2027-01-11T11:00:00+05:30', n:'Portfolio review for young architects', d:'Bring three projects; we review how they read to a practice hiring.', min:120, price:999, sold:true, url:'https://webinar.gg/webinar-page/example-3' },
+  { slug:'renovating-1990s', at:'2027-02-08T18:30:00+05:30', n:'Renovating a 1990s apartment', d:'What to keep, what to open up, and what it costs in Chennai today.', min:90, price:999, sold:false, url:'https://webinar.gg/webinar-page/example-4' },
 ];
 const ist = (at, o) => new Intl.DateTimeFormat('en-IN', { timeZone:'Asia/Kolkata', ...o }).format(new Date(at));
 const upcoming = WF.filter(w => new Date(w.at) > Date.now()); // the date check the real site runs in the browser
@@ -122,7 +176,59 @@ const ph = (p, label = 'photo') => `<div class="ph" style="--t:${p.t};--r:${p.r}
 
 const menu = [['Projects','projects'],['Services','services'],['About','about'],...(upcoming.length ? [['Webinars','webinars']] : []),['Contact','contact']];
 
-document.getElementById('app').innerHTML = `
+// Contact (F2). ?webinar=<short-name> shows the /thank-you variant (webinar.gg redirects there after a session);
+// ?send=fail shows the failed-send state. The real build maps short-name to title from Prismic at build time.
+const qs = new URLSearchParams(location.search);
+const wbSlug = qs.get('webinar');
+const wbTitle = wbSlug && WF.find(w => w.slug === wbSlug)?.n;
+const TYPES = ['Whole project (A to Z)', 'Architecture', 'Planning', 'Construction', 'Interiors', 'Something else'];
+const EMAIL = 'hello@onedreamarchitecture.com';
+const contact = `<section class="contact" id="contact" aria-labelledby="contact-h">
+  <div>${wbSlug
+    ? `<h2 id="contact-h" class="ty">Thanks for joining${wbTitle ? ` <em>${wbTitle}</em>` : ' us'}.</h2>
+       <p class="lead">If something from the session fits a home or building you’re planning, tell us about it. One team takes it from first sketch to finished interior.</p>`
+    : `<h2 id="contact-h">Start a <em>whole</em> project.</h2>
+       <p class="lead">Architecture, planning, construction and interiors, with one team from first sketch to finished interior.</p>`}</div>
+  <div class="cgrid">
+    <dl class="cdl">
+      <div><dt class="label muted">Email</dt><dd><a href="mailto:${EMAIL}" data-out>${EMAIL}</a></dd></div>
+      <div><dt class="label muted">Phone</dt><dd><a href="tel:+910000000000" data-out>+91 00000 00000</a> <span class="tbd">placeholder</span></dd></div>
+      <div><dt class="label muted">WhatsApp</dt><dd><a href="https://wa.me/910000000000" data-out>Message us on WhatsApp</a> <span class="tbd">placeholder</span></dd></div>
+      <div><dt class="label muted">Studio</dt><dd>Street address, Chennai <span class="tbd">placeholder</span></dd></div>
+    </dl>
+    <form class="cf" id="cf" novalidate action="https://api.web3forms.com/submit" method="post">
+      <input type="hidden" name="access_key" value="WEB3FORMS-ACCESS-KEY">
+      <input type="hidden" name="subject" value="${wbSlug ? 'After-Webinar enquiry' : 'Website enquiry'}">
+      ${wbSlug ? `<input type="hidden" name="webinar" value="${wbSlug.replace(/[^\w-]/g, '')}">` : ''}
+      <input type="checkbox" name="botcheck" class="vh" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <fieldset class="f" id="type-f" aria-describedby="type-err">
+        <legend>What do you need help with?</legend>
+        <div class="pills">${TYPES.map(t => `<label><input type="radio" name="type" value="${t}" required>${t}</label>`).join('')}</div>
+        <p class="err" id="type-err"></p>
+      </fieldset>
+      <div class="pair">
+        <div class="f"><label for="cf-name">Name</label><input type="text" id="cf-name" name="name" autocomplete="name" required aria-describedby="name-err"><p class="err" id="name-err"></p></div>
+        <div class="f"><label for="cf-email">Email</label><input type="email" id="cf-email" name="email" autocomplete="email" required aria-describedby="email-err"><p class="err" id="email-err"></p></div>
+      </div>
+      <div class="f"><label for="cf-phone">Phone <span class="opt">(optional, with country code if outside India)</span></label><input type="tel" id="cf-phone" name="phone" autocomplete="tel"></div>
+      <div class="f"><label for="cf-msg">About your project</label><textarea id="cf-msg" name="message" required aria-describedby="message-err" placeholder="Where it is, what you have in mind, and roughly when."></textarea><p class="err" id="message-err"></p></div>
+      <div class="send">
+        <div class="fail" id="cf-fail" hidden tabindex="-1"><b>Your message didn’t send.</b> Everything you typed is still here. Try again, or email <a href="mailto:${EMAIL}" data-out>${EMAIL}</a> or <a href="https://wa.me/910000000000" data-out>message us on WhatsApp</a>.</div>
+        <button class="btn" type="submit">Send</button>
+        <p class="privacy">We use these details only to reply to you. See our <a href="#" data-out>privacy policy</a>.</p>
+      </div>
+    </form>
+    <p class="vh" id="cf-status" role="status"></p>
+  </div>
+</section>`;
+const footer = `<footer><span>One Dream Architecture · Chennai</span><span><a href="#" data-out>Instagram</a> · <a href="#" data-out>Privacy policy</a></span></footer>`;
+
+document.getElementById('app').innerHTML = wbSlug ? `
+  <div class="wrap">
+    <header><a href="?" data-go><img src="logo/svg/oda-lockup-horizontal-light.svg" alt="One Dream Architecture, home"></a>
+      <nav class="site"><a href="?" data-go>See our work</a></nav></header>
+    ${contact}${footer}
+  </div>` : `
   <div class="wrap">
     <header><a href="#"><img src="logo/svg/oda-lockup-horizontal-light.svg" alt="One Dream Architecture"></a>
       <nav class="site">${menu.map(([x, id]) => `<a href="#${id}">${x}</a>`).join('')}</nav></header>
@@ -135,14 +241,56 @@ document.getElementById('app').innerHTML = `
     <section class="sec" id="services" style="border-top:var(--rule)"><p class="label">Services</p><div class="svc">${S.map(([h, d], i) => `<div><p class="num">0${i + 1}</p><h3>${h}</h3><p class="muted">${d}</p></div>`).join('')}</div></section>
     <section class="sec"><p class="label">Clients</p><div><p style="font-size:var(--text-h3);font-weight:300;line-height:1.3;max-width:28ch">“${Q.q}”</p><p class="muted" style="margin-top:12px">${Q.who}</p></div></section>
     ${upcoming.length ? `<section class="sec" id="webinars"><p class="label">Webinars</p><ul class="wl">${upcoming.map(webinarRow).join('')}</ul></section>` : ''}
-    <footer id="contact"><span>One Dream Architecture · Chennai</span><span>hello@example.com · Instagram</span></footer>
+    ${contact}${footer}
   </div>`;
 
+const form = document.getElementById('cf');
+const MSG = { type:'Choose what you need help with.', name:'Enter your name.',
+              email:'Enter an email we can reply to, like name@example.com.', message:'Tell us a little about the project.' };
+const status = document.getElementById('cf-status');
+// Checks the required fields, shows or clears each message, and returns the first bad control.
+function validate() {
+  let first = null;
+  for (const k of Object.keys(MSG)) {
+    const el = form.elements[k];
+    const ok = k === 'type' ? !!el.value : el.checkValidity();
+    document.getElementById(`${k}-err`).textContent = ok ? '' : (k === 'email' && el.value ? 'That email looks incomplete. Check it, like name@example.com.' : MSG[k]);
+    if (k === 'type') document.getElementById('type-f').classList.toggle('is-bad', !ok);
+    else el.setAttribute('aria-invalid', String(!ok));
+    if (!ok && !first) first = k === 'type' ? el[0] : el;
+  }
+  return first;
+}
+form.addEventListener('input', () => { if (form.dataset.tried) validate(); });
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  form.dataset.tried = '1';
+  const bad = validate();
+  if (bad) { bad.focus(); status.textContent = 'Some fields need attention.'; return; }
+  if (form.elements.botcheck.checked) return;
+  const btn = form.querySelector('button'), fail = document.getElementById('cf-fail');
+  btn.disabled = true; btn.textContent = 'Sending…'; fail.hidden = true;
+  // Prototype: a fake delay. The real build: fetch(form.action, { method:'POST', body:new FormData(form) }) and check the JSON's success.
+  await new Promise(r => setTimeout(r, 900));
+  btn.disabled = false; btn.textContent = 'Send';
+  if (qs.get('send') === 'fail') { fail.hidden = false; fail.focus(); return; }
+  const d = Object.fromEntries(new FormData(form));
+  const sent = document.createElement('div');
+  sent.className = 'sent'; sent.tabIndex = -1; sent.setAttribute('role', 'status');
+  sent.innerHTML = '<h3></h3><p class="muted"></p><p class="muted">If it’s easier, you can also <a href="https://wa.me/910000000000" data-out>message us on WhatsApp</a>.</p>';
+  sent.querySelector('h3').textContent = `Thanks, ${d.name.trim().split(/\s+/)[0]}. Your message is with us.`;
+  sent.querySelector('p').textContent = `We’ll reply by email or phone, using the details you gave: ${d.email}${d.phone ? `, ${d.phone}` : ''}.`;
+  form.replaceWith(sent);
+  sent.focus();
+});
+
 document.addEventListener('click', e => {
-  const a = e.target.closest('#app a'); if (!a) return;
+  const a = e.target.closest('#app a'); if (!a || a.hasAttribute('data-go')) return;
   e.preventDefault(); // prototype: example links go nowhere
   const id = a.getAttribute('href').slice(1);
-  if (id && !a.hasAttribute('data-out')) document.getElementById(id)?.scrollIntoView({ behavior:'smooth' });
+  if (!id || a.hasAttribute('data-out')) return;
+  document.getElementById(id)?.scrollIntoView({ behavior:'smooth' });
+  if (id === 'contact') form?.elements.type[0].focus({ preventScroll:true }); // "Start a project" lands ready to answer
 });
 </script>
 </body>
