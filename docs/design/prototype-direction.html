@@ -144,7 +144,6 @@
   @media (min-width:600px) and (max-width:859px) { .cdl { grid-template-columns:1fr 1fr; } }
   .cdl dd { margin:4px 0 0; }
   .cdl a { display:inline-block; padding:6px 0; }
-  .tbd { font-size:var(--text-small); color:var(--color-text-muted); }
 
   .cf { display:grid; gap:28px; max-width:780px; }
   .cf fieldset { border:0; padding:0; margin:0; min-inline-size:0; }
@@ -243,10 +242,10 @@ const STEPS = [ // step, what the client gets, who leads (index into T): the lea
 ];
 const quoted = T.find(m => m.q);
 const about = `<section class="sec" id="about"><h2 class="label">About</h2><div class="about">
-  <p class="lead">${AB} <span class="tbd">placeholder copy</span></p>
-  ${CR.length ? `<p class="creds num">${CR.map(([k, v]) => `<span>${k} <b>${v}</b></span>`).join('')}<span class="tbd">placeholders</span></p>` : ''}
+  <p class="lead">${AB}</p>
+  ${CR.length ? `<p class="creds num">${CR.map(([k, v]) => `<span>${k} <b>${v}</b></span>`).join('')}</p>` : ''}
   <div class="team" style="--n:${T.length}">${T.map(m => `<figure>${ph({ ...m, r:'4/5' }, 'portrait')}<figcaption><h3>${m.n}</h3><span class="role">${m.role}</span></figcaption></figure>`).join('')}
-    ${quoted ? `<blockquote><p>“${quoted.q}”</p><footer>${quoted.n}, ${quoted.role.split(',')[0].toLowerCase()} <span class="tbd">placeholder</span></footer></blockquote>` : ''}</div>
+    ${quoted ? `<blockquote><p>“${quoted.q}”</p><footer>${quoted.n}, ${quoted.role.split(',')[0].toLowerCase()}</footer></blockquote>` : ''}</div>
   <div><h3 class="sub">How a project runs</h3><ol class="steps">${STEPS.map(([h, d, who], i) => `<li><span class="num">${i + 1}</span><h4>${h}</h4><p class="muted">${d}</p><p class="with">with ${T[who].n}</p></li>`).join('')}</ol></div>
 </div></section>`;
 const Q = { q:'They listened for months before drawing a line. The house feels like it was always ours.', who:'Homeowner, Courtyard House' };
@@ -273,9 +272,9 @@ const contact = `<section class="contact" id="contact" aria-labelledby="contact-
   <div class="cgrid">
     <dl class="cdl">
       <div><dt class="label muted">Email</dt><dd><a href="mailto:${EMAIL}" data-out>${EMAIL}</a></dd></div>
-      <div><dt class="label muted">Phone</dt><dd><a href="tel:+910000000000" data-out>+91 00000 00000</a> <span class="tbd">placeholder</span></dd></div>
-      <div><dt class="label muted">WhatsApp</dt><dd><a href="https://wa.me/910000000000" data-out>Message us on WhatsApp</a> <span class="tbd">placeholder</span></dd></div>
-      <div><dt class="label muted">Studio</dt><dd>Street address, Chennai <span class="tbd">placeholder</span></dd></div>
+      <div><dt class="label muted">Phone</dt><dd><a href="tel:+910000000000" data-out>+91 00000 00000</a></dd></div>
+      <div><dt class="label muted">WhatsApp</dt><dd><a href="https://wa.me/910000000000" data-out>Message us on WhatsApp</a></dd></div>
+      <div><dt class="label muted">Studio</dt><dd>Street address, Chennai</dd></div>
     </dl>
     <form class="cf" id="cf" novalidate action="https://api.web3forms.com/submit" method="post">
       <input type="hidden" name="access_key" value="WEB3FORMS-ACCESS-KEY">
