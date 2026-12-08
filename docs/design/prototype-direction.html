@@ -38,7 +38,22 @@
   header { display:grid; grid-template-columns:1fr auto; align-items:center; border-bottom:var(--rule); padding:16px 0; }
   header img { height:30px; }
   nav.site { display:flex; gap:20px; font-size:var(--text-small); }
-  nav.site a { text-decoration:none; }
+  nav.site a { text-decoration:none; display:inline-flex; align-items:center; min-height:44px; }
+  /* Phone menu (F3): a native popover sheet from the top; Esc and tapping outside close it. At 720px+ the same nav sits inline. */
+  .menu-btn, nav.site .close { font:inherit; font-size:var(--text-small); font-weight:var(--weight-semibold); color:inherit; background:none; cursor:pointer;
+        min-height:44px; padding:0 16px; border:1px solid var(--color-border-strong); }
+  nav.site[popover] { inset:0 0 auto 0; width:auto; max-width:none; margin:0; border:0; border-bottom:var(--rule); padding:16px 16px 24px;
+        background:var(--color-bg); color:var(--color-text); flex-direction:column; gap:0; font-size:var(--text-h4); }
+  nav.site[popover]:not(:popover-open) { display:none; }
+  nav.site[popover] .close { align-self:end; margin-bottom:12px; }
+  nav.site[popover] a { min-height:56px; border-bottom:1px solid var(--color-border); }
+  nav.site[popover]::backdrop { background:rgb(35 43 50 / .35); }
+  @media (min-width:720px) {
+    .menu-btn, nav.site[popover] .close { display:none; }
+    nav.site[popover], nav.site[popover]:not(:popover-open) { display:flex; position:static; inset:auto; padding:0; border:0; background:none;
+        flex-direction:row; gap:20px; font-size:var(--text-small); overflow:visible; }
+    nav.site[popover] a { min-height:44px; border:0; }
+  }
 
   .hero { display:grid; gap:24px; padding:48px 0 32px; border-bottom:var(--rule); }
   .hero h1 { font-size:clamp(2.6rem, 9vw, 7.5rem); line-height:.95; letter-spacing:-.035em; }
@@ -233,7 +248,8 @@ document.getElementById('app').innerHTML = wbSlug ? `
   </div>` : `
   <div class="wrap">
     <header><a href="#"><img src="logo/svg/oda-lockup-horizontal-light.svg" alt="One Dream Architecture"></a>
-      <nav class="site">${menu.map(([x, id]) => `<a href="#${id}">${x}</a>`).join('')}</nav></header>
+      <button class="menu-btn" type="button" popovertarget="site-nav">Menu</button>
+      <nav class="site" id="site-nav" popover aria-label="Main"><button class="close" type="button" popovertarget="site-nav" popovertargetaction="hide">Close</button>${menu.map(([x, id]) => `<a href="#${id}">${x}</a>`).join('')}</nav></header>
     <section class="hero" id="about"><h1>Homes built <em>around</em> light, air <em>and</em> the people in them.</h1>
       <div class="side"><p class="muted">Architecture, planning, construction and interiors in Chennai, with the same team from first sketch to finished interior.</p><a class="btn" href="#contact">Start a project</a></div></section>
     <section id="projects"><h2 class="ptitle">Projects</h2>
@@ -289,6 +305,7 @@ form.addEventListener('submit', async e => {
 document.addEventListener('click', e => {
   const a = e.target.closest('#app a'); if (!a || a.hasAttribute('data-go')) return;
   e.preventDefault(); // prototype: example links go nowhere
+  const nav = document.getElementById('site-nav'); if (nav?.matches(':popover-open')) nav.hidePopover();
   const id = a.getAttribute('href').slice(1);
   if (!id || a.hasAttribute('data-out')) return;
   document.getElementById(id)?.scrollIntoView({ behavior:'smooth' });
