@@ -1,11 +1,11 @@
 # One Dream Architecture
 
-The public website of One Dream Architecture, an architecture practice: its portfolio, and the paid webinars it runs.
+The public website of One Dream Architecture, a firm that takes building projects from architecture through planning, construction and interiors: its portfolio, and the paid webinars it runs.
 
 ## Language
 
 **Firm**:
-One Dream Architecture, the practice the site represents. The site is under the practice's name, not any individual's.
+One Dream Architecture, the firm the site represents. It covers a project end to end: architecture, planning, construction and interiors. The site is under the Firm's name, not any individual's.
 _Avoid_: Company, studio, client
 
 **Webinar**:
