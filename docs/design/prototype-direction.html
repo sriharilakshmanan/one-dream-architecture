@@ -3,7 +3,7 @@
      large offset project photos with short descriptions (no detail pages), and the Webinars list from #18 (Prismic fields, sold-out state,
      past Webinars hidden by a date check; the section and its menu link disappear when none are upcoming).
      Ends on the Contact section (critique F2): details plus the Web3Forms form with validation, sending, sent and failed states.
-     Add ?webinar=reading-a-site for the /thank-you variant, ?send=fail for the failed-send state.
+     Add ?webinar=reading-a-site for the /thank-you variant, ?page=privacy for the privacy page, ?send=fail for the failed-send state.
      Uses the real tokens (logo/tokens/tokens.css) and Lockup SVGs. Photos are tinted placeholders; names, places and quotes are invented. -->
 <html lang="en">
 <head>
@@ -127,6 +127,8 @@
     .wi .when span { display:block; }
   }
 
+  /* The Mark's terracotta O as the full stop on every H1 and H2 that ends in one. */
+  .dot { color:var(--logo-o); }
   ::selection { background:var(--oda-slate); color:var(--oda-limewash); }
   a { text-underline-offset:.2em; }
   :focus-visible { outline:2px solid var(--color-focus); outline-offset:2px; }
@@ -177,6 +179,14 @@
   .sent h3 { font-size:var(--text-h3); line-height:1.2; letter-spacing:-.005em; }
   .sent:focus { outline:none; }
   .vh { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+  /* Privacy page (#10): a Prismic rich-text document, one column; measure kept to ~64ch. */
+  .doc { padding:48px 0 72px; }
+  @media (min-width:860px) { .doc { padding:72px 0 96px; } }
+  .doc h1 { font-size:clamp(2.4rem, 6.5vw, 5.25rem); line-height:1; letter-spacing:-.03em; }
+  .doc .body { max-width:64ch; display:grid; gap:14px; }
+  .doc .body h2 { font-size:var(--text-h4); padding-top:24px; margin-top:12px; border-top:1px solid var(--color-border); }
+  .doc .body ul { margin:0; padding-left:1.2em; display:grid; gap:6px; }
 
   footer { border-top:1px solid var(--color-border); padding:24px 0; font-size:var(--text-small); display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; }
 </style>
@@ -257,15 +267,14 @@ const nextLine = nextW ? `<p class="next"><span class="label">Next Webinar</span
 const menu = [['Projects','projects'],['Services','services'],['About','about'],...(upcoming.length ? [['Webinars','webinars']] : []),['Contact','contact']];
 
 // Contact (F2). ?webinar=<short-name> shows the /thank-you variant (webinar.gg redirects there after a session);
-// ?send=fail shows the failed-send state. The real build maps short-name to title from Prismic at build time.
+// ?send=fail shows the failed-send state. The short name is typed only in webinar.gg (#12), so the headline stays generic; the name goes only into the hidden field.
 const qs = new URLSearchParams(location.search);
 const wbSlug = qs.get('webinar');
-const wbTitle = wbSlug && WF.find(w => w.slug === wbSlug)?.n;
 const TYPES = ['Whole project (A to Z)', 'Architecture', 'Planning', 'Construction', 'Interiors', 'Something else'];
 const EMAIL = 'hello@onedreamarchitecture.com';
 const contact = `<section class="contact" id="contact" aria-labelledby="contact-h">
   <div>${wbSlug
-    ? `<h2 id="contact-h" class="ty">Thanks for joining${wbTitle ? ` <em>${wbTitle}</em>` : ' us'}.</h2>
+    ? `<h2 id="contact-h" class="ty">Thanks for joining <em>us</em>.</h2>
        <p class="lead">If something from the session fits a home or building you’re planning, tell us about it. One team takes it from first sketch to finished interior.</p>`
     : `<h2 id="contact-h">Start a <em>whole</em> project.</h2>
        <p class="lead">Tell us where it is and what you have in mind. You’ll work with the same people at every stage.</p>`}</div>
@@ -295,20 +304,42 @@ const contact = `<section class="contact" id="contact" aria-labelledby="contact-
       <div class="send">
         <div class="fail" id="cf-fail" hidden tabindex="-1"><b>Your message didn’t send.</b> Everything you typed is still here. Try again, or email <a href="mailto:${EMAIL}" data-out>${EMAIL}</a> or <a href="https://wa.me/910000000000" data-out>message us on WhatsApp</a>.</div>
         <button class="btn" type="submit">Send</button>
-        <p class="privacy">We use these details only to reply to you. See our <a href="#" data-out>privacy policy</a>.</p>
+        <p class="privacy">We use these details only to reply to you. See our <a href="?page=privacy" data-go>privacy policy</a>.</p>
       </div>
     </form>
     <p class="vh" id="cf-status" role="status"></p>
   </div>
 </section>`;
-const footer = `<footer><span>One Dream Architecture · Chennai</span><span><a href="#" data-out>Instagram</a> · <a href="#" data-out>Privacy policy</a></span></footer>`;
+const footer = `<footer><span>One Dream Architecture · Chennai</span><span><a href="#" data-out>Instagram</a> · <a href="?page=privacy" data-go>Privacy Policy</a></span></footer>`;
 
-document.getElementById('app').innerHTML = wbSlug ? `
-  <div class="wrap">
-    <header><a href="?" data-go><img src="logo/svg/oda-lockup-horizontal-light.svg" alt="One Dream Architecture, home"></a>
-      <nav class="site"><a href="?" data-go>See our work</a></nav></header>
-    ${contact}${footer}
-  </div>` : `
+// Privacy page (#10). Placeholder draft for staff to paste into the Prismic Privacy document; plain language, no lawyer for v1.
+const privacy = `<article class="doc" aria-labelledby="pv-h">
+  <div class="body">
+    <h1 id="pv-h">Privacy Policy.</h1>
+    <p class="lead" style="font-size:var(--text-lead);font-weight:var(--weight-light);line-height:1.5">This page says what we collect, why, and how long we keep it. We’re One Dream Architecture, Street address, Chennai. Write to <a href="mailto:${EMAIL}" data-out>${EMAIL}</a> with any question.</p>
+    <h2>When you write to us</h2>
+    <p>The contact form asks for your name, email, phone (optional), what you need help with, and a message. If you write from the page you see after a Webinar, the form also tells us which Webinar you joined.</p>
+    <p>We use these details only to reply to you. The form is sent through Web3Forms, which forwards it to our inbox by email and doesn’t store it. Its servers are in the US, and it deletes its logs every two months.</p>
+    <h2>When you book a Webinar</h2>
+    <p>Booking and payment happen on webinar.gg, under <a href="#" data-out>webinar.gg’s privacy policy</a>. webinar.gg shares with us your name, email, phone, country, state, how you describe yourself, whether you agreed to hear from us, and whether you attended.</p>
+    <p>We use these details to run the Webinar. If you agreed, we also email you about future Webinars. You can say no at any time.</p>
+    <h2>Visiting this site</h2>
+    <p>We count visits with Cloudflare Web Analytics, which sets no cookies and doesn’t track you across sites. This site sets no cookies.</p>
+    <h2>How long we keep it</h2>
+    <p>Up to two years after we last hear from you. Each January we delete anything older.</p>
+    <h2>Your choices</h2>
+    <ul><li>Ask to see what we hold about you.</li><li>Ask us to correct it, or to delete it sooner.</li><li>Stop emails about future Webinars.</li></ul>
+    <p>Email <a href="mailto:${EMAIL}" data-out>${EMAIL}</a> and we’ll reply within 30 days.</p>
+  </div>
+</article>`;
+// After-Webinar page (#11): the upcoming list below the form. The Webinar just attended has started, so the date check already drops it.
+const nextList = upcoming.length ? `<section class="sec" id="webinars" style="border-top:var(--rule)"><h2 class="label">Upcoming Webinars</h2><ul class="wl">${upcoming.map(webinarRow).join('')}</ul></section>` : '';
+const subHeader = `<header><a href="?" data-go><img src="logo/svg/oda-lockup-horizontal-light.svg" alt="One Dream Architecture, home"></a>
+      <nav class="site"><a href="?" data-go>See our work</a></nav></header>`;
+
+document.getElementById('app').innerHTML = qs.get('page') === 'privacy' ? `
+  <div class="wrap">${subHeader}${privacy}${footer}</div>` : wbSlug ? `
+  <div class="wrap">${subHeader}${contact}${nextList}${footer}</div>` : `
   <div class="wrap">
     <header><a href="#"><img src="logo/svg/oda-lockup-horizontal-light.svg" alt="One Dream Architecture"></a>
       <button class="menu-btn" type="button" popovertarget="site-nav">Menu</button>
@@ -327,6 +358,15 @@ document.getElementById('app').innerHTML = wbSlug ? `
     ${contact}${footer}
   </div>`;
 
+// Wrap a heading's closing full stop. The real build does the same in the Prismic heading serializer.
+for (const h of document.querySelectorAll('#app :is(h1, h2)')) {
+  const t = [...h.childNodes].at(-1);
+  if (t?.nodeType === 3 && t.data.trimEnd().endsWith('.')) {
+    t.data = t.data.trimEnd().slice(0, -1);
+    h.insertAdjacentHTML('beforeend', '<span class="dot">.</span>');
+  }
+}
+
 const form = document.getElementById('cf');
 const MSG = { type:'Choose what you need help with.', name:'Enter your name.',
               email:'Enter an email we can reply to, like name@example.com.', message:'Tell us a little about the project.' };
@@ -344,8 +384,8 @@ function validate() {
   }
   return first;
 }
-form.addEventListener('input', () => { if (form.dataset.tried) validate(); });
-form.addEventListener('submit', async e => {
+form?.addEventListener('input', () => { if (form.dataset.tried) validate(); });
+form?.addEventListener('submit', async e => {
   e.preventDefault();
   form.dataset.tried = '1';
   const bad = validate();
