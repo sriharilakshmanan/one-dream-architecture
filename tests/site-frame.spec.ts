@@ -1,0 +1,36 @@
+import { expect, test } from "@playwright/test";
+
+test("the hero headline comes from Prismic and ends in a terracotta full stop", async ({ page }) => {
+  await page.goto("/");
+
+  const h1 = page.getByRole("heading", { level: 1 });
+  await expect(h1).toHaveText("Fixture homes built around light, air and the people in them.");
+
+  const dot = h1.locator(".dot");
+  await expect(dot).toHaveText(".");
+  await expect(dot).toHaveCSS("color", "rgb(166, 90, 58)"); // --oda-terracotta
+  await expect(h1).toHaveCSS("font-family", /Outfit/);
+});
+
+test("the page loads everything, fonts included, from its own origin", async ({ page, baseURL }) => {
+  const elsewhere: string[] = [];
+  page.on("request", (r) => {
+    if (!r.url().startsWith(baseURL!)) elsewhere.push(r.url());
+  });
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+
+  expect(elsewhere).toEqual([]);
+});
+
+test("the header, hero button and footer frame the page", async ({ page }) => {
+  await page.goto("/");
+
+  await expect(page.getByRole("banner").getByRole("img", { name: "One Dream Architecture" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Start a project" })).toHaveAttribute("href", "#contact");
+
+  const footer = page.getByRole("contentinfo");
+  await expect(footer).toContainText("One Dream Architecture · Chennai");
+  await expect(footer.getByRole("link", { name: "Instagram" })).toHaveAttribute("href", "https://www.instagram.com/fixture");
+  await expect(footer.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/privacy");
+});

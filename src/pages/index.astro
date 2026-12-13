@@ -1,0 +1,20 @@
+---
+import lockup from "../../docs/design/logo/svg/oda-lockup-horizontal-light.svg";
+import Page from "../layouts/Page.astro";
+import { getHome } from "../lib/content";
+
+const home = await getHome();
+---
+
+<Page title="One Dream Architecture" instagramURL={home.instagramURL}>
+  <header>
+    <a href="/"><img src={lockup.src} alt="One Dream Architecture" /></a>
+  </header>
+  <section class="hero">
+    <Fragment set:html={home.heroHeadlineHTML} />
+    <div class="side">
+      <p class="muted">{home.heroSideLine}</p>
+      <a class="btn" href="#contact">Start a project</a>
+    </div>
+  </section>
+</Page>
