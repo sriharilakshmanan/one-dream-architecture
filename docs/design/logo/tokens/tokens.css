@@ -1,5 +1,5 @@
 /* One Dream Architecture: design tokens v1.0 */
-/* Outfit is self-hosted by the site (@fontsource-variable/outfit); no third-party font requests. */
+/* Outfit is self-hosted by the site (@fontsource/outfit, weights 300–600); no third-party font requests. */
 
 :root {
   /* Brand palette */
@@ -34,7 +34,7 @@
   --logo-o:    var(--oda-terracotta);
 
   /* Type */
-  --font-brand: "Outfit Variable", "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-brand: "Outfit", ui-sans-serif, system-ui, sans-serif;
   --weight-light: 300;   /* "Architecture" in the wordmark; large lead text */
   --weight-regular: 400; /* body */
   --weight-medium: 500;  /* "One Dream" in the wordmark; headings */

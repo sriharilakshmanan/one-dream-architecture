@@ -9,7 +9,7 @@
     "test": "playwright test"
   },
   "dependencies": {
-    "@fontsource-variable/outfit": "^5.3.1",
+    "@fontsource/outfit": "^5.3.1",
     "@prismicio/client": "^7.23.1",
     "astro": "^7.5.1"
   },

@@ -1,13 +1,17 @@
 ---
-import "@fontsource-variable/outfit";
+import "@fontsource/outfit/300.css";
+import "@fontsource/outfit/400.css";
+import "@fontsource/outfit/500.css";
+import "@fontsource/outfit/600.css";
 import "../../docs/design/logo/tokens/tokens.css";
 import "../styles/site.css";
+import { getHome } from "../lib/content";
 
 interface Props {
   title: string;
-  instagramURL: string | null;
 }
-const { title, instagramURL } = Astro.props;
+const { title } = Astro.props;
+const { instagramURL } = await getHome();
 ---
 
 <html lang="en-IN">
@@ -22,8 +26,7 @@ const { title, instagramURL } = Astro.props;
       <footer>
         <span>One Dream Architecture · Chennai</span>
         <span>
-          {instagramURL && <a href={instagramURL}>Instagram</a>}
-          {instagramURL && " · "}
+          {instagramURL && <><a href={instagramURL}>Instagram</a> · </>}
           <a href="/privacy">Privacy Policy</a>
         </span>
       </footer>

@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 
+// The fixture's headline ends in italics ("them." is <em>), and has commas that stay plain.
 test("the hero headline comes from Prismic and ends in a terracotta full stop", async ({ page }) => {
   await page.goto("/");
 
@@ -7,6 +8,7 @@ test("the hero headline comes from Prismic and ends in a terracotta full stop", 
   await expect(h1).toHaveText("Fixture homes built around light, air and the people in them.");
 
   const dot = h1.locator(".dot");
+  await expect(dot).toHaveCount(1);
   await expect(dot).toHaveText(".");
   await expect(dot).toHaveCSS("color", "rgb(166, 90, 58)"); // --oda-terracotta
   await expect(h1).toHaveCSS("font-family", /Outfit/);

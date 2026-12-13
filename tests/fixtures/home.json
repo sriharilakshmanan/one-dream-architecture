@@ -27,7 +27,8 @@
             "text": "Fixture homes built around light, air and the people in them.",
             "spans": [
               { "start": 20, "end": 26, "type": "em" },
-              { "start": 38, "end": 41, "type": "em" }
+              { "start": 38, "end": 41, "type": "em" },
+              { "start": 56, "end": 61, "type": "em" }
             ]
           }
         ],

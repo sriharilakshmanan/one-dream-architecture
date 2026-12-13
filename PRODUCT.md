@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Decided in the wayfinder map (issue #1, "Decide: stack and CMS"): an Astro static site on Cloudflare Pages, rebuilt by a Prismic publish webhook. Prismic Free with one shared seat. Images through imgix. No server code. Web3Forms for the contact form, Cloudflare Web Analytics (cookieless). No scaffold exists yet.
+Decided in the wayfinder map (issue #1, "Decide: stack and CMS"): an Astro static site on Cloudflare Pages, rebuilt by a Prismic publish webhook. Prismic Free with one shared seat. Images through imgix. No server code. Web3Forms for the contact form, Cloudflare Web Analytics (cookieless). The spec is issue #26; the site frame (#36) is built: content from Prismic through one content source module, tested with Playwright against a build from recorded Prismic responses.
 
 ## Users
 
@@ -18,7 +18,7 @@ Decided in the wayfinder map (issue #1, "Decide: stack and CMS"): an Astro stati
 
 ## Product Purpose
 
-The public website of One Dream Architecture (the Firm), a sole proprietorship in India that takes projects from architecture through planning, construction and interiors. It shows the Firm's work and services, and lists upcoming paid Webinars that link out to webinar.gg for booking. Success: prospective clients make contact through the form, and the public books Webinars.
+The public website of One Dream Architecture (the Firm), a sole proprietorship in Chennai, India, that takes projects from architecture through planning, construction and interiors. It shows the Firm's work and services, and lists upcoming paid Webinars that link out to webinar.gg for booking. Success: prospective clients make contact through the form, and the public books Webinars.
 
 ## Positioning
 
@@ -46,7 +46,7 @@ One firm from A to Z. The Firm handles a whole building project, covering archit
 - The stacked O-D-A Mark (an "A" of stacked pieces holding an O and a D), gapped and rounded, plus a small-size Mark. Outfit wordmark.
 - Palette F, Slate & Terracotta, shared by logo and site.
 - Look F from the design-direction prototype: a large-type ruled hero on a light ground, then large offset project photos.
-- The logo set and tokens (`tokens/tokens.css`, `tokens.json`) live under `docs/design/logo/` on the `prototype/design-direction` branch; they are not yet on `main`. Look F is `docs/design/prototype-direction.html` on the same branch.
+- The logo set and tokens (`tokens/tokens.css`, `tokens.json`) live under `docs/design/logo/`, and the site uses them directly; `tokens.css` differs from the prototype branch only in loading Outfit self-hosted instead of from Google Fonts. Look F is `docs/design/prototype-direction.html` on the same branch.
 
 ## Evidence on Hand
 
