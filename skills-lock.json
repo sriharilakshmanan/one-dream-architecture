@@ -1,9 +1,23 @@
 {
   "skills": {
+    "astro": {
+      "commit": "cb4839f3794189ebf35c55d3ba5d3876dff7acf0",
+      "computedHash": "125dee2aaf517f986de72356842011af0b1641a13bf8c71f226dee2e41c38fe6",
+      "skillPath": "skills/astro/SKILL.md",
+      "source": "astrolicious/agent-skills",
+      "sourceType": "github"
+    },
     "caveman-commit": {
       "computedHash": "2c1472fb59eedd3cfba0b6512dc470a00287343ade421db55c21a6fb52afbe86",
       "skillPath": "skills/caveman-commit/SKILL.md",
       "source": "juliusbrussee/caveman",
+      "sourceType": "github"
+    },
+    "cloudflare": {
+      "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939",
+      "computedHash": "7c4edc8f7e4896325dc5ef8556c22b69003de5ab841d240988365159f75c8007",
+      "skillPath": "skills/cloudflare/SKILL.md",
+      "source": "cloudflare/skills",
       "sourceType": "github"
     },
     "frontend-design": {
@@ -13,8 +27,8 @@
       "sourceType": "github"
     },
     "prismic": {
-      "commit": "8292c3a79520bbcbdaee24a36c325032759d1e73",
-      "computedHash": "7fe30074b4e79f8782a6a33e4a3c8a6a7e17bb30940eedf67712b4079c834774",
+      "commit": "422fdb4066fe30aa9f5d4a191057dc863cb7e883",
+      "computedHash": "00b425f71249250a807ac6c199653999d3535eb1d451f6e92a761c56cbfb6f62",
       "skillPath": "skills/prismic/SKILL.md",
       "source": "prismicio/skills",
       "sourceType": "github"
