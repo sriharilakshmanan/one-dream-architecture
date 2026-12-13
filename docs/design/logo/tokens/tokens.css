@@ -7,8 +7,8 @@
   --oda-ink:                 #232B32; /* dark ground; slab on light */
   --oda-slate:               #5F7485; /* the D, on light grounds */
   --oda-slate-on-dark:       #788D9D; /* the D, on dark grounds (4.17:1 on ink) */
-  --oda-terracotta:          #A65A3A; /* the O, on light grounds; logo only */
-  --oda-terracotta-on-dark:  #BC6C4A; /* the O, on dark grounds (3.68:1 on ink); logo only */
+  --oda-terracotta:          #A65A3A; /* the O, on light grounds; logo and headline full stops only */
+  --oda-terracotta-on-dark:  #BC6C4A; /* the O, on dark grounds (3.68:1 on ink); logo and headline full stops only */
   --oda-mushroom:            #B8AA99; /* supporting */
 
   /* Derived tints (website only, never in the logo) */
