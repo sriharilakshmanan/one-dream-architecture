@@ -2,12 +2,14 @@
 // The enquiry form, posted as JSON to Web3Forms. Reused on /thank-you with its own subject;
 // extra hidden fields (such as `webinar`) go in the default slot and are sent with the rest.
 interface Props {
+  /** The Contact section's id; prefixes the form's element ids so repeated forms don't clash. */
+  id: string;
   subject: string;
   /** Offered with WhatsApp when sending fails. */
   email: string;
   whatsappURL: string | null;
 }
-const { subject, email, whatsappURL } = Astro.props;
+const { id, subject, email, whatsappURL } = Astro.props;
 
 const accessKey = import.meta.env.WEB3FORMS_ACCESS_KEY;
 if (!accessKey) throw new Error("Set WEB3FORMS_ACCESS_KEY to the Web3Forms access key.");
@@ -15,40 +17,40 @@ if (!accessKey) throw new Error("Set WEB3FORMS_ACCESS_KEY to the Web3Forms acces
 const projectTypes = ["Whole project (A to Z)", "Architecture", "Planning", "Construction", "Interiors", "Something else"];
 ---
 
-<div class="enquiry" data-enquiry>
+<div class="enquiry" data-enquiry={id}>
 <form class="cf" novalidate action="https://api.web3forms.com/submit" method="post" aria-label="Enquiry">
   <input type="hidden" name="access_key" value={accessKey} />
   <input type="hidden" name="subject" value={subject} />
   <slot />
   <input type="checkbox" name="botcheck" class="vh" tabindex="-1" autocomplete="off" aria-hidden="true" />
-  <fieldset class="f" aria-describedby="project_type-err">
+  <fieldset class="f" aria-describedby={`${id}-project_type-err`}>
     <legend>What do you need help with?</legend>
     <div class="pills">
       {projectTypes.map((t) => <label><input type="radio" name="project_type" value={t} required />{t}</label>)}
     </div>
-    <p class="err" id="project_type-err"></p>
+    <p class="err" id={`${id}-project_type-err`}></p>
   </fieldset>
   <div class="pair">
     <div class="f">
-      <label for="cf-name">Name</label>
-      <input type="text" id="cf-name" name="name" autocomplete="name" required aria-describedby="name-err" />
-      <p class="err" id="name-err"></p>
+      <label for={`${id}-name`}>Name</label>
+      <input type="text" id={`${id}-name`} name="name" autocomplete="name" required aria-describedby={`${id}-name-err`} />
+      <p class="err" id={`${id}-name-err`}></p>
     </div>
     <div class="f">
-      <label for="cf-email">Email</label>
-      <input type="email" id="cf-email" name="email" autocomplete="email" required aria-describedby="email-err" />
-      <p class="err" id="email-err"></p>
+      <label for={`${id}-email`}>Email</label>
+      <input type="email" id={`${id}-email`} name="email" autocomplete="email" required aria-describedby={`${id}-email-err`} />
+      <p class="err" id={`${id}-email-err`}></p>
     </div>
   </div>
   <div class="f">
-    <label for="cf-phone">Phone <span class="opt">(optional, with country code if outside India)</span></label>
-    <input type="tel" id="cf-phone" name="phone" autocomplete="tel" />
+    <label for={`${id}-phone`}>Phone <span class="opt">(optional, with country code if outside India)</span></label>
+    <input type="tel" id={`${id}-phone`} name="phone" autocomplete="tel" />
   </div>
   <div class="f">
-    <label for="cf-message">About your project</label>
-    <textarea id="cf-message" name="message" required aria-describedby="message-err"
+    <label for={`${id}-message`}>About your project</label>
+    <textarea id={`${id}-message`} name="message" required aria-describedby={`${id}-message-err`}
       placeholder="Where it is, what you have in mind, and roughly when."></textarea>
-    <p class="err" id="message-err"></p>
+    <p class="err" id={`${id}-message-err`}></p>
   </div>
   <div class="send">
     <div class="fail" hidden tabindex="-1">
@@ -91,7 +93,7 @@ const projectTypes = ["Whole project (A to Z)", "Architecture", "Planning", "Con
         const value = new FormData(form).get(name)?.toString().trim() ?? "";
         const ok = !!value && controls.every((c) => c.checkValidity());
         const partEmail = name === "email" && value;
-        root.querySelector(`#${name}-err`)!.textContent = ok
+        root.querySelector(`#${root.dataset.enquiry}-${name}-err`)!.textContent = ok
           ? ""
           : partEmail ? "That email looks incomplete. Check it, like name@example.com." : message;
         for (const c of controls) c.setAttribute("aria-invalid", String(!ok));

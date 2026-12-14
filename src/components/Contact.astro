@@ -22,6 +22,6 @@ const { instagramURL } = await getHome();
       {address && <div><dt class="label muted">Address</dt><dd>{address}</dd></div>}
       {instagramURL && <div><dt class="label muted">Instagram</dt><dd><a href={instagramURL}>Follow us on Instagram</a></dd></div>}
     </dl>
-    <EnquiryForm subject={subject} email={email} whatsappURL={whatsappURL}><slot /></EnquiryForm>
+    <EnquiryForm id={id} subject={subject} email={email} whatsappURL={whatsappURL}><slot /></EnquiryForm>
   </div>
 </section>

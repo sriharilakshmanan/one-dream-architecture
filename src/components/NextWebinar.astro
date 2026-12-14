@@ -6,12 +6,14 @@ import { istDay, istTime } from "../lib/ist";
 interface Props {
   sections: Section[];
 }
-const list = Astro.props.sections.find((s) => s.type === "webinars");
-const next = list?.webinars.find((w) => !w.soldOut && w.bookingURL);
+// The earliest bookable session across every Webinars slice, and the slice it sits in.
+const [next, list] = Astro.props.sections
+  .flatMap((s) => (s.type === "webinars" ? s.webinars.filter((w) => !w.soldOut && w.bookingURL).map((w) => [w, s] as const) : []))
+  .sort(([a], [b]) => a.start.localeCompare(b.start))[0] ?? [];
 ---
 
 {
-  list && next && (
+  next && list && (
     <p class="next" id="next-webinar">
       <span class="label">Next Webinar</span>
       <span class="when num">{istDay(next.start)}, {istTime(next.start)}</span>
