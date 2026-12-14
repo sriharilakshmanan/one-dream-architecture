@@ -10,3 +10,4 @@ dist-analytics/
 .env
 .env.*
 !.env.example
+.shots/

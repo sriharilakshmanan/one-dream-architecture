@@ -61,7 +61,11 @@
               "show_on_page": true,
               "projects": [
                 {
-                  "image": {
+                  "title": "Dolor House",
+                  "place": "Sit Amet, Chennai",
+                  "year": "2025",
+                  "description": "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
+                  "image_01": {
                     "dimensions": {
                       "width": 1600,
                       "height": 2000
@@ -77,13 +81,50 @@
                     },
                     "url": "https://images.prismic.io/fixture/dolor.jpg?auto=format,compress"
                   },
-                  "title": "Dolor House",
-                  "place": "Sit Amet, Chennai",
-                  "year": "2025",
-                  "description": "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore."
+                  "image_02": {
+                    "dimensions": {
+                      "width": 1600,
+                      "height": 2000
+                    },
+                    "alt": "Lorem courtyard stair",
+                    "copyright": null,
+                    "id": "dolor-2",
+                    "edit": {
+                      "x": 0,
+                      "y": 0,
+                      "zoom": 1,
+                      "background": "transparent"
+                    },
+                    "url": "https://images.prismic.io/fixture/dolor-2.jpg?auto=format,compress"
+                  },
+                  "image_03": {},
+                  "image_04": {
+                    "dimensions": {
+                      "width": 1600,
+                      "height": 2000
+                    },
+                    "alt": "Lorem courtyard roof garden",
+                    "copyright": null,
+                    "id": "dolor-3",
+                    "edit": {
+                      "x": 0,
+                      "y": 0,
+                      "zoom": 1,
+                      "background": "transparent"
+                    },
+                    "url": "https://images.prismic.io/fixture/dolor-3.jpg?auto=format,compress"
+                  },
+                  "image_05": {},
+                  "image_06": {},
+                  "image_07": {},
+                  "image_08": {}
                 },
                 {
-                  "image": {
+                  "title": "Magna Studio",
+                  "place": "Aliqua, Chennai",
+                  "year": "2024",
+                  "description": "Ut enim ad minim veniam, quis nostrud exercitation.",
+                  "image_01": {
                     "dimensions": {
                       "width": 1800,
                       "height": 1800
@@ -99,13 +140,20 @@
                     },
                     "url": "https://images.prismic.io/fixture/magna.jpg?auto=format,compress"
                   },
-                  "title": "Magna Studio",
-                  "place": "Aliqua, Chennai",
-                  "year": "2024",
-                  "description": "Ut enim ad minim veniam, quis nostrud exercitation."
+                  "image_02": {},
+                  "image_03": {},
+                  "image_04": {},
+                  "image_05": {},
+                  "image_06": {},
+                  "image_07": {},
+                  "image_08": {}
                 },
                 {
-                  "image": {
+                  "title": "Veniam Villa",
+                  "place": "Nostrud, Chennai",
+                  "year": "2023",
+                  "description": "Duis aute irure dolor in reprehenderit in voluptate velit esse.",
+                  "image_01": {
                     "dimensions": {
                       "width": 2400,
                       "height": 1600
@@ -121,10 +169,13 @@
                     },
                     "url": "https://images.prismic.io/fixture/veniam.jpg?auto=format,compress"
                   },
-                  "title": "Veniam Villa",
-                  "place": "Nostrud, Chennai",
-                  "year": "2023",
-                  "description": "Duis aute irure dolor in reprehenderit in voluptate velit esse."
+                  "image_02": {},
+                  "image_03": {},
+                  "image_04": {},
+                  "image_05": {},
+                  "image_06": {},
+                  "image_07": {},
+                  "image_08": {}
                 }
               ]
             },
@@ -141,7 +192,11 @@
               "show_on_page": false,
               "projects": [
                 {
-                  "image": {
+                  "title": "Occaecat Hall",
+                  "place": "Cupidatat, Chennai",
+                  "year": "2022",
+                  "description": "Excepteur sint occaecat cupidatat non proident.",
+                  "image_01": {
                     "dimensions": {
                       "width": 2000,
                       "height": 1500
@@ -157,10 +212,13 @@
                     },
                     "url": "https://images.prismic.io/fixture/occaecat.jpg?auto=format,compress"
                   },
-                  "title": "Occaecat Hall",
-                  "place": "Cupidatat, Chennai",
-                  "year": "2022",
-                  "description": "Excepteur sint occaecat cupidatat non proident."
+                  "image_02": {},
+                  "image_03": {},
+                  "image_04": {},
+                  "image_05": {},
+                  "image_06": {},
+                  "image_07": {},
+                  "image_08": {}
                 }
               ]
             },
@@ -176,7 +234,13 @@
             "primary": {
               "menu_label": "Hidden",
               "show_on_page": false,
-              "headline": [{ "type": "heading2", "text": "Hidden contact.", "spans": [] }],
+              "headline": [
+                {
+                  "type": "heading2",
+                  "text": "Hidden contact.",
+                  "spans": []
+                }
+              ],
               "subheadline": "Hidden lead.",
               "email": "ipsum@example.com",
               "phone": "+91 00000 00004",
@@ -225,7 +289,11 @@
               "show_on_page": true,
               "projects": [
                 {
-                  "image": {
+                  "title": "Fugiat Duplex",
+                  "place": "Pariatur, Chennai",
+                  "year": "2022",
+                  "description": "Sunt in culpa qui officia deserunt mollit anim.",
+                  "image_01": {
                     "dimensions": {
                       "width": 1500,
                       "height": 2000
@@ -241,10 +309,13 @@
                     },
                     "url": "https://images.prismic.io/fixture/fugiat.jpg?auto=format,compress"
                   },
-                  "title": "Fugiat Duplex",
-                  "place": "Pariatur, Chennai",
-                  "year": "2022",
-                  "description": "Sunt in culpa qui officia deserunt mollit anim."
+                  "image_02": {},
+                  "image_03": {},
+                  "image_04": {},
+                  "image_05": {},
+                  "image_06": {},
+                  "image_07": {},
+                  "image_08": {}
                 }
               ]
             },
@@ -290,6 +361,22 @@
             "primary": {
               "menu_label": "About",
               "show_on_page": true,
+              "image": {
+                "dimensions": {
+                  "width": 2400,
+                  "height": 1600
+                },
+                "alt": "The Lorem studio, Chennai",
+                "copyright": null,
+                "id": "studio",
+                "edit": {
+                  "x": 0,
+                  "y": 0,
+                  "zoom": 1,
+                  "background": "transparent"
+                },
+                "url": "https://images.prismic.io/fixture/studio.jpg?auto=format,compress"
+              },
               "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
               "credentials": [
                 {
@@ -304,33 +391,6 @@
                   "label": "Dolor completed",
                   "value": "12"
                 }
-              ],
-              "team_member": [
-                {
-                  "image": {
-                    "dimensions": {
-                      "width": 1200,
-                      "height": 1500
-                    },
-                    "alt": "Portrait of Lorem Ipsum",
-                    "copyright": null,
-                    "id": "lorem",
-                    "edit": {
-                      "x": 0,
-                      "y": 0,
-                      "zoom": 1,
-                      "background": "transparent"
-                    },
-                    "url": "https://images.prismic.io/fixture/lorem.jpg?auto=format,compress"
-                  },
-                  "name": "Lorem Ipsum",
-                  "role": "Dolor, sit amet"
-                },
-                {
-                  "image": {},
-                  "name": "Consectetur Elit",
-                  "role": "Adipiscing"
-                }
               ]
             }
           },
@@ -344,6 +404,7 @@
             "primary": {
               "menu_label": "Amet",
               "show_on_page": true,
+              "image": {},
               "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
               "credentials": [
                 {
@@ -353,33 +414,6 @@
                 {
                   "label": "Ipsum since",
                   "value": null
-                }
-              ],
-              "team_member": [
-                {
-                  "image": {
-                    "dimensions": {
-                      "width": 1200,
-                      "height": 1500
-                    },
-                    "alt": "Portrait of Lorem Ipsum",
-                    "copyright": null,
-                    "id": "lorem",
-                    "edit": {
-                      "x": 0,
-                      "y": 0,
-                      "zoom": 1,
-                      "background": "transparent"
-                    },
-                    "url": "https://images.prismic.io/fixture/lorem.jpg?auto=format,compress"
-                  },
-                  "name": "Lorem Ipsum",
-                  "role": "Dolor, sit amet"
-                },
-                {
-                  "image": {},
-                  "name": "Consectetur Elit",
-                  "role": "Adipiscing"
                 }
               ]
             }
@@ -396,7 +430,22 @@
               "show_on_page": true,
               "testimonials": [
                 {
-                  "image": {},
+                  "image": {
+                    "dimensions": {
+                      "width": 1200,
+                      "height": 1500
+                    },
+                    "alt": "Dolor House owners on their verandah",
+                    "copyright": null,
+                    "id": "client-dolor",
+                    "edit": {
+                      "x": 0,
+                      "y": 0,
+                      "zoom": 1,
+                      "background": "transparent"
+                    },
+                    "url": "https://images.prismic.io/fixture/client-dolor.jpg?auto=format,compress"
+                  },
                   "quote": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
                   "attribution": "Homeowner, Dolor House"
                 },

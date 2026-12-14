@@ -33,14 +33,6 @@
             "label": "Projects",
             "repeat": true,
             "fields": {
-              "image": {
-                "type": "Image",
-                "config": {
-                  "label": "Image",
-                  "constraint": {},
-                  "thumbnails": []
-                }
-              },
               "title": {
                 "type": "Text",
                 "config": {
@@ -67,6 +59,70 @@
                 "config": {
                   "label": "Year",
                   "placeholder": ""
+                }
+              },
+              "image_01": {
+                "type": "Image",
+                "config": {
+                  "label": "Image 01",
+                  "constraint": {},
+                  "thumbnails": []
+                }
+              },
+              "image_02": {
+                "type": "Image",
+                "config": {
+                  "label": "Image 02",
+                  "constraint": {},
+                  "thumbnails": []
+                }
+              },
+              "image_03": {
+                "type": "Image",
+                "config": {
+                  "label": "Image 03",
+                  "constraint": {},
+                  "thumbnails": []
+                }
+              },
+              "image_04": {
+                "type": "Image",
+                "config": {
+                  "label": "Image 04",
+                  "constraint": {},
+                  "thumbnails": []
+                }
+              },
+              "image_05": {
+                "type": "Image",
+                "config": {
+                  "label": "Image 05",
+                  "constraint": {},
+                  "thumbnails": []
+                }
+              },
+              "image_06": {
+                "type": "Image",
+                "config": {
+                  "label": "Image 06",
+                  "constraint": {},
+                  "thumbnails": []
+                }
+              },
+              "image_07": {
+                "type": "Image",
+                "config": {
+                  "label": "Image 07",
+                  "constraint": {},
+                  "thumbnails": []
+                }
+              },
+              "image_08": {
+                "type": "Image",
+                "config": {
+                  "label": "Image 08",
+                  "constraint": {},
+                  "thumbnails": []
                 }
               }
             }

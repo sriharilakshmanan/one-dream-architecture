@@ -104,3 +104,16 @@ test("the header switches to the Menu button below 860px", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Menu" })).toBeHidden();
   await expect(page.getByRole("navigation", { name: "Main" })).toBeVisible();
 });
+
+test("a Project with several photos shows them in a carousel; one with a single photo has no controls", async ({ page }) => {
+  await page.goto("/");
+  const photos = page.getByRole("region", { name: "Dolor House photos" });
+  await expect(photos.getByRole("img")).toHaveCount(3);
+  const [prev, next] = [photos.getByRole("button", { name: "Previous" }), photos.getByRole("button", { name: "Next" })];
+  await expect(prev).toBeDisabled();
+  await next.click();
+  await expect(photos).toContainText("2 / 3");
+  await next.click();
+  await expect(next).toBeDisabled();
+  await expect(page.getByRole("region", { name: "Magna Studio photos" }).getByRole("button")).toHaveCount(0);
+});
