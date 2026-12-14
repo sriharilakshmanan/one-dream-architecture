@@ -1,0 +1,52 @@
+---
+// A swipeable row of slides (native scroll snap), with Previous/Next and a count when there's more than one.
+// Each child of the default slot is one slide.
+interface Props {
+  label: string;
+  count: number;
+  class?: string;
+  style?: string;
+}
+const { label, count, class: cls, style } = Astro.props;
+const arrow = "M4 10h12M11 5l5 5-5 5";
+---
+
+<div class:list={["car", cls]} role="region" aria-roledescription="carousel" aria-label={label}>
+  <div class="track" style={style} tabindex={count > 1 ? 0 : undefined}><slot /></div>
+  {
+    count > 1 && (
+      <div class="ctl">
+        <button type="button" aria-label="Previous" disabled>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d={arrow} transform="rotate(180 10 10)" /></svg>
+        </button>
+        <span class="count num" aria-live="polite"><span class="at">1</span> / {count}</span>
+        <button type="button" aria-label="Next">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d={arrow} /></svg>
+        </button>
+      </div>
+    )
+  }
+</div>
+
+<script>
+  for (const car of document.querySelectorAll<HTMLElement>(".car:has(.ctl)")) {
+    const track = car.querySelector<HTMLElement>(".track")!;
+    const [prev, next] = car.querySelectorAll<HTMLButtonElement>(".ctl button");
+    const at = car.querySelector(".at")!;
+    const n = track.children.length;
+    // One step is a slide plus the gap; slides may be narrower than the track, so the next one peeks in.
+    const step = () => track.children[1].getBoundingClientRect().left - track.children[0].getBoundingClientRect().left;
+    const atEnd = () => track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+    const index = () => (atEnd() ? n - 1 : Math.round(track.scrollLeft / step()));
+    const update = () => {
+      const i = index();
+      at.textContent = String(i + 1);
+      prev.disabled = i === 0;
+      next.disabled = i === n - 1;
+    };
+    const go = (d: number) => track.scrollTo({ left: (index() + d) * step() });
+    prev.addEventListener("click", () => go(-1));
+    next.addEventListener("click", () => go(1));
+    track.addEventListener("scroll", update, { passive: true });
+  }
+</script>

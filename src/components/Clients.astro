@@ -1,20 +1,24 @@
 ---
 import type { Section } from "../lib/content";
+import Carousel from "./Carousel.astro";
 
 type Props = Extract<Section, { type: "clients" }>;
 const { id, menuLabel, testimonials } = Astro.props;
 ---
 
 <section id={id} class="sec">
-  <h2 class="label">{menuLabel}</h2>
-  <div class="quotes">
+  <h2>{menuLabel}</h2>
+  <Carousel label={menuLabel || "Testimonials"} count={testimonials.length} class="quotes">
     {
       testimonials.map((t) => (
-        <figure>
+        <figure class:list={{ "has-img": t.image }}>
+          {t.image && (
+            <img src={t.image.src} srcset={t.image.srcset} sizes="(min-width: 860px) 25vw, 100vw" alt={t.image.alt} width={t.image.width} height={t.image.height} loading="lazy" />
+          )}
           <blockquote>“{t.quote}”</blockquote>
           <figcaption class="muted">{t.attribution}</figcaption>
         </figure>
       ))
     }
-  </div>
+  </Carousel>
 </section>

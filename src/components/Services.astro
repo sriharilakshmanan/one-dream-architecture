@@ -6,7 +6,7 @@ const { id, menuLabel, services } = Astro.props;
 ---
 
 <section id={id} class="sec">
-  <h2 class="label">{menuLabel}</h2>
+  <h2>{menuLabel}</h2>
   <ol class="svc">
     {
       services.map((s, i) => (

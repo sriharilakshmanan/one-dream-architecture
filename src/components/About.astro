@@ -2,37 +2,24 @@
 import type { Section } from "../lib/content";
 
 type Props = Extract<Section, { type: "about" }>;
-const { id, menuLabel, description, credentials, team } = Astro.props;
+const { id, menuLabel, image, description, credentials } = Astro.props;
 ---
 
 <section id={id} class="sec">
-  <h2 class="label">{menuLabel}</h2>
+  <h2>{menuLabel}</h2>
   <div class="about">
+    {image && <img src={image.src} srcset={image.srcset} sizes="(min-width: 1240px) 1160px, 100vw" alt={image.alt} width={image.width} height={image.height} loading="lazy" />}
     {description && <p class="lead">{description}</p>}
     {
       credentials.length > 0 && (
-        <p class="creds num">
+        <dl class="creds">
           {credentials.map((c) => (
-            <span>
-              {c.label} <b>{c.value}</b>
-            </span>
+            <div>
+              <dt>{c.label}</dt>
+              <dd class="num">{c.value}</dd>
+            </div>
           ))}
-        </p>
-      )
-    }
-    {
-      team.length > 0 && (
-        <div class="team" style={`--n: ${team.length}`}>
-          {team.map((m) => (
-            <figure>
-              {m.image && <img src={m.image.src} srcset={m.image.srcset} sizes="(min-width: 860px) 25vw, 33vw" alt={m.image.alt} width={m.image.width} height={m.image.height} loading="lazy" />}
-              <figcaption>
-                <h3>{m.name}</h3>
-                <span class="role">{m.role}</span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        </dl>
       )
     }
   </div>

@@ -37,8 +37,8 @@ type ProjectsSlice = prismic.SharedSlice<
   prismic.SharedSliceVariation<
     "default",
     SectionFields & {
-      projects: prismic.GroupField<{
-        image: prismic.ImageField;
+      // Up to eight photos, image_01 to image_08; empty ones are skipped.
+      projects: prismic.GroupField<Record<`image_0${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8}`, prismic.ImageField> & {
         title: prismic.KeyTextField;
         description: prismic.KeyTextField;
         place: prismic.KeyTextField;
@@ -61,19 +61,18 @@ type AboutSlice = prismic.SharedSlice<
   prismic.SharedSliceVariation<
     "default",
     SectionFields & {
+      image: prismic.ImageField;
       description: prismic.KeyTextField;
       credentials: prismic.GroupField<{ label: prismic.KeyTextField; value: prismic.KeyTextField }>;
-      team_member: prismic.GroupField<{ image: prismic.ImageField; name: prismic.KeyTextField; role: prismic.KeyTextField }>;
     }
   >
 >;
 
-// Each testimonial also has an `image`, not shown for now.
 type ClientsSlice = prismic.SharedSlice<
   "clients",
   prismic.SharedSliceVariation<
     "default",
-    SectionFields & { testimonials: prismic.GroupField<{ quote: prismic.KeyTextField; attribution: prismic.KeyTextField }> }
+    SectionFields & { testimonials: prismic.GroupField<{ image: prismic.ImageField; quote: prismic.KeyTextField; attribution: prismic.KeyTextField }> }
   >
 >;
 
@@ -168,15 +167,15 @@ const upcoming = (items: WebinarsSlice["primary"]["webinars"]): Webinar[] =>
     })
     .sort((a, b) => a.start.localeCompare(b.start));
 
-export type Testimonial = { quote: string; attribution: string };
+export type Testimonial = { quote: string; attribution: string; image: Image | null };
 
 export type Image = { src: string; srcset: string; alt: string; width: number; height: number };
 
 export type About = {
+  image: Image | null;
   description: string;
   /** Only credentials with a value; staff leave a value empty to hide it. */
   credentials: { label: string; value: string }[];
-  team: { name: string; role: string; image: Image | null }[];
 };
 
 export type Service = { title: string; description: string };
@@ -186,7 +185,9 @@ export type Project = {
   place: string;
   year: string;
   description: string;
-  image: (Image & { landscape: boolean }) | null;
+  /** In order; the first sets the frame's shape and whether the Project runs full width. */
+  images: Image[];
+  landscape: boolean;
 };
 
 export type Contact = {
@@ -261,7 +262,11 @@ function sections(slices: HomeDocument["data"]["slices"]): Section[] {
         case "about":
           return [{ ...base, type: slice.slice_type, ...toAbout(slice) }];
         case "clients":
-          return [{ ...base, type: slice.slice_type, testimonials: slice.primary.testimonials.map((t) => ({ quote: t.quote ?? "", attribution: t.attribution ?? "" })) }];
+          return [{ ...base, type: slice.slice_type, testimonials: slice.primary.testimonials.map((t) => ({
+            quote: t.quote ?? "",
+            attribution: t.attribution ?? "",
+            image: prismic.isFilled.image(t.image) ? image(t.image, [320, 640, 960]) : null,
+          })) }];
         case "webinars": {
           const webinars = upcoming(slice.primary.webinars);
           return webinars.length ? [{ ...base, type: slice.slice_type, webinars }] : [];
@@ -272,24 +277,22 @@ function sections(slices: HomeDocument["data"]["slices"]): Section[] {
     });
 }
 
-const project = (p: ProjectsSlice["primary"]["projects"][number]): Project => ({
-  title: p.title ?? "",
-  place: p.place ?? "",
-  year: p.year ?? "",
-  description: p.description ?? "",
-  image: prismic.isFilled.image(p.image)
-    ? { ...image(p.image, [640, 1080, 1600, 2400]), landscape: p.image.dimensions.width > p.image.dimensions.height }
-    : null,
-});
+const project = (p: ProjectsSlice["primary"]["projects"][number]): Project => {
+  const filled = [p.image_01, p.image_02, p.image_03, p.image_04, p.image_05, p.image_06, p.image_07, p.image_08].filter(prismic.isFilled.image);
+  return {
+    title: p.title ?? "",
+    place: p.place ?? "",
+    year: p.year ?? "",
+    description: p.description ?? "",
+    images: filled.map((i) => image(i, [640, 1080, 1600, 2400])),
+    landscape: !!filled[0] && filled[0].dimensions.width > filled[0].dimensions.height,
+  };
+};
 
 const toAbout = ({ primary: p }: AboutSlice): About => ({
   description: p.description ?? "",
+  image: prismic.isFilled.image(p.image) ? image(p.image, [640, 1080, 1600, 2400]) : null,
   credentials: p.credentials.filter((c) => c.value).map((c) => ({ label: c.label ?? "", value: c.value! })),
-  team: p.team_member.map((m) => ({
-    name: m.name ?? "",
-    role: m.role ?? "",
-    image: prismic.isFilled.image(m.image) ? image(m.image, [320, 640, 960]) : null,
-  })),
 });
 
 const image = (field: prismic.FilledImageFieldImage, widths: number[]): Image => ({
