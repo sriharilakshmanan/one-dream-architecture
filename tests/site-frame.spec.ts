@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test";
 
-// The fixture's headline ends in italics ("them." is <em>), and has commas that stay plain.
+// The fixture's headline ends in italics ("eiusmod." is <em>), and has commas that stay plain.
 test("the hero headline comes from Prismic and ends in a terracotta full stop", async ({ page }) => {
   await page.goto("/");
 
   const h1 = page.getByRole("heading", { level: 1 });
-  await expect(h1).toHaveText("Fixture homes built around light, air and the people in them.");
+  await expect(h1).toHaveText("Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.");
 
   const dot = h1.locator(".dot");
   await expect(dot).toHaveCount(1);
@@ -33,6 +33,6 @@ test("the header, hero button and footer frame the page", async ({ page }) => {
 
   const footer = page.getByRole("contentinfo");
   await expect(footer).toContainText("One Dream Architecture · Chennai");
-  await expect(footer.getByRole("link", { name: "Instagram" })).toHaveAttribute("href", "https://www.instagram.com/fixture");
+  await expect(footer.getByRole("link", { name: "Instagram" })).toHaveAttribute("href", "https://www.instagram.com/instagram/");
   await expect(footer.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/privacy");
 });
