@@ -21,9 +21,19 @@ const price = (n: number | null) => (n == null ? null : inr(n));
             <h3>{w.title}</h3>
             <p class="muted">{w.description}</p>
           </div>
-          <p class="meta muted num">{[w.durationMinutes != null && `${w.durationMinutes} min`, price(w.priceINR)].filter(Boolean).join(" · ")}</p>
+          <p class="meta muted num">{w.durationMinutes != null && `${w.durationMinutes} min`}</p>
+          {/* The price sits with the Book button; a sold-out row shows only the tag. */}
           <p class="act">
-            {w.soldOut ? <span class="sold">Sold out</span> : w.bookingURL && <a class="book" href={w.bookingURL}>Book on webinar.gg →</a>}
+            {w.soldOut ? (
+              <span class="sold">Sold out</span>
+            ) : (
+              w.bookingURL && (
+                <>
+                  {w.priceINR != null && <span class="price num">{price(w.priceINR)}</span>}
+                  <a class="btn ghost book" href={w.bookingURL}>Book<span class="vh"> {w.title}</span></a>
+                </>
+              )
+            )}
           </p>
         </li>
       ))

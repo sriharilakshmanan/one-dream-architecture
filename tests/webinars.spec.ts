@@ -46,7 +46,7 @@ test("the Next Webinar line skips a sold-out first Webinar", async ({ page }) =>
   await expect(nextLine(page)).toContainText("Next Webinar");
   await expect(nextLine(page)).toContainText("Thu, 31 Dec, 6:30 pm IST");
   await expect(nextLine(page)).toContainText("Ipsum webinar · ₹999");
-  await expect(nextLine(page).getByRole("link", { name: "Book on webinar.gg" })).toHaveAttribute("href", "https://webinar.gg/webinar-page/ipsum");
+  await expect(nextLine(page).getByRole("link", { name: "Book", exact: true })).toHaveAttribute("href", "https://webinar.gg/webinar-page/ipsum");
   await expect(nextLine(page).getByRole("link", { name: "All Webinars" })).toHaveAttribute("href", "#webinars");
 });
 
@@ -56,7 +56,7 @@ test("the Next Webinar line moves on when its Webinar starts, and hides when onl
 
   await page.clock.fastForward("02:00");
   await expect(nextLine(page)).toContainText("Dolor webinar · ₹1,25,000");
-  await expect(nextLine(page).getByRole("link", { name: "Book on webinar.gg" })).toHaveAttribute("href", "https://webinar.gg/webinar-page/dolor");
+  await expect(nextLine(page).getByRole("link", { name: "Book", exact: true })).toHaveAttribute("href", "https://webinar.gg/webinar-page/dolor");
   await expect(nextLine(page)).toContainText("Fri, 1 Jan, 2100, 9:00 am IST");
 
   await page.clock.fastForward("15:00:00");
@@ -69,31 +69,35 @@ test("times show in IST from New York; the year appears only across a year bound
 
   await expect(row(page, "Ipsum webinar")).toContainText("Thu, 31 Dec 6:30 pm IST");
   await expect(row(page, "Ipsum webinar")).not.toContainText("2099");
-  await expect(row(page, "Ipsum webinar")).toContainText("90 min · ₹999");
+  await expect(row(page, "Ipsum webinar").locator(".meta")).toHaveText("90 min");
+  await expect(row(page, "Ipsum webinar").locator(".price")).toHaveText("₹999");
   await expect(row(page, "Dolor webinar")).toContainText("Fri, 1 Jan, 2100 9:00 am IST");
-  await expect(row(page, "Dolor webinar")).toContainText("120 min · ₹1,25,000");
+  await expect(row(page, "Dolor webinar").locator(".meta")).toHaveText("120 min");
+  await expect(row(page, "Dolor webinar").locator(".price")).toHaveText("₹1,25,000");
 });
 
-test("a sold-out row has no link and shows Sold out; a bookable row links to webinar.gg", async ({ page }) => {
+test("a sold-out row has no link and shows Sold out; a bookable row links to its booking page", async ({ page }) => {
   await visitAt(page, "2099-12-15T00:00:00Z");
 
   await expect(row(page, "Lorem webinar").getByRole("link")).toHaveCount(0);
   await expect(row(page, "Lorem webinar")).toContainText("Sold out");
-  await expect(row(page, "Ipsum webinar").getByRole("link", { name: "Book on webinar.gg →" })).toHaveAttribute("href", "https://webinar.gg/webinar-page/ipsum");
+  await expect(row(page, "Ipsum webinar").getByRole("link", { name: "Book Ipsum webinar" })).toHaveAttribute("href", "https://webinar.gg/webinar-page/ipsum");
+  await expect(row(page, "Ipsum webinar").locator(".act")).toContainText("₹999");
   await expect(row(page, "Ipsum webinar")).not.toContainText("Sold out");
 });
 
 test.describe("on a phone", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test("a row puts its date and link on the top line", async ({ page }) => {
+  test("a row puts its date, price and Book button on the top line", async ({ page }) => {
     await visitAt(page, "2099-12-15T00:00:00Z");
     const r = row(page, "Ipsum webinar");
     const day = (await r.getByText("Thu, 31 Dec").boundingBox())!;
     const link = (await r.getByRole("link").boundingBox())!;
     const title = (await r.getByRole("heading").boundingBox())!;
 
-    expect(Math.abs(day.y - link.y)).toBeLessThan(8);
+    // The button is taller than the date, so compare their middles.
+    expect(Math.abs(day.y + day.height / 2 - (link.y + link.height / 2))).toBeLessThan(8);
     expect(title.y).toBeGreaterThan(day.y + day.height - 1);
   });
 });

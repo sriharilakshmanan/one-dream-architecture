@@ -18,7 +18,7 @@ const [next, list] = Astro.props.sections
       <span class="label">Next Webinar</span>
       <span class="when num">{istDay(next.start)}, {istTime(next.start)}</span>
       <span class="what"><span class="title">{next.title}</span><span class="price num">{next.priceINR != null && ` · ${inr(next.priceINR)}`}</span></span>
-      <a class="book" href={next.bookingURL}>Book on webinar.gg →</a>
+      <a class="book" href={next.bookingURL}>Book</a>
       <a class="all" href={`#${list.id}`}>All Webinars</a>
     </p>
   )

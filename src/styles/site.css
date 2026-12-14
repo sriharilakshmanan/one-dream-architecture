@@ -18,6 +18,8 @@ p { margin: 0; }
 @media (min-width: 860px) { .wrap { padding: 0 40px; } }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; background: var(--color-action-bg); color: var(--color-action-text);
        font-weight: var(--weight-semibold); font-size: var(--text-small); text-decoration: none; border-radius: var(--radius); }
+.btn.ghost { background: none; color: inherit; border: 1px solid var(--color-border-strong); }
+@media (hover: hover) { .btn.ghost:hover { background: var(--color-bg-subtle); } }
 
 /* The Mark's terracotta O as the full stop on every H1 and H2 that ends in one. */
 .dot { color: var(--logo-o); }
@@ -226,7 +228,10 @@ nav.site[popover]::backdrop { background: color-mix(in srgb, var(--oda-ink) 35%,
 .wi .what { grid-area: what; padding-top: 4px; }
 .wi h3 { font-size: var(--text-h4); line-height: 1.25; }
 .wi .meta { grid-area: meta; font-size: var(--text-small); padding-top: 6px; }
-.wi .act { grid-area: act; font-size: var(--text-small); text-align: right; white-space: nowrap; }
+/* The price and an outlined Book button, together; the button keeps a 44px tap target. */
+.wi .act { grid-area: act; display: flex; align-items: center; justify-content: flex-end; gap: 12px; font-size: var(--text-small); white-space: nowrap; }
+.wi .price { font-weight: var(--weight-semibold); }
+.wi .book { min-height: 44px; padding: 0 18px; }
 .wi .sold { color: var(--color-text-muted); font-weight: var(--weight-semibold); border: 1px solid var(--color-border-strong); border-radius: var(--radius); padding: 2px 8px; }
 .wi.is-sold h3 { color: var(--color-text-muted); }
 @media (min-width: 860px) {

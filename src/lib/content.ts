@@ -139,14 +139,14 @@ export type Webinar = {
   durationMinutes: number | null;
   priceINR: number | null;
   soldOut: boolean;
-  /** The webinar.gg page. A row is bookable when it has one and isn't sold out. */
+  /** The booking page. A row is bookable when it has one and isn't sold out. */
   bookingURL: string | null;
 };
 
-// Booking links are labelled "Book on webinar.gg", so any other destination, or plain http, is dropped.
-const webinarGG = (url: string | null) => {
+// Booking links go to whichever site hosts the Webinars; plain http is dropped.
+const bookingLink = (url: string | null) => {
   const u = url && URL.canParse(url) ? new URL(url) : null;
-  return u?.protocol === "https:" && (u.hostname === "webinar.gg" || u.hostname.endsWith(".webinar.gg")) ? url : null;
+  return u?.protocol === "https:" ? url : null;
 };
 
 // Upcoming Webinars only, soonest first; ones without a start time are left out. The page drops those that start after the build.
@@ -162,7 +162,7 @@ const upcoming = (items: WebinarsSlice["primary"]["webinars"]): Webinar[] =>
         durationMinutes: w.duration_in_minutes,
         priceINR: w.price_in_inr,
         soldOut: w.is_sold_out,
-        bookingURL: webinarGG(prismic.asLink(w.registration_link)),
+        bookingURL: bookingLink(prismic.asLink(w.registration_link)),
       }];
     })
     .sort((a, b) => a.start.localeCompare(b.start));
