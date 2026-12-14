@@ -1,0 +1,57 @@
+{
+  "id": "services",
+  "type": "SharedSlice",
+  "name": "Services",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "Default",
+      "imageUrl": "",
+      "docURL": "...",
+      "version": "initial",
+      "primary": {
+        "menu_label": {
+          "type": "Text",
+          "config": {
+            "label": "Menu Label",
+            "placeholder": "the text label on the header's navigation menu for this section"
+          }
+        },
+        "show_on_page": {
+          "type": "Boolean",
+          "config": {
+            "label": "Show On Page?",
+            "default_value": true,
+            "placeholder_true": "true",
+            "placeholder_false": "false"
+          }
+        },
+        "services": {
+          "type": "Group",
+          "config": {
+            "label": "Services",
+            "repeat": true,
+            "fields": {
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Title",
+                  "placeholder": ""
+                }
+              },
+              "description": {
+                "type": "Text",
+                "config": {
+                  "label": "Description",
+                  "placeholder": ""
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "description": "Services"
+}
