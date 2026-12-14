@@ -24,7 +24,7 @@ type HomeDocument = prismic.PrismicDocument<
     instagram_url: prismic.LinkField;
     meta_title: prismic.KeyTextField;
     meta_description: prismic.KeyTextField;
-    slices: prismic.SliceZone<ProjectsSlice | ContactSlice | NotYetRenderedSlice>;
+    slices: prismic.SliceZone<ProjectsSlice | ContactSlice | ServicesSlice | AboutSlice | ClientsSlice | NotYetRenderedSlice>;
   },
   "homepage"
 >;
@@ -34,7 +34,7 @@ type SectionFields = { menu_label: prismic.KeyTextField; show_on_page: prismic.B
 
 // Slice types in the model that the site doesn't render yet; they're left out of the page and the menu.
 type NotYetRenderedSlice = prismic.SharedSlice<
-  "about" | "clients" | "services" | "webinars",
+  "webinars",
   prismic.SharedSliceVariation<"default", SectionFields>
 >;
 
@@ -51,6 +51,35 @@ type ProjectsSlice = prismic.SharedSlice<
         year: prismic.KeyTextField;
       }>;
     }
+  >
+>;
+
+type ServicesSlice = prismic.SharedSlice<
+  "services",
+  prismic.SharedSliceVariation<
+    "default",
+    SectionFields & { services: prismic.GroupField<{ title: prismic.KeyTextField; description: prismic.KeyTextField }> }
+  >
+>;
+
+type AboutSlice = prismic.SharedSlice<
+  "about",
+  prismic.SharedSliceVariation<
+    "default",
+    SectionFields & {
+      description: prismic.KeyTextField;
+      credentials: prismic.GroupField<{ label: prismic.KeyTextField; value: prismic.KeyTextField }>;
+      team_member: prismic.GroupField<{ image: prismic.ImageField; name: prismic.KeyTextField; role: prismic.KeyTextField }>;
+    }
+  >
+>;
+
+// Each testimonial also has an `image`, not shown for now.
+type ClientsSlice = prismic.SharedSlice<
+  "clients",
+  prismic.SharedSliceVariation<
+    "default",
+    SectionFields & { testimonials: prismic.GroupField<{ quote: prismic.KeyTextField; attribution: prismic.KeyTextField }> }
   >
 >;
 
@@ -81,15 +110,32 @@ export type Home = {
 
 // A visible slice, in page order. `id` is its anchor; the menu links to every section with a menu label.
 export type Section = { id: string; menuLabel: string } & (
-  { type: "projects"; projects: Project[] } | ({ type: "contact" } & Contact)
+  | { type: "projects"; projects: Project[] }
+  | ({ type: "contact" } & Contact)
+  | { type: "services"; services: Service[] }
+  | ({ type: "about" } & About)
+  | { type: "clients"; testimonials: Testimonial[] }
 );
+
+export type Testimonial = { quote: string; attribution: string };
+
+export type Image = { src: string; srcset: string; alt: string; width: number; height: number };
+
+export type About = {
+  description: string;
+  /** Only credentials with a value; staff leave a value empty to hide it. */
+  credentials: { label: string; value: string }[];
+  team: { name: string; role: string; image: Image | null }[];
+};
+
+export type Service = { title: string; description: string };
 
 export type Project = {
   title: string;
   place: string;
   year: string;
   description: string;
-  image: { src: string; srcset: string; alt: string; width: number; height: number; landscape: boolean } | null;
+  image: (Image & { landscape: boolean }) | null;
 };
 
 export type Contact = {
@@ -149,6 +195,12 @@ function sections(slices: HomeDocument["data"]["slices"]): Section[] {
           return [{ ...base, type: slice.slice_type, projects: slice.primary.projects.map(project) }];
         case "contact":
           return [{ ...base, type: slice.slice_type, ...toContact(slice) }];
+        case "services":
+          return [{ ...base, type: slice.slice_type, services: slice.primary.services.map((i) => ({ title: i.title ?? "", description: i.description ?? "" })) }];
+        case "about":
+          return [{ ...base, type: slice.slice_type, ...toAbout(slice) }];
+        case "clients":
+          return [{ ...base, type: slice.slice_type, testimonials: slice.primary.testimonials.map((t) => ({ quote: t.quote ?? "", attribution: t.attribution ?? "" })) }];
         default:
           return [];
       }
@@ -161,13 +213,24 @@ const project = (p: ProjectsSlice["primary"]["projects"][number]): Project => ({
   year: p.year ?? "",
   description: p.description ?? "",
   image: prismic.isFilled.image(p.image)
-    ? {
-        ...prismic.asImageWidthSrcSet(p.image, { widths: [640, 1080, 1600, 2400] })!,
-        alt: p.image.alt ?? "",
-        ...p.image.dimensions,
-        landscape: p.image.dimensions.width > p.image.dimensions.height,
-      }
+    ? { ...image(p.image, [640, 1080, 1600, 2400]), landscape: p.image.dimensions.width > p.image.dimensions.height }
     : null,
+});
+
+const toAbout = ({ primary: p }: AboutSlice): About => ({
+  description: p.description ?? "",
+  credentials: p.credentials.filter((c) => c.value).map((c) => ({ label: c.label ?? "", value: c.value! })),
+  team: p.team_member.map((m) => ({
+    name: m.name ?? "",
+    role: m.role ?? "",
+    image: prismic.isFilled.image(m.image) ? image(m.image, [320, 640, 960]) : null,
+  })),
+});
+
+const image = (field: prismic.FilledImageFieldImage, widths: number[]): Image => ({
+  ...prismic.asImageWidthSrcSet(field, { widths })!,
+  alt: field.alt ?? "",
+  ...field.dimensions,
 });
 
 export async function getPolicy(uid: string): Promise<Policy> {

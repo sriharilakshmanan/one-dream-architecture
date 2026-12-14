@@ -1,0 +1,39 @@
+---
+import type { About } from "../lib/content";
+
+type Props = About & { id: string; menuLabel: string };
+const { id, menuLabel, description, credentials, team } = Astro.props;
+---
+
+<section id={id} class="sec">
+  <h2 class="label">{menuLabel}</h2>
+  <div class="about">
+    {description && <p class="lead">{description}</p>}
+    {
+      credentials.length > 0 && (
+        <p class="creds num">
+          {credentials.map((c) => (
+            <span>
+              {c.label} <b>{c.value}</b>
+            </span>
+          ))}
+        </p>
+      )
+    }
+    {
+      team.length > 0 && (
+        <div class="team" style={`--n: ${team.length}`}>
+          {team.map((m) => (
+            <figure>
+              {m.image && <img src={m.image.src} srcset={m.image.srcset} sizes="(min-width: 860px) 25vw, 33vw" alt={m.image.alt} width={m.image.width} height={m.image.height} loading="lazy" />}
+              <figcaption>
+                <h3>{m.name}</h3>
+                <span class="role">{m.role}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</section>

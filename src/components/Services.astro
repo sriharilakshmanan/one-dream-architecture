@@ -1,0 +1,25 @@
+---
+import type { Service } from "../lib/content";
+
+interface Props {
+  id: string;
+  menuLabel: string;
+  services: Service[];
+}
+const { id, menuLabel, services } = Astro.props;
+---
+
+<section id={id} class="sec">
+  <h2 class="label">{menuLabel}</h2>
+  <ol class="svc">
+    {
+      services.map((s, i) => (
+        <li>
+          <p class="num">{String(i + 1).padStart(2, "0")}</p>
+          <h3>{s.title}</h3>
+          <p class="muted">{s.description}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>

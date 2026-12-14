@@ -231,6 +231,164 @@
               ]
             },
             "items": []
+          },
+          {
+            "id": "services$1",
+            "slice_type": "services",
+            "slice_label": null,
+            "variation": "default",
+            "version": "initial",
+            "items": [],
+            "primary": {
+              "menu_label": "Services",
+              "show_on_page": true,
+              "services": [
+                {
+                  "title": "Lorem",
+                  "description": "Lorem ipsum dolor sit amet, consectetur adipiscing."
+                },
+                {
+                  "title": "Ipsum",
+                  "description": "Sed do eiusmod tempor incididunt ut labore."
+                },
+                {
+                  "title": "Dolor",
+                  "description": "Ut enim ad minim veniam, quis nostrud."
+                },
+                {
+                  "title": "Amet",
+                  "description": "Duis aute irure dolor in reprehenderit."
+                }
+              ]
+            }
+          },
+          {
+            "id": "about$1",
+            "slice_type": "about",
+            "slice_label": null,
+            "variation": "default",
+            "version": "initial",
+            "items": [],
+            "primary": {
+              "menu_label": "About",
+              "show_on_page": true,
+              "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
+              "credentials": [
+                {
+                  "label": "Lorem reg.",
+                  "value": "CA/0000/00000"
+                },
+                {
+                  "label": "Ipsum since",
+                  "value": ""
+                },
+                {
+                  "label": "Dolor completed",
+                  "value": "12"
+                }
+              ],
+              "team_member": [
+                {
+                  "image": {
+                    "dimensions": {
+                      "width": 1200,
+                      "height": 1500
+                    },
+                    "alt": "Portrait of Lorem Ipsum",
+                    "copyright": null,
+                    "id": "lorem",
+                    "edit": {
+                      "x": 0,
+                      "y": 0,
+                      "zoom": 1,
+                      "background": "transparent"
+                    },
+                    "url": "https://images.prismic.io/fixture/lorem.jpg?auto=format,compress"
+                  },
+                  "name": "Lorem Ipsum",
+                  "role": "Dolor, sit amet"
+                },
+                {
+                  "image": {},
+                  "name": "Consectetur Elit",
+                  "role": "Adipiscing"
+                }
+              ]
+            }
+          },
+          {
+            "id": "about$2",
+            "slice_type": "about",
+            "slice_label": null,
+            "variation": "default",
+            "version": "initial",
+            "items": [],
+            "primary": {
+              "menu_label": "Amet",
+              "show_on_page": true,
+              "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
+              "credentials": [
+                {
+                  "label": "Lorem reg.",
+                  "value": ""
+                },
+                {
+                  "label": "Ipsum since",
+                  "value": null
+                }
+              ],
+              "team_member": [
+                {
+                  "image": {
+                    "dimensions": {
+                      "width": 1200,
+                      "height": 1500
+                    },
+                    "alt": "Portrait of Lorem Ipsum",
+                    "copyright": null,
+                    "id": "lorem",
+                    "edit": {
+                      "x": 0,
+                      "y": 0,
+                      "zoom": 1,
+                      "background": "transparent"
+                    },
+                    "url": "https://images.prismic.io/fixture/lorem.jpg?auto=format,compress"
+                  },
+                  "name": "Lorem Ipsum",
+                  "role": "Dolor, sit amet"
+                },
+                {
+                  "image": {},
+                  "name": "Consectetur Elit",
+                  "role": "Adipiscing"
+                }
+              ]
+            }
+          },
+          {
+            "id": "clients$1",
+            "slice_type": "clients",
+            "slice_label": null,
+            "variation": "default",
+            "version": "initial",
+            "items": [],
+            "primary": {
+              "menu_label": "Clients",
+              "show_on_page": true,
+              "testimonials": [
+                {
+                  "image": {},
+                  "quote": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+                  "attribution": "Homeowner, Dolor House"
+                },
+                {
+                  "image": {},
+                  "quote": "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+                  "attribution": "Client, Magna Studio"
+                }
+              ]
+            }
           }
         ],
         "meta_title": "Fixture home title",

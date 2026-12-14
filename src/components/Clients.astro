@@ -1,0 +1,24 @@
+---
+import type { Testimonial } from "../lib/content";
+
+interface Props {
+  id: string;
+  menuLabel: string;
+  testimonials: Testimonial[];
+}
+const { id, menuLabel, testimonials } = Astro.props;
+---
+
+<section id={id} class="sec">
+  <h2 class="label">{menuLabel}</h2>
+  <div class="quotes">
+    {
+      testimonials.map((t) => (
+        <figure>
+          <blockquote>“{t.quote}”</blockquote>
+          <figcaption class="muted">{t.attribution}</figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</section>
