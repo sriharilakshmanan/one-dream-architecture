@@ -1,0 +1,22 @@
+---
+// One line under the hero: the first bookable Webinar, so Webinar visitors needn't scroll. The Webinars list's script keeps it current.
+import type { Section } from "../lib/content";
+import { istDay, istTime } from "../lib/ist";
+
+interface Props {
+  sections: Section[];
+}
+const list = Astro.props.sections.find((s) => s.type === "webinars");
+const next = list?.webinars.find((w) => !w.soldOut && w.bookingURL);
+---
+
+{
+  list && next && (
+    <p class="next" id="next-webinar">
+      <span class="label">Next Webinar</span>
+      <span class="when num">{istDay(next.start)}, {istTime(next.start)}</span>
+      <a class="book" href={next.bookingURL}>{next.title}</a>
+      <a class="all" href={`#${list.id}`}>All Webinars</a>
+    </p>
+  )
+}

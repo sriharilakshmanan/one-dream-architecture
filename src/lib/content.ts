@@ -24,19 +24,13 @@ type HomeDocument = prismic.PrismicDocument<
     instagram_url: prismic.LinkField;
     meta_title: prismic.KeyTextField;
     meta_description: prismic.KeyTextField;
-    slices: prismic.SliceZone<ProjectsSlice | ContactSlice | ServicesSlice | AboutSlice | ClientsSlice | NotYetRenderedSlice>;
+    slices: prismic.SliceZone<ProjectsSlice | ContactSlice | ServicesSlice | AboutSlice | ClientsSlice | WebinarsSlice>;
   },
   "homepage"
 >;
 
 // Every slice carries these two; show_on_page off keeps the content but drops the section and its menu link.
 type SectionFields = { menu_label: prismic.KeyTextField; show_on_page: prismic.BooleanField };
-
-// Slice types in the model that the site doesn't render yet; they're left out of the page and the menu.
-type NotYetRenderedSlice = prismic.SharedSlice<
-  "webinars",
-  prismic.SharedSliceVariation<"default", SectionFields>
->;
 
 type ProjectsSlice = prismic.SharedSlice<
   "projects",
@@ -83,6 +77,24 @@ type ClientsSlice = prismic.SharedSlice<
   >
 >;
 
+type WebinarsSlice = prismic.SharedSlice<
+  "webinars",
+  prismic.SharedSliceVariation<
+    "default",
+    SectionFields & {
+      webinars: prismic.GroupField<{
+        title: prismic.KeyTextField;
+        description: prismic.KeyTextField;
+        start_time: prismic.TimestampField;
+        duration_in_minutes: prismic.NumberField;
+        price_in_inr: prismic.NumberField;
+        is_sold_out: prismic.BooleanField;
+        registration_link: prismic.LinkField;
+      }>;
+    }
+  >
+>;
+
 type PolicyDocument = prismic.PrismicDocument<
   {
     title: prismic.RichTextField;
@@ -115,7 +127,38 @@ export type Section = { id: string; menuLabel: string } & (
   | { type: "services"; services: Service[] }
   | ({ type: "about" } & About)
   | { type: "clients"; testimonials: Testimonial[] }
+  | { type: "webinars"; webinars: Webinar[] }
 );
+
+export type Webinar = {
+  title: string;
+  description: string;
+  /** ISO start time, UTC. */
+  start: string;
+  durationMinutes: number | null;
+  priceINR: number | null;
+  soldOut: boolean;
+  /** The webinar.gg page. A row is bookable when it has one and isn't sold out. */
+  bookingURL: string | null;
+};
+
+// Upcoming Webinars only, soonest first; ones without a start time are left out. The page drops those that start after the build.
+const upcoming = (items: WebinarsSlice["primary"]["webinars"]): Webinar[] =>
+  items
+    .flatMap((w) => {
+      const start = prismic.asDate(w.start_time);
+      if (!start || start.getTime() <= Date.now()) return [];
+      return [{
+        title: w.title ?? "",
+        description: w.description ?? "",
+        start: start.toISOString(),
+        durationMinutes: w.duration_in_minutes,
+        priceINR: w.price_in_inr,
+        soldOut: w.is_sold_out,
+        bookingURL: prismic.asLink(w.registration_link) ?? null,
+      }];
+    })
+    .sort((a, b) => a.start.localeCompare(b.start));
 
 export type Testimonial = { quote: string; attribution: string };
 
@@ -201,6 +244,10 @@ function sections(slices: HomeDocument["data"]["slices"]): Section[] {
           return [{ ...base, type: slice.slice_type, ...toAbout(slice) }];
         case "clients":
           return [{ ...base, type: slice.slice_type, testimonials: slice.primary.testimonials.map((t) => ({ quote: t.quote ?? "", attribution: t.attribution ?? "" })) }];
+        case "webinars": {
+          const webinars = upcoming(slice.primary.webinars);
+          return webinars.length ? [{ ...base, type: slice.slice_type, webinars }] : [];
+        }
         default:
           return [];
       }

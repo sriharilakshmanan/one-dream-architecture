@@ -1,0 +1,64 @@
+---
+// The upcoming Webinars list. Reused wherever Webinars are listed; its script keeps every list on the page current.
+import type { Webinar } from "../lib/content";
+import { istDay, istTime } from "../lib/ist";
+
+interface Props {
+  id: string;
+  menuLabel: string;
+  webinars: Webinar[];
+}
+const { id, menuLabel, webinars } = Astro.props;
+const price = (inr: number | null) => (inr == null ? null : `₹${inr.toLocaleString("en-IN")}`);
+---
+
+<section id={id} class="sec webinars">
+  <h2 class="label">{menuLabel}</h2>
+  <ul class="wl">
+    {
+      webinars.map((w) => (
+        <li class:list={["wi", { "is-sold": w.soldOut }]} data-start={w.start}>
+          <p class="when muted">
+            <b class="day">{istDay(w.start)}</b> <span>{istTime(w.start)}</span>
+          </p>
+          <div class="what">
+            <h3>{w.title}</h3>
+            <p class="muted">{w.description}</p>
+          </div>
+          <p class="meta muted num">{[w.durationMinutes != null && `${w.durationMinutes} min`, price(w.priceINR)].filter(Boolean).join(" · ")}</p>
+          <p class="act">
+            {w.soldOut ? <span class="sold">Sold out</span> : w.bookingURL && <a class="book" href={w.bookingURL}>Book on webinar.gg →</a>}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<script>
+  import { istDay, istTime } from "../lib/ist";
+
+  // The build drops Webinars already past; this drops those that start while the page is up, with the year judged by today's date.
+  // A list left empty takes its menu link with it; the Next Webinar line follows the first bookable row, or goes.
+  function prune() {
+    const now = Date.now();
+    for (const li of document.querySelectorAll<HTMLElement>("li[data-start]")) {
+      if (Date.parse(li.dataset.start!) <= now) li.remove();
+      else li.querySelector(".day")!.textContent = istDay(li.dataset.start!, now);
+    }
+    for (const s of document.querySelectorAll("section.webinars:not(:has(li))")) {
+      document.querySelector(`nav a[href="#${s.id}"]`)?.remove();
+      s.remove();
+    }
+    const next = document.getElementById("next-webinar");
+    const li = document.querySelector<HTMLElement>("li[data-start]:has(a.book)");
+    if (!next) return;
+    if (!li) return next.remove();
+    next.querySelector(".when")!.textContent = `${istDay(li.dataset.start!, now)}, ${istTime(li.dataset.start!)}`;
+    const a = next.querySelector<HTMLAnchorElement>("a.book")!;
+    a.href = li.querySelector<HTMLAnchorElement>("a.book")!.href;
+    a.textContent = li.querySelector("h3")!.textContent;
+  }
+  prune();
+  setInterval(prune, 60_000);
+</script>

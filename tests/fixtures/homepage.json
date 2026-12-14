@@ -389,6 +389,80 @@
                 }
               ]
             }
+          },
+          {
+            "id": "webinars$fixture",
+            "slice_type": "webinars",
+            "slice_label": null,
+            "variation": "default",
+            "version": "initial",
+            "primary": {
+              "menu_label": "Webinars",
+              "show_on_page": true,
+              "webinars": [
+                {
+                  "title": "Dolor webinar",
+                  "description": "Dolor webinar consectetur adipiscing elit.",
+                  "start_time": "2100-01-01T03:30:00+0000",
+                  "duration_in_minutes": 120,
+                  "price_in_inr": 125000,
+                  "is_sold_out": false,
+                  "registration_link": {
+                    "link_type": "Web",
+                    "url": "https://webinar.gg/webinar-page/dolor"
+                  }
+                },
+                {
+                  "title": "Past webinar",
+                  "description": "Past webinar consectetur adipiscing elit.",
+                  "start_time": "2020-06-01T13:00:00+0000",
+                  "duration_in_minutes": 60,
+                  "price_in_inr": 499,
+                  "is_sold_out": false,
+                  "registration_link": {
+                    "link_type": "Web",
+                    "url": "https://webinar.gg/webinar-page/past"
+                  }
+                },
+                {
+                  "title": "Lorem webinar",
+                  "description": "Lorem webinar consectetur adipiscing elit.",
+                  "start_time": "2099-12-20T05:30:00+0000",
+                  "duration_in_minutes": 60,
+                  "price_in_inr": 999,
+                  "is_sold_out": true,
+                  "registration_link": {
+                    "link_type": "Web",
+                    "url": "https://webinar.gg/webinar-page/lorem"
+                  }
+                },
+                {
+                  "title": "Amet webinar",
+                  "description": "Amet webinar consectetur adipiscing elit.",
+                  "start_time": "2100-02-01T13:00:00+0000",
+                  "duration_in_minutes": 90,
+                  "price_in_inr": 999,
+                  "is_sold_out": true,
+                  "registration_link": {
+                    "link_type": "Web",
+                    "url": "https://webinar.gg/webinar-page/amet"
+                  }
+                },
+                {
+                  "title": "Ipsum webinar",
+                  "description": "Ipsum webinar consectetur adipiscing elit.",
+                  "start_time": "2099-12-31T13:00:00+0000",
+                  "duration_in_minutes": 90,
+                  "price_in_inr": 999,
+                  "is_sold_out": false,
+                  "registration_link": {
+                    "link_type": "Web",
+                    "url": "https://webinar.gg/webinar-page/ipsum"
+                  }
+                }
+              ]
+            },
+            "items": []
           }
         ],
         "meta_title": "Fixture home title",
