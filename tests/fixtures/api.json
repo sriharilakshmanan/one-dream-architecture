@@ -1,0 +1,10 @@
+{
+  "refs": [{ "id": "master", "ref": "fixture-ref", "label": "Master", "isMasterRef": true }],
+  "bookmarks": {},
+  "types": { "home": "Home" },
+  "languages": [{ "id": "en-us", "name": "English - United States" }],
+  "tags": [],
+  "forms": {},
+  "license": "All Rights Reserved",
+  "version": "fixture"
+}
