@@ -32,9 +32,9 @@
           { "type": "list-item", "text": "Quis autem vel eum iure.", "spans": [] }
         ],
         "slices": [],
-        "meta_title": null,
-        "meta_description": null,
-        "meta_image": {}
+        "meta_title": "Fixture policy title",
+        "meta_description": "Fixture policy description.",
+        "meta_image": { "dimensions": { "width": 2400, "height": 1260 }, "alt": null, "copyright": null, "url": "https://images.prismic.io/fixture/policy-preview.png?auto=format,compress", "id": "fixture-image", "edit": { "x": 0, "y": 0, "zoom": 1, "background": "transparent" } }
       }
     }
   ]

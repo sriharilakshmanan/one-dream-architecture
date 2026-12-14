@@ -5,12 +5,16 @@ import "@fontsource/outfit/500.css";
 import "@fontsource/outfit/600.css";
 import "../../docs/design/logo/tokens/tokens.css";
 import "../styles/site.css";
-import { getHome } from "../lib/content";
+import { getHome, type Meta } from "../lib/content";
 
 interface Props {
-  title: string;
+  meta: Meta;
 }
-const { title } = Astro.props;
+const { meta } = Astro.props;
+const title = meta.title || "One Dream Architecture";
+// Cloudflare Web Analytics: cookieless, so no consent banner. Without the build token nothing loads.
+const analyticsToken = import.meta.env.CF_WEB_ANALYTICS_TOKEN;
+const image = meta.image || new URL("/og.png", Astro.site).href;
 const { instagramURL } = await getHome();
 ---
 
@@ -19,6 +23,19 @@ const { instagramURL } = await getHome();
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {meta.description && <meta name="description" content={meta.description} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href} />
+    <meta property="og:title" content={title} />
+    {meta.description && <meta property="og:description" content={meta.description} />}
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {analyticsToken && (
+      <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: analyticsToken })}></script>
+    )}
   </head>
   <body>
     <div class="wrap">

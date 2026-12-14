@@ -4,12 +4,13 @@ import { defineConfig, devices } from "@playwright/test";
 const port = Number(process.env.PORT ?? 4391);
 
 // The single test seam: the static site, built from recorded Prismic responses in tests/fixtures.
+// A second build with an analytics token goes to dist-analytics, for the one test that reads it.
 export default defineConfig({
   testDir: "tests",
   use: { baseURL: `http://localhost:${port}` },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    command: `PRISMIC_FIXTURES=tests/fixtures PRISMIC_REPOSITORY=fixture astro build && astro preview --ignore-lock --port ${port}`,
+    command: `export PRISMIC_FIXTURES=tests/fixtures PRISMIC_REPOSITORY=fixture && CF_WEB_ANALYTICS_TOKEN=fixture-token astro build --outDir dist-analytics && astro build && astro preview --ignore-lock --port ${port}`,
     url: `http://localhost:${port}`,
     timeout: 120_000,
   },
