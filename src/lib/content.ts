@@ -226,7 +226,7 @@ async function client() {
   // Test builds set PRISMIC_FIXTURES to a folder of recorded Prismic responses, read instead of the network.
   const fixtures = import.meta.env.PRISMIC_FIXTURES;
   const fetch = fixtures ? (await import("../../tests/fixtures/fetch")).fixtureFetch(fixtures) : undefined;
-  return prismic.createClient(repository, { fetch });
+  return prismic.createClient(repository, { fetch, accessToken: import.meta.env.PRISMIC_ACCESS_TOKEN });
 }
 
 export async function getHome(): Promise<Home> {
