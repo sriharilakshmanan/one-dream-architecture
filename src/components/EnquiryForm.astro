@@ -61,7 +61,7 @@ const projectTypes = ["Whole project (A to Z)", "Architecture", "Planning", "Con
 </form>
 <p class="vh" role="status"></p>
 <div class="sent" hidden tabindex="-1">
-  <h3></h3>
+  <h2></h2>
   <p class="muted"></p>
   {whatsappURL && <p class="muted">If it’s easier, you can also <a href={whatsappURL}>message us on WhatsApp</a>.</p>}
 </div>
@@ -136,7 +136,7 @@ const projectTypes = ["Whole project (A to Z)", "Architecture", "Planning", "Con
         return;
       }
       const phone = String(data.phone ?? "").trim();
-      sent.querySelector("h3")!.textContent = `Thanks, ${String(data.name).trim().split(/\s+/)[0]}. Your message is with us.`;
+      sent.querySelector("h2")!.textContent = `Thanks, ${String(data.name).trim().split(/\s+/)[0]}. Your message is with us.`;
       sent.querySelector("p")!.textContent =
         `We’ll reply by email or phone, using the details you gave: ${data.email}${phone ? `, ${phone}` : ""}.`;
       status.textContent = "Message sent.";

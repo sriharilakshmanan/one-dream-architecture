@@ -101,3 +101,12 @@ test("contact details come from the home page's first Contact slice, shown or no
   await expect(failure.getByRole("link", { name: "ipsum@example.com" })).toHaveAttribute("href", "mailto:ipsum@example.com");
   await expect(failure.getByRole("link", { name: "message us on WhatsApp" })).toHaveAttribute("href", "https://wa.me/910000000005");
 });
+
+test("the sent confirmation never skips a heading level after the page's h1", async ({ page }) => {
+  await send(page, "/thank-you");
+
+  const levels = await page.locator("h1, h2, h3, h4, h5, h6").evaluateAll((hs) =>
+    hs.filter((h) => (h as HTMLElement).offsetParent !== null).map((h) => Number(h.tagName[1])),
+  );
+  levels.forEach((level, i) => expect(level - (levels[i - 1] ?? 0)).toBeLessThanOrEqual(1));
+});
