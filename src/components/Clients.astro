@@ -3,11 +3,11 @@ import type { Section } from "../lib/content";
 import Carousel from "./Carousel.astro";
 
 type Props = Extract<Section, { type: "clients" }>;
-const { id, menuLabel, testimonials } = Astro.props;
+const { id, menuLabel, titleHTML, testimonials } = Astro.props;
 ---
 
 <section id={id} class="sec">
-  <h2>{menuLabel}</h2>
+  {titleHTML ? <Fragment set:html={titleHTML} /> : <h2>{menuLabel}</h2>}
   <Carousel label={menuLabel || "Testimonials"} count={testimonials.length} class="quotes">
     {
       testimonials.map((t) => (

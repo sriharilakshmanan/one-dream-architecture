@@ -13,11 +13,11 @@
           "allowTargetBlank": false
         }
       },
-      "hero_subheadline": {
+      "hero_tagline": {
         "type": "Text",
         "config": {
-          "label": "Hero Subheadline",
-          "placeholder": "the supporting subheadline that's besides/below the headline"
+          "label": "Hero Tagline",
+          "placeholder": "the supporting tagline that's besides/below the headline"
         }
       },
       "instagram_url": {

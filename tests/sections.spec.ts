@@ -8,8 +8,17 @@ test.beforeEach(({ page }) => page.route("https://images.prismic.io/**", (r) => 
 test("visible slices render in Prismic order; a slice with show on page off is absent", async ({ page }) => {
   await page.goto("/");
 
-  await expect(page.locator("main > section[id]").getByRole("heading", { level: 2 })).toHaveText(["Lorem", "Lorem ipsum dolor sit.", "Ipsum", "Services", "About", "Amet", "Clients", "Webinars"]);
+  await expect(page.locator("main > section[id]").getByRole("heading", { level: 2 })).toHaveText(["Lorem", "Lorem ipsum dolor sit.", "Ipsum", "Dolor sit amet, consectetur.", "About", "Amet", "Clients", "Webinars"]);
   await expect(page.getByText("Hidden")).toHaveCount(0);
+});
+
+test("a section title keeps its light words and ends in the terracotta full stop; the menu still uses the label", async ({ page }) => {
+  await page.goto("/");
+
+  const h2 = page.locator("#services > h2");
+  await expect(h2.locator("em")).toHaveText("sit amet,");
+  await expect(h2.locator(".dot")).toHaveText(".");
+  await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Services" })).toHaveAttribute("href", "#services");
 });
 
 test("the menu lists the visible slices in page order and links to their sections", async ({ page }) => {

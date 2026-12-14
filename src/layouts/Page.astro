@@ -5,7 +5,7 @@ import "@fontsource/outfit/500.css";
 import "@fontsource/outfit/600.css";
 import "../../docs/design/logo/tokens/tokens.css";
 import "../styles/site.css";
-import { getHome, type Meta } from "../lib/content";
+import type { Meta } from "../lib/content";
 
 interface Props {
   meta: Meta;
@@ -21,7 +21,6 @@ const description =
 // Cloudflare Web Analytics: cookieless, so no consent banner. Without the build token nothing loads.
 const analyticsToken = import.meta.env.CF_WEB_ANALYTICS_TOKEN;
 const image = meta.image || new URL("/og.png", Astro.site).href;
-const { instagramURL } = await getHome();
 ---
 
 <html lang="en-IN">
@@ -49,10 +48,7 @@ const { instagramURL } = await getHome();
       <slot />
       <footer>
         <span>One Dream Architecture · Chennai</span>
-        <span>
-          {instagramURL && <><a href={instagramURL}>Instagram</a> · </>}
-          <a href="/privacy-policy">Privacy Policy</a>
-        </span>
+        <a href="/privacy-policy">Privacy Policy</a>
       </footer>
     </div>
   </body>

@@ -1,7 +1,7 @@
 ---
-// One line under the hero: the first bookable Webinar, so Webinar visitors needn't scroll. The Webinars list's script keeps it current.
+// One line under the hero: the first bookable Webinar, its price, and where booking happens, so Webinar visitors needn't scroll. The Webinars list's script keeps it current.
 import type { Section } from "../lib/content";
-import { istDay, istTime } from "../lib/ist";
+import { inr, istDay, istTime } from "../lib/ist";
 
 interface Props {
   sections: Section[];
@@ -17,7 +17,8 @@ const [next, list] = Astro.props.sections
     <p class="next" id="next-webinar">
       <span class="label">Next Webinar</span>
       <span class="when num">{istDay(next.start)}, {istTime(next.start)}</span>
-      <a class="book" href={next.bookingURL}>{next.title}</a>
+      <span class="what"><span class="title">{next.title}</span><span class="price num">{next.priceINR != null && ` · ${inr(next.priceINR)}`}</span></span>
+      <a class="book" href={next.bookingURL}>Book</a>
       <a class="all" href={`#${list.id}`}>All Webinars</a>
     </p>
   )

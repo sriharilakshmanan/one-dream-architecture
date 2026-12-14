@@ -27,12 +27,13 @@
             "placeholder_false": "false"
           }
         },
-        "image": {
-          "type": "Image",
+        "title": {
+          "type": "StructuredText",
           "config": {
-            "label": "Image",
-            "constraint": {},
-            "thumbnails": []
+            "label": "Title",
+            "placeholder": "",
+            "single": "heading2,em",
+            "allowTargetBlank": false
           }
         },
         "description": {
@@ -40,6 +41,14 @@
           "config": {
             "label": "Description",
             "placeholder": ""
+          }
+        },
+        "image": {
+          "type": "Image",
+          "config": {
+            "label": "Image",
+            "constraint": {},
+            "thumbnails": []
           }
         },
         "credentials": {

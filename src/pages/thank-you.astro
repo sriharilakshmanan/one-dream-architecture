@@ -23,13 +23,13 @@ const webinars = home.sections
       phone={contact?.phone ?? ""}
       address={contact?.address ?? ""}
       whatsappURL={contact?.whatsappURL ?? null}
-      headlineHTML={thankYou.headlineHTML}
-      subheadline={thankYou.subheadline}
+      titleHTML={thankYou.headlineHTML}
+      tagline={thankYou.tagline}
       subject="Enquiry after the webinar"
     >
       <input type="hidden" name="webinar" disabled data-webinar />
     </Contact>
-    {webinars.length > 0 && <Webinars id="webinars" menuLabel="Upcoming Webinars" webinars={webinars} />}
+    {webinars.length > 0 && <Webinars id="webinars" menuLabel="Upcoming Webinars" titleHTML={'<h2>Upcoming Webinars<span class="dot">.</span></h2>'} webinars={webinars} />}
   </main>
 </Page>
 

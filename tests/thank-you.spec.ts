@@ -14,6 +14,7 @@ const send = async (page: Page, path: string) => {
   await form.getByRole("radio", { name: "Architecture" }).check();
   await form.getByRole("textbox", { name: "Name" }).fill("Lorem Ipsum");
   await form.getByRole("textbox", { name: "Email" }).fill("lorem@example.com");
+  await form.getByRole("textbox", { name: "Location" }).fill("Chennai");
   await form.getByRole("textbox", { name: "About your project" }).fill("Dolor sit amet.");
   await form.getByRole("button", { name: "Send" }).click();
   await expect(page.getByRole("status")).toHaveText("Message sent.");
@@ -23,7 +24,7 @@ const send = async (page: Page, path: string) => {
 test("an enquiry after a Webinar carries its subject and the Webinar's short name", async ({ page }) => {
   const body = await send(page, "/thank-you?webinar=reading-a-site");
 
-  expect(body.subject).toBe("After-Webinar enquiry");
+  expect(body.subject).toBe("Enquiry after the webinar");
   expect(body.webinar).toBe("reading-a-site");
 });
 
@@ -44,7 +45,7 @@ test("Upcoming Webinars are listed under the form", async ({ page }) => {
   await page.goto("/thank-you?webinar=reading-a-site");
 
   const section = page.locator("section.webinars");
-  await expect(section.getByRole("heading", { level: 2 })).toHaveText("Upcoming Webinars");
+  await expect(section.getByRole("heading", { level: 2 })).toHaveText("Upcoming Webinars.");
   await expect(section.getByRole("heading", { level: 3 })).toHaveText(["Lorem webinar", "Ipsum webinar", "Dolor webinar", "Amet webinar"]);
   const form = (await page.getByRole("form", { name: "Enquiry" }).boundingBox())!;
   expect((await section.boundingBox())!.y).toBeGreaterThan(form.y + form.height);
@@ -65,7 +66,7 @@ test("the page shows the default headline, the Prismic lead, a short header, and
   await expect(h1).toHaveText("Thanks for joining us.");
   await expect(h1.locator(".dot")).toHaveCSS("color", "rgb(166, 90, 58)"); // --oda-terracotta
   await expect(page.getByText("Lorem ipsum dolor sit amet, consectetur adipiscing elit.")).toBeVisible();
-  await expect(page.getByRole("banner").getByRole("link", { name: "See our work" })).toHaveAttribute("href", "/");
+  await expect(page.getByRole("banner").getByRole("link", { name: "See our work" })).toHaveAttribute("href", "/#projects");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
   await expect(page).toHaveTitle("Fixture thank-you title");
 });
@@ -94,6 +95,7 @@ test("contact details come from the home page's first Contact slice, shown or no
   await form.getByRole("radio", { name: "Architecture" }).check();
   await form.getByRole("textbox", { name: "Name" }).fill("Lorem Ipsum");
   await form.getByRole("textbox", { name: "Email" }).fill("lorem@example.com");
+  await form.getByRole("textbox", { name: "Location" }).fill("Chennai");
   await form.getByRole("textbox", { name: "About your project" }).fill("Dolor sit amet.");
   await form.getByRole("button", { name: "Send" }).click();
 

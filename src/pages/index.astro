@@ -16,18 +16,19 @@ const contactId = home.sections.find((s) => s.type === "contact")?.id;
 
 <Page meta={home.meta}>
   <header>
-    <a href="/"><img src={lockup.src} alt="One Dream Architecture" /></a>
+    <a class="brand" href="/"><img src={lockup.src} alt="One Dream Architecture" /></a>
+    {contactId && <a class="btn cta" href={`#${contactId}`}>Start a project</a>}
     <button class="menu-btn" type="button" popovertarget="site-nav">Menu</button>
     <nav class="site" id="site-nav" popover aria-label="Main">
       <button class="close" type="button" popovertarget="site-nav" popovertargetaction="hide">Close</button>
-      {home.sections.filter((s) => s.menuLabel).map((s) => <a href={`#${s.id}`}>{s.menuLabel}</a>)}
+      {home.sections.filter((s) => s.menuLabel).map((s) => <a class:list={{ "to-cta": s.id === contactId }} href={`#${s.id}`}>{s.menuLabel}</a>)}
     </nav>
   </header>
   <main>
     <section class="hero">
       <Fragment set:html={home.heroHeadlineHTML} />
       <div class="side">
-        <p class="muted">{home.heroSubheadline}</p>
+        <p class="tagline">{home.heroTagline}</p>
         {contactId && <a class="btn" href={`#${contactId}`}>Start a project</a>}
       </div>
     </section>
@@ -54,6 +55,14 @@ const contactId = home.sections.find((s) => s.type === "contact")?.id;
   nav.addEventListener("click", (e) => {
     if ((e.target as Element).closest("a") && nav.matches(":popover-open")) nav.hidePopover();
   });
+  // Once the hero's Start a project slides under the sticky header, the header shows its own (site.css: header.past).
+  const heroCta = document.querySelector(".hero .btn");
+  const header = document.querySelector("header")!;
+  const top = header.offsetHeight;
+  if (heroCta)
+    new IntersectionObserver(([e]) => header.classList.toggle("past", !e.isIntersecting && e.boundingClientRect.top < top), {
+      rootMargin: `-${top}px 0px 0px 0px`,
+    }).observe(heroCta);
   // An open sheet would stay in the top layer when the window widens; closing it lets the nav sit inline.
   matchMedia("(min-width: 860px)").addEventListener("change", (e) => e.matches && nav.matches(":popover-open") && nav.hidePopover());
 </script>

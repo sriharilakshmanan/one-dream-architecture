@@ -21,6 +21,6 @@ test("the privacy page has the short header back home, and the footer", async ({
 
   const header = page.getByRole("banner");
   await expect(header.getByRole("link", { name: "One Dream Architecture, home" })).toHaveAttribute("href", "/");
-  await expect(header.getByRole("link", { name: "See our work" })).toHaveAttribute("href", "/");
+  await expect(header.getByRole("link", { name: "See our work" })).toHaveAttribute("href", "/#projects");
   await expect(page.getByRole("contentinfo")).toContainText("One Dream Architecture · Chennai");
 });

@@ -13,7 +13,7 @@ This page says what we collect, why, and how long we keep it. We're One Dream Ar
 
 ## When you write to us
 
-The contact form asks for your name, email, phone (optional), what you need help with, and a message. If you write from the page you see after a Webinar, the form also sends the Webinar name from that page's link.
+The contact form asks for your name, email, phone (optional), location, what you need help with, and a message. If you write from the page you see after a Webinar, the form also sends the Webinar name from that page's link.
 
 We use these details only to reply to you. The form is sent through Web3Forms, which forwards it to our inbox by email. Its servers are in the US, and it deletes its logs every two months.
 

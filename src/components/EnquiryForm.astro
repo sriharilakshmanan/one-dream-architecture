@@ -47,15 +47,14 @@ const projectTypes = ["Whole project (A to Z)", "Architecture", "Planning", "Con
     <input type="tel" id={`${id}-phone`} name="phone" autocomplete="tel" />
   </div>
   <div class="f">
-    <label for={`${id}-location`}>Location</label>
-    <input type="text" id={`${id}-location`} name="location" autocomplete="address-level2" required
-      placeholder="District or State, or Country if outside India" aria-describedby={`${id}-location-err`} />
+    <label for={`${id}-location`}>Location <span class="opt">(city or district, and country if outside India)</span></label>
+    <input type="text" id={`${id}-location`} name="location" autocomplete="address-level2" required aria-describedby={`${id}-location-err`} />
     <p class="err" id={`${id}-location-err`}></p>
   </div>
   <div class="f">
     <label for={`${id}-message`}>About your project</label>
     <textarea id={`${id}-message`} name="message" required aria-describedby={`${id}-message-err`}
-      placeholder="Where it is, what you have in mind, and roughly when."></textarea>
+      placeholder="What you have in mind, and roughly when."></textarea>
     <p class="err" id={`${id}-message-err`}></p>
   </div>
   <div class="send">
@@ -64,7 +63,7 @@ const projectTypes = ["Whole project (A to Z)", "Architecture", "Planning", "Con
       <a href={`mailto:${email}`}>{email}</a>{whatsappURL && <> or <a href={whatsappURL}>message us on WhatsApp</a></>}.
     </div>
     <button class="btn" type="submit">Send</button>
-    <p class="privacy">We use these details only to reply to you. See our <a href="/privacy-policy">privacy policy</a>.</p>
+    <p class="privacy">You’ll hear back within 48 hours. We use your details only to reply; see our <a href="/privacy-policy">privacy policy</a>.</p>
   </div>
 </form>
 <p class="vh" role="status"></p>
@@ -80,7 +79,7 @@ const projectTypes = ["Whole project (A to Z)", "Architecture", "Planning", "Con
     project_type: "Choose what you need help with.",
     name: "Enter your name.",
     email: "Enter an email we can reply to, like name@example.com.",
-    location: "Enter your district, state or country.",
+    location: "Enter your city or district.",
     message: "Tell us a little about the project.",
   };
 
@@ -147,7 +146,7 @@ const projectTypes = ["Whole project (A to Z)", "Architecture", "Planning", "Con
       const phone = String(data.phone ?? "").trim();
       sent.querySelector("h2")!.textContent = `Thanks, ${String(data.name).trim().split(/\s+/)[0]}. Your message is with us.`;
       sent.querySelector("p")!.textContent =
-        `We’ll reply by email or phone, using the details you gave: ${data.email}${phone ? `, ${phone}` : ""}.`;
+        `We’ll be in touch within 48 hours at ${data.email}${phone ? ` or ${phone}` : ""}.`;
       status.textContent = "Message sent.";
       form.hidden = true;
       sent.hidden = false;

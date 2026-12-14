@@ -48,14 +48,14 @@ test("each Testimonial shows its quote and attribution", async ({ page }) => {
 test.describe("on a phone", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test("the Testimonials carousel steps to the last one, with the next peeking in until then", async ({ page }) => {
+  test("the Testimonials carousel swipes to the last one, with the next peeking in and no visible controls", async ({ page }) => {
     await page.goto("/");
     const clients = page.getByRole("region", { name: "Clients" });
-    const next = clients.getByRole("button", { name: "Next" });
     await clients.scrollIntoViewIfNeeded();
     await expect(clients.getByRole("figure").nth(1)).toBeInViewport({ ratio: 0.05 });
-    await next.click();
+    await expect(clients.getByRole("button")).toHaveCount(0);
+    await expect(clients.locator(".dots")).toBeHidden();
+    await clients.locator(".track").evaluate((t) => t.scrollTo({ left: t.scrollWidth }));
     await expect(clients).toContainText("2 / 2");
-    await expect(next).toBeDisabled();
   });
 });

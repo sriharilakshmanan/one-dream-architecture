@@ -27,19 +27,19 @@
             "placeholder_false": "false"
           }
         },
-        "headline": {
+        "title": {
           "type": "StructuredText",
           "config": {
-            "label": "Headline",
+            "label": "Title",
             "placeholder": "",
             "single": "heading2,em",
             "allowTargetBlank": false
           }
         },
-        "subheadline": {
+        "tagline": {
           "type": "Text",
           "config": {
-            "label": "Subheadline",
+            "label": "Tagline",
             "placeholder": ""
           }
         },
