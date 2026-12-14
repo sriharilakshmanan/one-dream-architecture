@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const port = 4391;
+// PORT lets parallel worktrees run the suite side by side.
+const port = Number(process.env.PORT ?? 4391);
 
 // The single test seam: the static site, built from recorded Prismic responses in tests/fixtures.
 export default defineConfig({
