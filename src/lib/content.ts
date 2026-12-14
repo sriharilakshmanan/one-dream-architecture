@@ -7,6 +7,8 @@ type HomeDocument = prismic.PrismicDocument<
     hero_headline: prismic.RichTextField;
     hero_subheadline: prismic.KeyTextField;
     instagram_url: prismic.LinkField;
+    meta_title: prismic.KeyTextField;
+    meta_description: prismic.KeyTextField;
   },
   "homepage"
 >;
@@ -15,6 +17,9 @@ type PolicyDocument = prismic.PrismicDocument<
   {
     title: prismic.RichTextField;
     body_text: prismic.RichTextField;
+    meta_title: prismic.KeyTextField;
+    meta_description: prismic.KeyTextField;
+    meta_image: prismic.ImageField;
   },
   "policy"
 >;
@@ -22,13 +27,19 @@ type PolicyDocument = prismic.PrismicDocument<
 export type Policy = {
   titleHTML: string;
   bodyHTML: string;
+  meta: Meta;
 };
 
 export type Home = {
   heroHeadlineHTML: string;
   heroSubheadline: string;
   instagramURL: string | null;
+  meta: Meta;
 };
+
+// What a page tells search engines and link previews. Empty fields fall back to the site's defaults in the layout.
+// `image` is a meta_image URL where the type has one; without it, previews use the Lockup.
+export type Meta = { title: string; description: string; image?: string | null };
 
 async function client() {
   const repository = import.meta.env.PRISMIC_REPOSITORY;
@@ -45,6 +56,7 @@ export async function getHome(): Promise<Home> {
     heroHeadlineHTML: headingsHTML(doc.data.hero_headline),
     heroSubheadline: doc.data.hero_subheadline ?? "",
     instagramURL: prismic.asLink(doc.data.instagram_url),
+    meta: { title: doc.data.meta_title ?? "", description: doc.data.meta_description ?? "" },
   };
 }
 
@@ -53,5 +65,10 @@ export async function getPolicy(uid: string): Promise<Policy> {
   return {
     titleHTML: headingsHTML(doc.data.title),
     bodyHTML: headingsHTML(doc.data.body_text),
+    meta: {
+      title: doc.data.meta_title ?? "",
+      description: doc.data.meta_description ?? "",
+      image: prismic.asImageSrc(doc.data.meta_image, { width: 1200 }),
+    },
   };
 }

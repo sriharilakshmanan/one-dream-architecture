@@ -48,7 +48,9 @@
         "instagram_url": {
           "link_type": "Web",
           "url": "https://www.instagram.com/instagram/"
-        }
+        },
+        "meta_title": "Fixture home title",
+        "meta_description": "Fixture home description."
       }
     }
   ]
