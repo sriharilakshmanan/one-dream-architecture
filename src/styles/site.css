@@ -38,7 +38,9 @@ footer { border-top: 1px solid var(--color-border); padding: 24px 0; font-size: 
 /* Contact (F2): the closing bookend to the hero. Same light/medium type, 3/9 grid, details beside the form. */
 .contact { border-top: var(--rule); padding: 56px 0 72px; display: grid; gap: 40px; }
 .contact h2 { font-size: clamp(2.4rem, 6.5vw, 5.25rem); line-height: 1; letter-spacing: -.03em; max-width: 15ch; text-wrap: balance; }
-.contact h2 em { font-style: normal; font-weight: var(--weight-light); }
+/* The thank-you headline (an h1 from Prismic) runs smaller than the home Contact headline. */
+.contact h1 { font-size: clamp(2rem, 4.6vw, 3.8rem); line-height: 1.05; letter-spacing: -.03em; max-width: 20ch; text-wrap: balance; }
+.contact :is(h1, h2) em { font-style: normal; font-weight: var(--weight-light); }
 .contact .lead { font-size: var(--text-lead); font-weight: var(--weight-light); line-height: 1.5; max-width: 44ch; margin-top: 20px; text-wrap: pretty; }
 .cgrid { display: grid; gap: 40px; }
 @media (min-width: 860px) { .contact { padding: 80px 0 96px; gap: 56px; } .cgrid { grid-template-columns: 3fr 9fr; column-gap: 16px; } }

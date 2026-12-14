@@ -1,0 +1,41 @@
+---
+// The After-Webinar page: webinar.gg sends Attendees here as /thank-you?webinar=<short-name>.
+import Contact from "../components/Contact.astro";
+import ShortHeader from "../components/ShortHeader.astro";
+import Webinars from "../components/Webinars.astro";
+import Page from "../layouts/Page.astro";
+import { getHome, getThankYou } from "../lib/content";
+
+const [home, thankYou] = await Promise.all([getHome(), getThankYou()]);
+// Contact details come from the home page's Contact slice; the list from its visible Webinars slices.
+const contact = home.sections.find((s) => s.type === "contact");
+const webinars = home.sections
+  .flatMap((s) => (s.type === "webinars" ? s.webinars : []))
+  .sort((a, b) => a.start.localeCompare(b.start));
+---
+
+<Page meta={{ ...thankYou.meta, title: thankYou.meta.title || "Thank you · One Dream Architecture" }} noindex>
+  <ShortHeader />
+  <main>
+    <Contact
+      email={contact?.email ?? ""}
+      phone={contact?.phone ?? ""}
+      address={contact?.address ?? ""}
+      whatsappURL={contact?.whatsappURL ?? null}
+      headlineHTML={thankYou.headlineHTML}
+      subheadline={thankYou.subheadline}
+      subject="After-Webinar enquiry"
+    >
+      <input type="hidden" name="webinar" disabled data-webinar />
+    </Contact>
+    {webinars.length > 0 && <Webinars id="webinars" menuLabel="Upcoming Webinars" webinars={webinars} />}
+  </main>
+</Page>
+
+<script>
+  // The site is static, so the short name is read here. Only letters, digits, _ and - are kept; with none left, the field stays out.
+  const webinar = (new URLSearchParams(location.search).get("webinar") ?? "").replace(/[^A-Za-z0-9_-]/g, "");
+  const input = document.querySelector<HTMLInputElement>("[data-webinar]")!;
+  input.value = webinar;
+  input.disabled = !webinar;
+</script>

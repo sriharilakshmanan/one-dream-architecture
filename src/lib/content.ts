@@ -292,3 +292,29 @@ export async function getPolicy(uid: string): Promise<Policy> {
     },
   };
 }
+
+type ThankYouDocument = prismic.PrismicDocument<
+  {
+    headline: prismic.RichTextField;
+    subheadline: prismic.KeyTextField;
+    meta_title: prismic.KeyTextField;
+    meta_description: prismic.KeyTextField;
+    meta_image: prismic.ImageField;
+  },
+  "thank_you_page"
+>;
+
+export type ThankYou = { headlineHTML: string; subheadline: string; meta: Meta };
+
+export async function getThankYou(): Promise<ThankYou> {
+  const doc = await (await client()).getSingle<ThankYouDocument>("thank_you_page");
+  return {
+    headlineHTML: headingsHTML(doc.data.headline),
+    subheadline: doc.data.subheadline ?? "",
+    meta: {
+      title: doc.data.meta_title ?? "",
+      description: doc.data.meta_description ?? "",
+      image: prismic.asImageSrc(doc.data.meta_image, { width: 1200 }),
+    },
+  };
+}

@@ -1,0 +1,33 @@
+{
+  "page": 1,
+  "results_per_page": 1,
+  "results_size": 1,
+  "total_results_size": 1,
+  "total_pages": 1,
+  "next_page": null,
+  "prev_page": null,
+  "results": [
+    {
+      "id": "thank-you-fixture",
+      "uid": null,
+      "url": null,
+      "type": "thank_you_page",
+      "href": "https://fixture.cdn.prismic.io/api/v2/documents/search?ref=fixture-ref",
+      "tags": [],
+      "first_publication_date": "2026-12-01T00:00:00+0000",
+      "last_publication_date": "2026-12-01T00:00:00+0000",
+      "slugs": [],
+      "linked_documents": [],
+      "lang": "en-us",
+      "alternate_languages": [],
+      "data": {
+        "headline": [{ "type": "heading1", "text": "Thanks for joining us.", "spans": [{ "start": 19, "end": 21, "type": "em" }] }],
+        "subheadline": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        "slices": [],
+        "meta_title": "Fixture thank-you title",
+        "meta_description": "Fixture thank-you description.",
+        "meta_image": {}
+      }
+    }
+  ]
+}
