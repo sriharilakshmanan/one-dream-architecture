@@ -1,14 +1,14 @@
 import { expect, test } from "@playwright/test";
 
 // Fixture slices, in order: Projects "Lorem" (shown), Projects "Hidden" (show on page off), Contact (shown), Projects "Ipsum" (shown),
-// then Services, About, About "Amet" and Clients (all shown).
+// then Services, About, About "Amet", Clients and Webinars (all shown).
 // Project photos live on Prismic's image CDN; tests don't fetch them.
 test.beforeEach(({ page }) => page.route("https://images.prismic.io/**", (r) => r.abort()));
 
 test("visible slices render in Prismic order; a slice with show on page off is absent", async ({ page }) => {
   await page.goto("/");
 
-  await expect(page.locator("main > section[id]").getByRole("heading", { level: 2 })).toHaveText(["Lorem", "Lorem ipsum dolor sit.", "Ipsum", "Services", "About", "Amet", "Clients"]);
+  await expect(page.locator("main > section[id]").getByRole("heading", { level: 2 })).toHaveText(["Lorem", "Lorem ipsum dolor sit.", "Ipsum", "Services", "About", "Amet", "Clients", "Webinars"]);
   await expect(page.getByText("Hidden")).toHaveCount(0);
 });
 
@@ -17,7 +17,7 @@ test("the menu lists the visible slices in page order and links to their section
 
   const nav = page.getByRole("navigation", { name: "Main" });
   await expect(page.getByRole("button", { name: "Menu" })).toBeHidden();
-  await expect(nav.getByRole("link")).toHaveText(["Lorem", "Contact", "Ipsum", "Services", "About", "Amet", "Clients"]);
+  await expect(nav.getByRole("link")).toHaveText(["Lorem", "Contact", "Ipsum", "Services", "About", "Amet", "Clients", "Webinars"]);
   for (const link of await nav.getByRole("link").all()) {
     const id = (await link.getAttribute("href"))!.slice(1);
     await expect(page.locator(`section[id="${id}"]`)).toHaveCount(1);

@@ -3,10 +3,12 @@ import lockup from "../../docs/design/logo/svg/oda-lockup-horizontal-light.svg";
 import About from "../components/About.astro";
 import Clients from "../components/Clients.astro";
 import Contact from "../components/Contact.astro";
+import NextWebinar from "../components/NextWebinar.astro";
 import Page from "../layouts/Page.astro";
 import { getHome } from "../lib/content";
 import Projects from "../components/Projects.astro";
 import Services from "../components/Services.astro";
+import Webinars from "../components/Webinars.astro";
 
 const home = await getHome();
 ---
@@ -28,6 +30,7 @@ const home = await getHome();
         <a class="btn" href="#contact">Start a project</a>
       </div>
     </section>
+    <NextWebinar sections={home.sections} />
     {/* One line per slice type; a new slice adds its line here and its case in content.ts. */}
     {
       home.sections.map((s) => (
@@ -37,6 +40,7 @@ const home = await getHome();
           {s.type === "services" && <Services {...s} />}
           {s.type === "about" && <About {...s} />}
           {s.type === "clients" && <Clients {...s} />}
+          {s.type === "webinars" && <Webinars {...s} />}
         </>
       ))
     }
