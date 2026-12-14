@@ -53,8 +53,7 @@ test.describe("on a phone", () => {
     const clients = page.getByRole("region", { name: "Clients" });
     await clients.scrollIntoViewIfNeeded();
     await expect(clients.getByRole("figure").nth(1)).toBeInViewport({ ratio: 0.05 });
-    await expect(clients.getByRole("button")).toHaveCount(2);
-    for (const b of await clients.getByRole("button").all()) await expect(b).toBeHidden();
+    await expect(clients.getByRole("button")).toHaveCount(0);
     await expect(clients.locator(".dots")).toBeHidden();
     await clients.locator(".track").evaluate((t) => t.scrollTo({ left: t.scrollWidth }));
     await expect(clients).toContainText("2 / 2");
