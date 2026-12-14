@@ -1,11 +1,11 @@
 ---
 // The upcoming Webinars list. Reused wherever Webinars are listed; its script keeps every list on the page current.
 import type { Section } from "../lib/content";
-import { istDay, istTime } from "../lib/ist";
+import { inr, istDay, istTime } from "../lib/ist";
 
 type Props = Omit<Extract<Section, { type: "webinars" }>, "type" | "titleHTML"> & { titleHTML?: string };
 const { id, menuLabel, titleHTML, webinars } = Astro.props;
-const price = (inr: number | null) => (inr == null ? null : `₹${inr.toLocaleString("en-IN")}`);
+const price = (n: number | null) => (n == null ? null : inr(n));
 ---
 
 <section id={id} class="sec webinars">
@@ -13,7 +13,7 @@ const price = (inr: number | null) => (inr == null ? null : `₹${inr.toLocaleSt
   <ul class="wl">
     {
       webinars.map((w) => (
-        <li class:list={["wi", { "is-sold": w.soldOut }]} data-start={w.start}>
+        <li class:list={["wi", { "is-sold": w.soldOut }]} data-start={w.start} data-price={price(w.priceINR) ?? ""}>
           <p class="when muted">
             <b class="day">{istDay(w.start)}</b> <span>{istTime(w.start)}</span>
           </p>
@@ -52,9 +52,9 @@ const price = (inr: number | null) => (inr == null ? null : `₹${inr.toLocaleSt
     if (!next) return;
     if (!li) return next.remove();
     next.querySelector(".when")!.textContent = `${istDay(li.dataset.start!, now)}, ${istTime(li.dataset.start!)}`;
-    const a = next.querySelector<HTMLAnchorElement>("a.book")!;
-    a.href = li.querySelector<HTMLAnchorElement>("a.book")!.href;
-    a.textContent = li.querySelector("h3")!.textContent;
+    next.querySelector<HTMLAnchorElement>("a.book")!.href = li.querySelector<HTMLAnchorElement>("a.book")!.href;
+    next.querySelector(".title")!.textContent = li.querySelector("h3")!.textContent;
+    next.querySelector(".price")!.textContent = li.dataset.price ? ` · ${li.dataset.price}` : "";
     next.querySelector<HTMLAnchorElement>("a.all")!.href = `#${li.closest("section")!.id}`;
   }
   prune();

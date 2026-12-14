@@ -45,16 +45,18 @@ test("the Next Webinar line skips a sold-out first Webinar", async ({ page }) =>
 
   await expect(nextLine(page)).toContainText("Next Webinar");
   await expect(nextLine(page)).toContainText("Thu, 31 Dec, 6:30 pm IST");
-  await expect(nextLine(page).getByRole("link", { name: "Ipsum webinar" })).toHaveAttribute("href", "https://webinar.gg/webinar-page/ipsum");
+  await expect(nextLine(page)).toContainText("Ipsum webinar · ₹999");
+  await expect(nextLine(page).getByRole("link", { name: "Book on webinar.gg" })).toHaveAttribute("href", "https://webinar.gg/webinar-page/ipsum");
   await expect(nextLine(page).getByRole("link", { name: "All Webinars" })).toHaveAttribute("href", "#webinars");
 });
 
 test("the Next Webinar line moves on when its Webinar starts, and hides when only sold-out ones are left", async ({ page }) => {
   await visitAt(page, "2099-12-31T12:59:00Z");
-  await expect(nextLine(page).getByRole("link", { name: "Ipsum webinar" })).toHaveCount(1);
+  await expect(nextLine(page)).toContainText("Ipsum webinar · ₹999");
 
   await page.clock.fastForward("02:00");
-  await expect(nextLine(page).getByRole("link", { name: "Dolor webinar" })).toHaveAttribute("href", "https://webinar.gg/webinar-page/dolor");
+  await expect(nextLine(page)).toContainText("Dolor webinar · ₹1,25,000");
+  await expect(nextLine(page).getByRole("link", { name: "Book on webinar.gg" })).toHaveAttribute("href", "https://webinar.gg/webinar-page/dolor");
   await expect(nextLine(page)).toContainText("Fri, 1 Jan, 2100, 9:00 am IST");
 
   await page.clock.fastForward("15:00:00");

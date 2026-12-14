@@ -236,19 +236,21 @@ nav.site[popover]::backdrop { background: color-mix(in srgb, var(--oda-ink) 35%,
   .wi .when span { display: block; }
 }
 
-/* Next Webinar: one ruled line under the hero. Phones: label and All Webinars on top, then when, then the Webinar to book. */
-.next { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "label all" "when when" "book book"; align-items: baseline;
+/* Next Webinar: one ruled line under the hero. Phones: label and All Webinars on top, then when, the Webinar and its price, then where to book. */
+.next { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "label all" "when when" "what what" "book book"; align-items: baseline;
         column-gap: 16px; border-bottom: var(--rule); font-size: var(--text-small); padding: 4px 0 16px; }
 /* A ruled section right below draws the line itself. */
 @media (min-width: 860px) { .next:has(+ :is(.sec, .contact)) { border-bottom: 0; } }
 .next .label { grid-area: label; color: var(--color-text-muted); }
 .next .when { grid-area: when; color: var(--color-text-muted); }
-.next .book { grid-area: book; font-size: var(--text-body); font-weight: var(--weight-medium); justify-self: start; padding-top: 2px; }
+.next .what { grid-area: what; font-size: var(--text-body); font-weight: var(--weight-medium); padding-top: 2px; }
+.next .book { grid-area: book; justify-self: start; display: inline-flex; align-items: center; min-height: 44px; }
 .next .all { grid-area: all; display: inline-flex; align-items: center; min-height: 44px; }
 @media (min-width: 860px) {
   .next { display: flex; gap: 0 16px; padding: 0; }
   .next > * { padding: 12px 0; }
   .next .when { color: inherit; }
-  .next .book { font-size: inherit; font-weight: inherit; padding-top: 12px; }
+  .next .what { font-size: inherit; padding-top: 12px; }
+  .next .book { min-height: 0; }
   .next .all { margin-left: auto; min-height: 0; }
 }

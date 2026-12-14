@@ -47,7 +47,7 @@ test("sending an empty form names each missing field and focuses the first", asy
   await expect(f.name).toHaveAttribute("aria-invalid", "true");
   await expect(f.email).toHaveAccessibleDescription("Enter an email we can reply to, like name@example.com.");
   await expect(f.email).toHaveAttribute("aria-invalid", "true");
-  await expect(f.location).toHaveAccessibleDescription("Enter your district, state or country.");
+  await expect(f.location).toHaveAccessibleDescription("Enter your city or district.");
   await expect(f.location).toHaveAttribute("aria-invalid", "true");
   await expect(f.message).toHaveAccessibleDescription("Tell us a little about the project.");
   await expect(f.message).toHaveAttribute("aria-invalid", "true");
@@ -109,7 +109,7 @@ test("a valid enquiry is sent to Web3Forms as JSON and confirmed", async ({ page
   release();
 
   await expect(page.getByRole("heading", { name: "Thanks, Lorem. Your message is with us." })).toBeVisible();
-  await expect(page.getByText("We’ll reply by email or phone, using the details you gave: lorem@example.com, +91 00000 00003.")).toBeVisible();
+  await expect(page.getByText("We’ll be in touch within 48 hours at lorem@example.com or +91 00000 00003.")).toBeVisible();
   await expect(page.getByRole("status")).toHaveText("Message sent.");
   await expect(f.form).toBeHidden();
   expect(sent).toEqual([
