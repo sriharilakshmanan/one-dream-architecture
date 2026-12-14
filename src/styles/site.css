@@ -12,7 +12,7 @@ p { margin: 0; }
 
 .muted { color: var(--color-text-muted); }
 .wrap { --rule: 1px solid var(--color-border-strong); max-width: 1240px; margin: 0 auto; padding: 0 16px; }
-@media (min-width: 720px) { .wrap { padding: 0 40px; } }
+@media (min-width: 860px) { .wrap { padding: 0 40px; } }
 .btn { display: inline-block; background: var(--color-action-bg); color: var(--color-action-text); padding: 12px 22px;
        font-weight: var(--weight-semibold); font-size: var(--text-small); text-decoration: none; }
 
@@ -63,7 +63,7 @@ footer { border-top: 1px solid var(--color-border); padding: 24px 0; font-size: 
 .err { color: var(--error); font-size: var(--text-small); font-weight: var(--weight-medium); }
 .err:empty { display: none; }
 .pair { display: grid; gap: 28px; }
-@media (min-width: 720px) { .pair { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 860px) { .pair { grid-template-columns: 1fr 1fr; } }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 2px; }
 .pills label { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; cursor: pointer;
       border: 1px solid var(--color-border-strong); font-size: var(--text-small); transition: background-color .15s, color .15s; }
@@ -114,7 +114,7 @@ nav.site[popover]::backdrop { background: color-mix(in srgb, var(--oda-ink) 35%,
 .ptitle { font-size: var(--text-h1); margin: 64px 0 48px; }
 .plist { display: grid; gap: 96px; margin-bottom: 96px; }
 .proj img { width: 100%; height: auto; }
-@media (min-width: 720px) {
+@media (min-width: 860px) {
   .proj { width: 62%; }
   .proj.right { margin-left: auto; }
   .proj.wide { width: 100%; }
@@ -135,7 +135,7 @@ nav.site[popover]::backdrop { background: color-mix(in srgb, var(--oda-ink) 35%,
 .creds { display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 12px 0; border-block: 1px solid var(--color-border); font-size: var(--text-small); }
 .creds b { color: var(--color-text); font-weight: var(--weight-semibold); }
 .team { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 12px; }
-@media (min-width: 720px) { .team { gap: 24px; } }
+@media (min-width: 860px) { .team { gap: 24px; } }
 .team figure { margin: 0; }
 .team img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: var(--color-bg-subtle); }
 .team figcaption { padding-top: 10px; display: grid; gap: 2px; }
@@ -172,4 +172,4 @@ nav.site[popover]::backdrop { background: color-mix(in srgb, var(--oda-ink) 35%,
 .next > * { padding: 6px 0; }
 .next a { padding: 10px 0; }
 .next .label { color: var(--color-text-muted); }
-@media (min-width: 720px) { .next { padding: 0; } .next > * { padding: 12px 0; } .next .all { margin-left: auto; } }
+@media (min-width: 860px) { .next { padding: 0; } .next > * { padding: 12px 0; } .next .all { margin-left: auto; } }
