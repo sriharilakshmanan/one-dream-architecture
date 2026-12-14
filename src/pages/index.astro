@@ -27,7 +27,7 @@ const contactId = home.sections.find((s) => s.type === "contact")?.id;
     <section class="hero">
       <Fragment set:html={home.heroHeadlineHTML} />
       <div class="side">
-        <p class="muted">{home.heroTagline}</p>
+        <p class="tagline">{home.heroTagline}</p>
         {contactId && <a class="btn" href={`#${contactId}`}>Start a project</a>}
       </div>
     </section>

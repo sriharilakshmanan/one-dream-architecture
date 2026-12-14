@@ -1,5 +1,6 @@
 ---
 // A swipeable row of slides (native scroll snap), with Previous/Next and a count when there's more than one.
+// Project photos on phones show dots instead (site.css), so the controls don't cover the photo.
 // Each child of the default slot is one slide.
 interface Props {
   label: string;
@@ -20,6 +21,7 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d={arrow} transform="rotate(180 10 10)" /></svg>
         </button>
         <span class="count num" aria-live="polite"><span class="at">1</span> / {count}</span>
+        <span class="dots" aria-hidden="true">{Array.from({ length: count }, (_, i) => <i class:list={{ on: i === 0 }} />)}</span>
         <button type="button" aria-label="Next">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d={arrow} /></svg>
         </button>
@@ -33,6 +35,7 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
     const track = car.querySelector<HTMLElement>(".track")!;
     const [prev, next] = car.querySelectorAll<HTMLButtonElement>(".ctl button");
     const at = car.querySelector(".at")!;
+    const dots = car.querySelectorAll(".dots i");
     const n = track.children.length;
     // One step is a slide plus the gap; slides may be narrower than the track, so the next one peeks in.
     const step = () => track.children[1].getBoundingClientRect().left - track.children[0].getBoundingClientRect().left;
@@ -41,6 +44,7 @@ const arrow = "M4 10h12M11 5l5 5-5 5";
     const update = () => {
       const i = index();
       at.textContent = String(i + 1);
+      dots.forEach((d, j) => d.classList.toggle("on", j === i));
       prev.disabled = i === 0;
       next.disabled = i === n - 1;
     };

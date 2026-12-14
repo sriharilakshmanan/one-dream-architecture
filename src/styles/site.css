@@ -16,7 +16,7 @@ p { margin: 0; }
 .num { font-variant-numeric: tabular-nums; }
 .wrap { --rule: 1px solid var(--color-border-strong); max-width: 1240px; margin: 0 auto; padding: 0 16px; }
 @media (min-width: 860px) { .wrap { padding: 0 40px; } }
-.btn { display: inline-block; background: var(--color-action-bg); color: var(--color-action-text); padding: 12px 22px;
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; background: var(--color-action-bg); color: var(--color-action-text);
        font-weight: var(--weight-semibold); font-size: var(--text-small); text-decoration: none; border-radius: var(--radius); }
 
 /* The Mark's terracotta O as the full stop on every H1 and H2 that ends in one. */
@@ -31,7 +31,8 @@ header img { height: 36px; width: auto; }
 
 .hero { display: grid; gap: 24px; padding: 48px 0 32px; border-bottom: var(--rule); }
 .hero h1 { font-size: clamp(2.6rem, 12vw, 4.5rem); line-height: .95; letter-spacing: -.035em; text-wrap: balance; }
-.hero .side { display: grid; gap: 16px; align-content: end; justify-items: start; }
+.hero .side { display: grid; gap: 24px; align-content: end; justify-items: start; }
+.hero .tagline { font-size: var(--text-lead); font-weight: var(--weight-light); line-height: 1.5; text-wrap: pretty; }
 @media (min-width: 860px) { .hero { grid-template-columns: 9fr 3fr; } .hero h1 { font-size: clamp(2.6rem, 9vw, 7.5rem); } }
 
 footer { border-top: 1px solid var(--color-border); padding: 24px 0; font-size: var(--text-small);
@@ -47,6 +48,8 @@ footer { border-top: 1px solid var(--color-border); padding: 24px 0; font-size: 
 .contact .lead { font-size: var(--text-lead); font-weight: var(--weight-light); line-height: 1.5; max-width: 44ch; margin-top: 20px; text-wrap: pretty; }
 .cgrid { display: grid; gap: 40px; }
 @media (min-width: 860px) { .contact { padding: 48px 0; gap: 56px; } .cgrid { grid-template-columns: 3fr 9fr; column-gap: 16px; } }
+/* Phones: the details list follows the form, so the form starts right under the title. */
+@media (max-width: 859px) { .cdl { order: 1; } }
 .cdl { margin: 0; display: grid; gap: 16px 32px; align-content: start; overflow-wrap: anywhere; }
 .cdl dd { margin: 4px 0 0; }
 .cdl a { display: inline-block; padding: 6px 0; }
@@ -75,7 +78,7 @@ footer { border-top: 1px solid var(--color-border); padding: 24px 0; font-size: 
 .pills label:has(:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .pills label:has([aria-invalid=true]) { border-color: var(--error); }
 .send { display: grid; gap: 12px; justify-items: start; }
-button.btn { border: 0; font-family: inherit; cursor: pointer; min-height: 48px; padding: 0 28px; }
+button.btn { border: 0; font-family: inherit; cursor: pointer; }
 button.btn[disabled] { opacity: .65; cursor: progress; }
 .privacy { font-size: var(--text-small); color: var(--color-text-muted); }
 .privacy a { color: inherit; }
@@ -150,6 +153,16 @@ nav.site[popover]::backdrop { background: color-mix(in srgb, var(--oda-ink) 35%,
 .proj .car { position: relative; }
 .proj .ctl { position: absolute; right: 12px; bottom: 12px; padding: 4px; gap: 2px; background: var(--color-bg); border-radius: calc(var(--radius) + 4px); }
 .proj .ctl button { border-color: transparent; }
+.ctl .dots { display: none; }
+@media (max-width: 859px) {
+  .proj .ctl { left: 50%; right: auto; bottom: 12px; transform: translateX(-50%); padding: 7px 9px; gap: 6px; border-radius: 999px;
+      background: color-mix(in srgb, var(--oda-ink) 45%, transparent); }
+  .proj .ctl button { display: none; }
+  .proj .ctl .count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .proj .ctl .dots { display: flex; gap: 6px; }
+  .dots i { width: 6px; height: 6px; border-radius: 50%; background: color-mix(in srgb, var(--oda-limewash) 50%, transparent); transition: background-color .2s; }
+  .dots i.on { background: var(--oda-limewash); }
+}
 
 /* Every section but Contact: its title, then the content, one column.
    Sections (Contact too) are ruled off on wide screens only; on a phone the titles and space do it, leaving rules to the lists inside. */
@@ -157,8 +170,17 @@ nav.site[popover]::backdrop { background: color-mix(in srgb, var(--oda-ink) 35%,
 /* Section titles, Contact's included, speak like the hero headline at one size; only the hero is bigger. */
 :is(.sec, .contact > div) > h2 { font-size: clamp(2.2rem, 10vw, 3rem); line-height: 1; letter-spacing: -.03em; text-wrap: balance; }
 @media (min-width: 860px) { .sec { padding: 48px 0; } .sec, .contact { border-top: var(--rule); } :is(.sec, .contact > div) > h2 { font-size: clamp(2.4rem, 5vw, 4.25rem); } }
-.svc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-.svc li { border-top: 1px solid var(--color-border); padding: 16px 16px 16px 0; }
+/* Services: the Firm's stages as one ruled line in project order, A to Z. Down the left on phones, across on wide screens; a tick marks each stage. */
+.svc { list-style: none; margin: 0; padding: 0 0 0 24px; display: grid; gap: 32px; border-left: var(--rule); }
+.svc li { position: relative; }
+.svc li::before { content: ""; position: absolute; left: -24px; top: .8em; width: 12px; border-top: var(--rule); }
+.svc .num { font-size: var(--text-small); color: var(--color-text-muted); margin-bottom: 4px; }
+.svc .muted { max-width: 40ch; }
+@media (min-width: 860px) {
+  .svc { padding: 0; border-left: 0; border-top: var(--rule); grid-auto-flow: column; grid-auto-columns: 1fr; gap: 24px; }
+  .svc li { padding-top: 24px; }
+  .svc li::before { left: 0; top: 0; width: 0; height: 12px; border-top: 0; border-left: var(--rule); }
+}
 .svc h3 { font-size: var(--text-h4); line-height: 1.25; margin-bottom: 6px; }
 .about { display: grid; gap: 32px; }
 /* About: the photo at full width, then the statement; the credentials sit beside it on wide screens like a drawing's title block. */
