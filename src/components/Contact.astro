@@ -1,10 +1,11 @@
 ---
 // The Contact slice: headline, ways to reach the Firm, and the enquiry form beside them.
+// /thank-you reuses it with its own headline and subject; extra hidden form fields go in the default slot.
 import type { Contact } from "../lib/content";
 import EnquiryForm from "./EnquiryForm.astro";
 
-type Props = Contact;
-const { headlineHTML, subheadline, email, phone, address, whatsappURL } = Astro.props;
+type Props = Contact & { subject?: string };
+const { headlineHTML, subheadline, email, phone, address, whatsappURL, subject = "Website enquiry" } = Astro.props;
 ---
 
 <section class="contact" id="contact">
@@ -19,6 +20,6 @@ const { headlineHTML, subheadline, email, phone, address, whatsappURL } = Astro.
       {whatsappURL && <div><dt class="label muted">WhatsApp</dt><dd><a href={whatsappURL}>Message us on WhatsApp</a></dd></div>}
       {address && <div><dt class="label muted">Studio</dt><dd>{address}</dd></div>}
     </dl>
-    <EnquiryForm subject="Website enquiry" email={email} whatsappURL={whatsappURL} />
+    <EnquiryForm subject={subject} email={email} whatsappURL={whatsappURL}><slot /></EnquiryForm>
   </div>
 </section>
