@@ -80,7 +80,7 @@ button.btn[disabled] { opacity: .65; cursor: progress; }
 .fail { border: 1px solid var(--error); padding: 14px 16px; max-width: 60ch; }
 .fail b { color: var(--error); font-weight: var(--weight-semibold); }
 .sent { display: grid; gap: 12px; max-width: 52ch; padding-top: 4px; }
-.sent h3 { font-size: var(--text-h3); line-height: 1.2; letter-spacing: -.005em; }
+.sent h2 { font-size: var(--text-h3); line-height: 1.2; letter-spacing: -.005em; }
 .sent:focus { outline: none; }
 
 /* Privacy page: a Prismic rich-text document, one column; measure kept to ~64ch. */
