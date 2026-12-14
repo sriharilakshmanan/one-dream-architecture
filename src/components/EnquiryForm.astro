@@ -47,6 +47,12 @@ const projectTypes = ["Whole project (A to Z)", "Architecture", "Planning", "Con
     <input type="tel" id={`${id}-phone`} name="phone" autocomplete="tel" />
   </div>
   <div class="f">
+    <label for={`${id}-location`}>Location</label>
+    <input type="text" id={`${id}-location`} name="location" autocomplete="address-level2" required
+      placeholder="District or State, or Country if outside India" aria-describedby={`${id}-location-err`} />
+    <p class="err" id={`${id}-location-err`}></p>
+  </div>
+  <div class="f">
     <label for={`${id}-message`}>About your project</label>
     <textarea id={`${id}-message`} name="message" required aria-describedby={`${id}-message-err`}
       placeholder="Where it is, what you have in mind, and roughly when."></textarea>
@@ -74,6 +80,7 @@ const projectTypes = ["Whole project (A to Z)", "Architecture", "Planning", "Con
     project_type: "Choose what you need help with.",
     name: "Enter your name.",
     email: "Enter an email we can reply to, like name@example.com.",
+    location: "Enter your district, state or country.",
     message: "Tell us a little about the project.",
   };
 

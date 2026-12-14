@@ -5,7 +5,7 @@ import { getHome, type Section } from "../lib/content";
 import EnquiryForm from "./EnquiryForm.astro";
 
 type Props = Omit<Extract<Section, { type: "contact" }>, "type" | "menuLabel"> & { subject?: string };
-const { id, headlineHTML, subheadline, email, phone, address, whatsappURL, subject = "Website enquiry" } = Astro.props;
+const { id, headlineHTML, subheadline, email, phone, address, whatsappURL, subject = "Enquiry from the website" } = Astro.props;
 const { instagramURL } = await getHome();
 ---
 
