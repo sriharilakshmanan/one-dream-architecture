@@ -1,0 +1,41 @@
+{
+  "page": 1,
+  "results_per_page": 1,
+  "results_size": 1,
+  "total_results_size": 1,
+  "total_pages": 1,
+  "next_page": null,
+  "prev_page": null,
+  "results": [
+    {
+      "id": "policy-fixture",
+      "uid": "privacy-policy",
+      "url": null,
+      "type": "policy",
+      "href": "https://fixture.cdn.prismic.io/api/v2/documents/search?ref=fixture-ref",
+      "tags": [],
+      "first_publication_date": "2026-12-01T00:00:00+0000",
+      "last_publication_date": "2026-12-01T00:00:00+0000",
+      "slugs": [],
+      "linked_documents": [],
+      "lang": "en-us",
+      "alternate_languages": [],
+      "data": {
+        "title": [{ "type": "heading1", "text": "Privacy Policy.", "spans": [] }],
+        "body_text": [
+          { "type": "paragraph", "text": "Lorem ipsum dolor sit amet. Write to lorem@example.com with any question.", "spans": [
+            { "start": 37, "end": 54, "type": "hyperlink", "data": { "link_type": "Web", "url": "mailto:lorem@example.com" } }
+          ] },
+          { "type": "heading2", "text": "Lorem ipsum dolor.", "spans": [] },
+          { "type": "paragraph", "text": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem.", "spans": [] },
+          { "type": "list-item", "text": "Ut enim ad minima veniam.", "spans": [] },
+          { "type": "list-item", "text": "Quis autem vel eum iure.", "spans": [] }
+        ],
+        "slices": [],
+        "meta_title": null,
+        "meta_description": null,
+        "meta_image": {}
+      }
+    }
+  ]
+}

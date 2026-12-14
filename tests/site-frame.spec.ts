@@ -34,5 +34,5 @@ test("the header, hero button and footer frame the page", async ({ page }) => {
   const footer = page.getByRole("contentinfo");
   await expect(footer).toContainText("One Dream Architecture · Chennai");
   await expect(footer.getByRole("link", { name: "Instagram" })).toHaveAttribute("href", "https://www.instagram.com/instagram/");
-  await expect(footer.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/privacy");
+  await expect(footer.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/privacy-policy");
 });

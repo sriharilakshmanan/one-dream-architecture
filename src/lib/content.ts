@@ -11,6 +11,19 @@ type HomeDocument = prismic.PrismicDocument<
   "homepage"
 >;
 
+type PolicyDocument = prismic.PrismicDocument<
+  {
+    title: prismic.RichTextField;
+    body_text: prismic.RichTextField;
+  },
+  "policy"
+>;
+
+export type Policy = {
+  titleHTML: string;
+  bodyHTML: string;
+};
+
 export type Home = {
   heroHeadlineHTML: string;
   heroSubheadline: string;
@@ -32,5 +45,13 @@ export async function getHome(): Promise<Home> {
     heroHeadlineHTML: headingsHTML(doc.data.hero_headline),
     heroSubheadline: doc.data.hero_subheadline ?? "",
     instagramURL: prismic.asLink(doc.data.instagram_url),
+  };
+}
+
+export async function getPolicy(uid: string): Promise<Policy> {
+  const doc = await (await client()).getByUID<PolicyDocument>("policy", uid);
+  return {
+    titleHTML: headingsHTML(doc.data.title),
+    bodyHTML: headingsHTML(doc.data.body_text),
   };
 }
