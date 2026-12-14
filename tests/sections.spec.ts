@@ -93,3 +93,14 @@ test("landscape photos run full width; others at 62%, alternating left and right
   expect(square.x + square.width).toBeCloseTo(s.x + s.width, 0);
   expect(landscape.width).toBeCloseTo(s.width, 0);
 });
+
+test("the header switches to the Menu button below 860px", async ({ page }) => {
+  await page.setViewportSize({ width: 859, height: 800 });
+  await page.goto("/");
+  await expect(page.getByRole("button", { name: "Menu" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Main" })).toBeHidden();
+
+  await page.setViewportSize({ width: 860, height: 800 });
+  await expect(page.getByRole("button", { name: "Menu" })).toBeHidden();
+  await expect(page.getByRole("navigation", { name: "Main" })).toBeVisible();
+});

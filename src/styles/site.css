@@ -93,7 +93,7 @@ nav.site a { text-decoration: none; display: inline-flex; align-items: center; m
 .doc .body h2 { font-size: var(--text-h4); padding-top: 24px; margin-top: 12px; border-top: 1px solid var(--color-border); }
 .doc .body ul, .doc .body ol { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
 
-/* Phone menu: a native popover sheet from the top; Esc and tapping outside close it. At 720px+ the same nav sits inline. */
+/* Phone menu: a native popover sheet from the top; Esc and tapping outside close it. At 860px+ the same nav sits inline. */
 .menu-btn, nav.site .close { font: inherit; font-size: var(--text-small); font-weight: var(--weight-semibold); color: inherit; background: none;
       cursor: pointer; min-height: 44px; padding: 0 16px; border: 1px solid var(--color-border-strong); }
 nav.site[popover] { inset: 0 0 auto 0; width: auto; max-width: none; margin: 0; border: 0; border-bottom: var(--rule); padding: 16px 16px 24px;
@@ -103,7 +103,7 @@ nav.site[popover] .close { align-self: end; margin-bottom: 12px; }
 nav.site[popover] a { min-height: 56px; border-bottom: 1px solid var(--color-border); }
 nav.site[popover]::backdrop { background: color-mix(in srgb, var(--oda-ink) 35%, transparent); }
 @media (hover: hover) { .menu-btn:hover, nav.site .close:hover { background: var(--color-bg-subtle); } }
-@media (min-width: 720px) {
+@media (min-width: 860px) {
   .menu-btn, nav.site[popover] .close { display: none; }
   nav.site[popover], nav.site[popover]:not(:popover-open) { display: flex; position: static; inset: auto; padding: 0; border: 0; background: none;
       flex-direction: row; gap: 20px; font-size: var(--text-small); overflow: visible; }
