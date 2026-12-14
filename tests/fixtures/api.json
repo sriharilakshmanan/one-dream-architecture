@@ -1,7 +1,7 @@
 {
   "refs": [{ "id": "master", "ref": "fixture-ref", "label": "Master", "isMasterRef": true }],
   "bookmarks": {},
-  "types": { "home": "Home" },
+  "types": { "homepage": "Homepage" },
   "languages": [{ "id": "en-us", "name": "English - United States" }],
   "tags": [],
   "forms": {},

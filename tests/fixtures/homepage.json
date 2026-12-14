@@ -1,0 +1,55 @@
+{
+  "page": 1,
+  "results_per_page": 1,
+  "results_size": 1,
+  "total_results_size": 1,
+  "total_pages": 1,
+  "next_page": null,
+  "prev_page": null,
+  "results": [
+    {
+      "id": "homepage-fixture",
+      "uid": null,
+      "url": null,
+      "type": "homepage",
+      "href": "https://fixture.cdn.prismic.io/api/v2/documents/search?ref=fixture-ref",
+      "tags": [],
+      "first_publication_date": "2026-12-01T00:00:00+0000",
+      "last_publication_date": "2026-12-01T00:00:00+0000",
+      "slugs": [],
+      "linked_documents": [],
+      "lang": "en-us",
+      "alternate_languages": [],
+      "data": {
+        "hero_headline": [
+          {
+            "type": "heading1",
+            "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.",
+            "spans": [
+              {
+                "start": 12,
+                "end": 17,
+                "type": "em"
+              },
+              {
+                "start": 40,
+                "end": 50,
+                "type": "em"
+              },
+              {
+                "start": 64,
+                "end": 72,
+                "type": "em"
+              }
+            ]
+          }
+        ],
+        "hero_subheadline": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+        "instagram_url": {
+          "link_type": "Web",
+          "url": "https://www.instagram.com/instagram/"
+        }
+      }
+    }
+  ]
+}

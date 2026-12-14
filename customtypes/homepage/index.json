@@ -1,0 +1,59 @@
+{
+  "id": "homepage",
+  "label": "Homepage",
+  "format": "page",
+  "repeatable": false,
+  "status": true,
+  "json": {
+    "Main": {
+      "hero_headline": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Hero Headline",
+          "placeholder": "the main headline on the hero",
+          "single": "heading1,em",
+          "allowTargetBlank": false
+        }
+      },
+      "hero_subheadline": {
+        "type": "Text",
+        "config": {
+          "label": "Hero Subheadline",
+          "placeholder": "the supporting subheadline that's besides/below the headline"
+        }
+      },
+      "instagram_url": {
+        "type": "Link",
+        "config": {
+          "label": "Instagram URL",
+          "placeholder": "link to the instagram profile",
+          "select": null,
+          "allowTargetBlank": true,
+          "allowText": false,
+          "repeat": false
+        }
+      },
+      "slices": {
+        "type": "Slices",
+        "fieldset": "Slice Zone",
+        "config": { "choices": {} }
+      }
+    },
+    "SEO & Metadata": {
+      "meta_title": {
+        "type": "Text",
+        "config": {
+          "label": "Meta Title",
+          "placeholder": "A title of the page used for social media and search engines"
+        }
+      },
+      "meta_description": {
+        "type": "Text",
+        "config": {
+          "label": "Meta Description",
+          "placeholder": "A brief summary of the page"
+        }
+      }
+    }
+  }
+}
