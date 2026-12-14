@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
   await page.route(WEB3FORMS, (route) => route.abort());
 });
 
-test("the Contact section shows the headline and ways to reach the Firm from Prismic", async ({ page }) => {
+test("the Contact section shows the headline and ways to reach the Firm, Instagram included, from Prismic", async ({ page }) => {
   await page.goto("/");
   const contact = page.locator("#contact");
 
@@ -16,7 +16,9 @@ test("the Contact section shows the headline and ways to reach the Firm from Pri
   await expect(contact.getByRole("link", { name: "lorem@example.com" })).toHaveAttribute("href", "mailto:lorem@example.com");
   await expect(contact.getByRole("link", { name: "+91 00000 00001" })).toHaveAttribute("href", "tel:+910000000001");
   await expect(contact.getByRole("link", { name: "Message us on WhatsApp" }).first()).toHaveAttribute("href", "https://wa.me/910000000002");
+  await expect(contact.getByText("Address", { exact: true })).toBeVisible();
   await expect(contact).toContainText("Lorem ipsum 12, Dolor 600001");
+  await expect(contact.getByRole("link", { name: "Instagram" })).toHaveAttribute("href", "https://www.instagram.com/instagram/");
 });
 
 const enquiryForm = (page: Page) => {

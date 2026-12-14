@@ -1,14 +1,15 @@
 ---
 // The Contact slice: headline, ways to reach the Firm, and the enquiry form beside them.
 // /thank-you reuses it with its own headline and subject; extra hidden form fields go in the default slot.
-import type { Contact } from "../lib/content";
+import { getHome, type Section } from "../lib/content";
 import EnquiryForm from "./EnquiryForm.astro";
 
-type Props = Contact & { subject?: string };
-const { headlineHTML, subheadline, email, phone, address, whatsappURL, subject = "Website enquiry" } = Astro.props;
+type Props = Omit<Extract<Section, { type: "contact" }>, "type" | "menuLabel"> & { subject?: string };
+const { id, headlineHTML, subheadline, email, phone, address, whatsappURL, subject = "Website enquiry" } = Astro.props;
+const { instagramURL } = await getHome();
 ---
 
-<section class="contact" id="contact">
+<section class="contact" id={id}>
   <div>
     <Fragment set:html={headlineHTML} />
     {subheadline && <p class="lead">{subheadline}</p>}
@@ -18,7 +19,8 @@ const { headlineHTML, subheadline, email, phone, address, whatsappURL, subject =
       {email && <div><dt class="label muted">Email</dt><dd><a href={`mailto:${email}`}>{email}</a></dd></div>}
       {phone && <div><dt class="label muted">Phone</dt><dd><a href={`tel:${phone.replace(/[^\d+]/g, "")}`}>{phone}</a></dd></div>}
       {whatsappURL && <div><dt class="label muted">WhatsApp</dt><dd><a href={whatsappURL}>Message us on WhatsApp</a></dd></div>}
-      {address && <div><dt class="label muted">Studio</dt><dd>{address}</dd></div>}
+      {address && <div><dt class="label muted">Address</dt><dd>{address}</dd></div>}
+      {instagramURL && <div><dt class="label muted">Instagram</dt><dd><a href={instagramURL}>Follow us on Instagram</a></dd></div>}
     </dl>
     <EnquiryForm subject={subject} email={email} whatsappURL={whatsappURL}><slot /></EnquiryForm>
   </div>

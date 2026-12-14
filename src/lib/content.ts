@@ -118,6 +118,8 @@ export type Home = {
   instagramURL: string | null;
   meta: Meta;
   sections: Section[];
+  /** The first Contact slice, shown on the page or not; /thank-you takes its details from here. */
+  contact: Contact | null;
 };
 
 // A visible slice, in page order. `id` is its anchor; the menu links to every section with a menu label.
@@ -204,6 +206,14 @@ const toContact = ({ primary: p }: ContactSlice): Contact => ({
 // `image` is a meta_image URL where the type has one; without it, previews use the Lockup.
 export type Meta = { title: string; description: string; image?: string | null };
 
+type MetaFields = { meta_title: prismic.KeyTextField; meta_description: prismic.KeyTextField; meta_image?: prismic.ImageField };
+
+const toMeta = (d: MetaFields): Meta => ({
+  title: d.meta_title ?? "",
+  description: d.meta_description ?? "",
+  image: d.meta_image && prismic.asImageSrc(d.meta_image, { width: 1200 }),
+});
+
 async function client() {
   const repository = import.meta.env.PRISMIC_REPOSITORY;
   if (!repository) throw new Error("Set PRISMIC_REPOSITORY to the Prismic repository's name.");
@@ -215,12 +225,14 @@ async function client() {
 
 export async function getHome(): Promise<Home> {
   const doc = await (await client()).getSingle<HomeDocument>("homepage");
+  const contact = doc.data.slices.flatMap((s) => (s.slice_type === "contact" ? [s] : []))[0];
   return {
     heroHeadlineHTML: headingsHTML(doc.data.hero_headline),
     heroSubheadline: doc.data.hero_subheadline ?? "",
     instagramURL: prismic.asLink(doc.data.instagram_url),
-    meta: { title: doc.data.meta_title ?? "", description: doc.data.meta_description ?? "" },
+    meta: toMeta(doc.data),
     sections: sections(doc.data.slices),
+    contact: contact ? toContact(contact) : null,
   };
 }
 
@@ -285,11 +297,7 @@ export async function getPolicy(uid: string): Promise<Policy> {
   return {
     titleHTML: headingsHTML(doc.data.title),
     bodyHTML: headingsHTML(doc.data.body_text),
-    meta: {
-      title: doc.data.meta_title ?? "",
-      description: doc.data.meta_description ?? "",
-      image: prismic.asImageSrc(doc.data.meta_image, { width: 1200 }),
-    },
+    meta: toMeta(doc.data),
   };
 }
 
@@ -309,12 +317,12 @@ export type ThankYou = { headlineHTML: string; subheadline: string; meta: Meta }
 export async function getThankYou(): Promise<ThankYou> {
   const doc = await (await client()).getSingle<ThankYouDocument>("thank_you_page");
   return {
-    headlineHTML: headingsHTML(doc.data.headline),
+    headlineHTML: headingsHTML(
+      prismic.isFilled.richText(doc.data.headline)
+        ? doc.data.headline
+        : [{ type: "heading1", text: "Thanks for joining us.", spans: [] }],
+    ),
     subheadline: doc.data.subheadline ?? "",
-    meta: {
-      title: doc.data.meta_title ?? "",
-      description: doc.data.meta_description ?? "",
-      image: prismic.asImageSrc(doc.data.meta_image, { width: 1200 }),
-    },
+    meta: toMeta(doc.data),
   };
 }

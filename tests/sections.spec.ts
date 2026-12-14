@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-// Fixture slices, in order: Projects "Lorem" (shown), Projects "Hidden" (show on page off), Contact (shown), Projects "Ipsum" (shown),
+// Fixture slices, in order: Projects "Lorem" (shown), Projects "Hidden" (show on page off), Contact "Hidden" (show on page off), Contact (shown), Projects "Ipsum" (shown),
 // then Services, About, About "Amet", Clients and Webinars (all shown).
 // Project photos live on Prismic's image CDN; tests don't fetch them.
 test.beforeEach(({ page }) => page.route("https://images.prismic.io/**", (r) => r.abort()));

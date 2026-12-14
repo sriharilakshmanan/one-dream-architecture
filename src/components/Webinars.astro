@@ -1,13 +1,9 @@
 ---
 // The upcoming Webinars list. Reused wherever Webinars are listed; its script keeps every list on the page current.
-import type { Webinar } from "../lib/content";
+import type { Section } from "../lib/content";
 import { istDay, istTime } from "../lib/ist";
 
-interface Props {
-  id: string;
-  menuLabel: string;
-  webinars: Webinar[];
-}
+type Props = Omit<Extract<Section, { type: "webinars" }>, "type">;
 const { id, menuLabel, webinars } = Astro.props;
 const price = (inr: number | null) => (inr == null ? null : `₹${inr.toLocaleString("en-IN")}`);
 ---

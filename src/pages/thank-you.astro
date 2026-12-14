@@ -7,17 +7,18 @@ import Page from "../layouts/Page.astro";
 import { getHome, getThankYou } from "../lib/content";
 
 const [home, thankYou] = await Promise.all([getHome(), getThankYou()]);
-// Contact details come from the home page's Contact slice; the list from its visible Webinars slices.
-const contact = home.sections.find((s) => s.type === "contact");
+// Contact details come from the home page's first Contact slice, shown or not; the list from its visible Webinars slices.
+const contact = home.contact;
 const webinars = home.sections
   .flatMap((s) => (s.type === "webinars" ? s.webinars : []))
   .sort((a, b) => a.start.localeCompare(b.start));
 ---
 
-<Page meta={{ ...thankYou.meta, title: thankYou.meta.title || "Thank you · One Dream Architecture" }} noindex>
+<Page meta={thankYou.meta} name="Thank you" noindex>
   <ShortHeader />
   <main>
     <Contact
+      id="contact"
       email={contact?.email ?? ""}
       phone={contact?.phone ?? ""}
       address={contact?.address ?? ""}
