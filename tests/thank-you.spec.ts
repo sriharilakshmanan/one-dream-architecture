@@ -66,7 +66,7 @@ test("the page shows the default headline, the Prismic lead, a short header, and
   await expect(h1).toHaveText("Thanks for joining us.");
   await expect(h1.locator(".dot")).toHaveCSS("color", "rgb(166, 90, 58)"); // --oda-terracotta
   await expect(page.getByText("Lorem ipsum dolor sit amet, consectetur adipiscing elit.")).toBeVisible();
-  await expect(page.getByRole("banner").getByRole("link", { name: "See our work" })).toHaveAttribute("href", "/");
+  await expect(page.getByRole("banner").getByRole("link", { name: "See our work" })).toHaveAttribute("href", "/#projects");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
   await expect(page).toHaveTitle("Fixture thank-you title");
 });
