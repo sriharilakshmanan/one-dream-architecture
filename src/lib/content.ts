@@ -144,10 +144,10 @@ export type Webinar = {
   bookingURL: string | null;
 };
 
-// Booking links are labelled "Book on webinar.gg", so any other destination is dropped.
+// Booking links are labelled "Book on webinar.gg", so any other destination, or plain http, is dropped.
 const webinarGG = (url: string | null) => {
-  const host = url && URL.canParse(url) ? new URL(url).hostname : "";
-  return host === "webinar.gg" || host.endsWith(".webinar.gg") ? url : null;
+  const u = url && URL.canParse(url) ? new URL(url) : null;
+  return u?.protocol === "https:" && (u.hostname === "webinar.gg" || u.hostname.endsWith(".webinar.gg")) ? url : null;
 };
 
 // Upcoming Webinars only, soonest first; ones without a start time are left out. The page drops those that start after the build.
