@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Decided in the wayfinder map (issue #1, "Decide: stack and CMS"): an Astro static site on Cloudflare Pages, rebuilt by a Prismic publish webhook. Prismic Free with one shared seat. Images through imgix. No server code. Web3Forms for the contact form, Cloudflare Web Analytics (cookieless). The spec is issue #26; the site frame (#36) is built: content from Prismic through one content source module, tested with Playwright against a build from recorded Prismic responses.
+Decided in the wayfinder map (issue #1, "Decide: stack and CMS"): an Astro static site on Cloudflare Workers (static assets only; Cloudflare now recommends Workers over Pages for new sites), rebuilt by a Prismic publish webhook. Prismic Free with one shared seat. Images through imgix. No server code. Web3Forms for the contact form, Cloudflare Web Analytics (cookieless). The spec is issue #26; the site frame (#36) is built: content from Prismic through one content source module, tested with Playwright against a build from recorded Prismic responses.
 
 ## Users
 

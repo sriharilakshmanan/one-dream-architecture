@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "deploy": "cf deploy ./dist",
     "check": "astro check",
     "test": "playwright test"
   },
@@ -17,6 +18,7 @@
     "@astrojs/check": "^0.9.12",
     "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.12",
+    "cf": "^1.1.0",
     "typescript": "^6.0.3"
   }
 }
