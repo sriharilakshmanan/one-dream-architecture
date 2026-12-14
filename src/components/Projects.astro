@@ -11,7 +11,7 @@ const { id, menuLabel, projects } = Astro.props;
   <div class="plist">
     {
       projects.map((p, i) => (
-        <article class:list={["proj", { wide: p.landscape, right: i % 2 }]}>
+        <article class:list={["proj", { wide: p.landscape, right: i % 2, later: i >= 4 }]}>
           {p.images.length > 0 && (
             <Carousel label={`${p.title} photos`} count={p.images.length} style={`aspect-ratio: ${p.images[0].width} / ${p.images[0].height}`}>
               {p.images.map((img) => (
@@ -28,4 +28,25 @@ const { id, menuLabel, projects } = Astro.props;
       ))
     }
   </div>
+  {projects.length > 4 && <button type="button" class="more">View more</button>}
 </section>
+
+<script>
+  // Phones show Projects four at a time; the next one peeks in, faded, above View more.
+  const phone = matchMedia("(max-width: 859px)");
+  const sync = () => document.querySelectorAll<HTMLElement>(".proj.later").forEach((p) => (p.inert = phone.matches));
+  phone.addEventListener("change", sync);
+  sync();
+  for (const more of document.querySelectorAll<HTMLButtonElement>(".projects .more")) {
+    more.addEventListener("click", () => {
+      const next = [...more.parentElement!.querySelectorAll<HTMLElement>(".proj.later")].slice(0, 4);
+      for (const p of next) {
+        p.classList.remove("later");
+        p.inert = false;
+      }
+      next[0].tabIndex = -1;
+      next[0].focus({ preventScroll: true });
+      more.hidden = !more.parentElement!.querySelector(".proj.later");
+    });
+  }
+</script>

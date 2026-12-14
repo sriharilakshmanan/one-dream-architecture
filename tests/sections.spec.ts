@@ -62,6 +62,22 @@ test.describe("on a phone", () => {
       expect((await project.boundingBox())!.width).toBe(width);
     }
   });
+
+  test("Projects come four at a time: the next one peeks in, faded, and View more shows four more", async ({ page }) => {
+    await page.goto("/");
+    const section = page.locator("#projects-2");
+    const more = section.getByRole("button", { name: "View more" });
+    const shown = section.locator("article:not([inert])");
+
+    await expect(shown).toHaveCount(4);
+    await expect(section.locator("article:visible")).toHaveCount(5);
+    await more.click();
+    await expect(shown).toHaveCount(8);
+    await expect(section.locator("article").nth(4)).toBeFocused();
+    await more.click();
+    await expect(shown).toHaveCount(10);
+    await expect(more).toBeHidden();
+  });
 });
 
 test("a Project shows its photo, name, place · year and description", async ({ page }) => {
@@ -92,6 +108,13 @@ test("landscape photos run full width; others at 62%, alternating left and right
   expect(square.width).toBeCloseTo(s.width * 0.62, 0);
   expect(square.x + square.width).toBeCloseTo(s.x + s.width, 0);
   expect(landscape.width).toBeCloseTo(s.width, 0);
+});
+
+test("wide screens show every Project, with no View more", async ({ page }) => {
+  await page.goto("/");
+  const section = page.locator("#projects-2");
+  await expect(section.locator("article:visible:not([inert])")).toHaveCount(10);
+  await expect(section.getByRole("button", { name: "View more" })).toBeHidden();
 });
 
 test("the header switches to the Menu button below 860px", async ({ page }) => {
