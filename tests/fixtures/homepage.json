@@ -167,6 +167,24 @@
             "items": []
           },
           {
+            "id": "contact$hidden",
+            "slice_type": "contact",
+            "slice_label": null,
+            "variation": "default",
+            "version": "initial",
+            "items": [],
+            "primary": {
+              "menu_label": "Hidden",
+              "show_on_page": false,
+              "headline": [{ "type": "heading2", "text": "Hidden contact.", "spans": [] }],
+              "subheadline": "Hidden lead.",
+              "email": "ipsum@example.com",
+              "phone": "+91 00000 00004",
+              "address": "Ipsum dolor 34, Amet 600002",
+              "whatsapp_number": "+91 00000 00005"
+            }
+          },
+          {
             "id": "contact$fixture",
             "slice_type": "contact",
             "slice_label": null,

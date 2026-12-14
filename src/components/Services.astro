@@ -1,11 +1,7 @@
 ---
-import type { Service } from "../lib/content";
+import type { Section } from "../lib/content";
 
-interface Props {
-  id: string;
-  menuLabel: string;
-  services: Service[];
-}
+type Props = Extract<Section, { type: "services" }>;
 const { id, menuLabel, services } = Astro.props;
 ---
 

@@ -26,8 +26,8 @@ One firm from A to Z. The Firm handles a whole building project, covering archit
 
 ## Operating Context
 
-- One home page: header, hero, then sections staff can reorder or hide in the CMS (About, Services, Projects, Testimonials, Webinars), with Contact fixed at the end. The menu scrolls to sections.
-- Plus an After-Webinar page at `/thank-you?webinar=<short-name>` (webinar.gg redirects there after a session; it holds the contact form) and a privacy page.
+- One home page: header, hero, then sections staff can reorder or hide in the CMS (About, Services, Projects, Testimonials, Webinars, Contact). The menu lists the visible sections and scrolls to them.
+- Plus an After-Webinar page at `/thank-you?webinar=<short-name>` (webinar.gg redirects there after a session; it holds the contact form) and a privacy page at `/privacy-policy`.
 - Registrants come from India and abroad. Prices are in INR. Webinar times are entered and shown in IST.
 
 ## Capabilities and Constraints

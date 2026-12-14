@@ -45,7 +45,7 @@ test("the privacy page has its own title, description and preview image from Pri
 });
 
 test("no page sets a cookie, and without a token no analytics script is included", async ({ page, context }) => {
-  for (const path of ["/", "/privacy-policy"]) {
+  for (const path of ["/", "/privacy-policy", "/thank-you"]) {
     await page.goto(path);
     await expect(page.locator('script[src*="cloudflareinsights"]')).toHaveCount(0);
   }

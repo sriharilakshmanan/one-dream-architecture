@@ -101,7 +101,7 @@ nav.site[popover] { inset: 0 0 auto 0; width: auto; max-width: none; margin: 0; 
 nav.site[popover]:not(:popover-open) { display: none; }
 nav.site[popover] .close { align-self: end; margin-bottom: 12px; }
 nav.site[popover] a { min-height: 56px; border-bottom: 1px solid var(--color-border); }
-nav.site[popover]::backdrop { background: rgb(35 43 50 / .35); }
+nav.site[popover]::backdrop { background: color-mix(in srgb, var(--oda-ink) 35%, transparent); }
 @media (hover: hover) { .menu-btn:hover, nav.site .close:hover { background: var(--color-bg-subtle); } }
 @media (min-width: 720px) {
   .menu-btn, nav.site[popover] .close { display: none; }

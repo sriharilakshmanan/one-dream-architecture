@@ -1,7 +1,7 @@
 ---
-import type { About } from "../lib/content";
+import type { Section } from "../lib/content";
 
-type Props = About & { id: string; menuLabel: string };
+type Props = Extract<Section, { type: "about" }>;
 const { id, menuLabel, description, credentials, team } = Astro.props;
 ---
 

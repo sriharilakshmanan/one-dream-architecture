@@ -9,11 +9,15 @@ import { getHome, type Meta } from "../lib/content";
 
 interface Props {
   meta: Meta;
+  /** The page's name, for the title when Prismic's meta title is empty: "<name> · One Dream Architecture". */
+  name?: string;
   /** Keeps the page out of search results. */
   noindex?: boolean;
 }
-const { meta, noindex } = Astro.props;
-const title = meta.title || "One Dream Architecture";
+const { meta, name, noindex } = Astro.props;
+const title = meta.title || (name ? `${name} · One Dream Architecture` : "One Dream Architecture");
+const description =
+  meta.description || "One Dream Architecture is a Chennai firm that takes projects from architecture through planning, construction and interiors.";
 // Cloudflare Web Analytics: cookieless, so no consent banner. Without the build token nothing loads.
 const analyticsToken = import.meta.env.CF_WEB_ANALYTICS_TOKEN;
 const image = meta.image || new URL("/og.png", Astro.site).href;
@@ -29,11 +33,11 @@ const { instagramURL } = await getHome();
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {noindex && <meta name="robots" content="noindex" />}
-    {meta.description && <meta name="description" content={meta.description} />}
+    <meta name="description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href} />
     <meta property="og:title" content={title} />
-    {meta.description && <meta property="og:description" content={meta.description} />}
+    <meta property="og:description" content={description} />
     <meta property="og:image" content={image} />
     <meta name="twitter:card" content="summary_large_image" />
     {analyticsToken && (

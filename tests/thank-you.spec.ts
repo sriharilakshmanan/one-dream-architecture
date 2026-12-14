@@ -57,7 +57,8 @@ test("with no upcoming Webinars, the list is absent", async ({ page }) => {
   await expect(page.getByText("Upcoming Webinars")).toHaveCount(0);
 });
 
-test("the page shows the Prismic headline and lead, a short header, and is noindex", async ({ page }) => {
+// The fixture headline is empty, so the default shows.
+test("the page shows the default headline, the Prismic lead, a short header, and is noindex", async ({ page }) => {
   await page.goto("/thank-you");
 
   const h1 = page.getByRole("heading", { level: 1 });
@@ -67,5 +68,36 @@ test("the page shows the Prismic headline and lead, a short header, and is noind
   await expect(page.getByRole("banner").getByRole("link", { name: "See our work" })).toHaveAttribute("href", "/");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
   await expect(page).toHaveTitle("Fixture thank-you title");
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", "Fixture thank-you description.");
+});
+
+// The fixture's meta description is empty, so the site-wide default is used.
+test("a page without a meta description gets the site-wide default", async ({ page }) => {
+  await page.goto("/thank-you");
+
+  const fallback = "One Dream Architecture is a Chennai firm that takes projects from architecture through planning, construction and interiors.";
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", fallback);
+  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", fallback);
+});
+
+// The fixture's first Contact slice has show on page off; its details are used all the same.
+test("contact details come from the home page's first Contact slice, shown or not", async ({ page }) => {
+  await page.route(WEB3FORMS, (route) => route.fulfill({ status: 500, json: { success: false } }));
+  await page.goto("/thank-you");
+
+  const contact = page.locator("section.contact");
+  await expect(contact.getByRole("link", { name: "ipsum@example.com" }).first()).toHaveAttribute("href", "mailto:ipsum@example.com");
+  await expect(contact.getByRole("link", { name: "+91 00000 00004" })).toHaveAttribute("href", "tel:+910000000004");
+  await expect(contact.getByRole("link", { name: "Message us on WhatsApp" })).toHaveAttribute("href", "https://wa.me/910000000005");
+  await expect(contact).toContainText("Ipsum dolor 34, Amet 600002");
+
+  const form = page.getByRole("form", { name: "Enquiry" });
+  await form.getByRole("radio", { name: "Architecture" }).check();
+  await form.getByRole("textbox", { name: "Name" }).fill("Lorem Ipsum");
+  await form.getByRole("textbox", { name: "Email" }).fill("lorem@example.com");
+  await form.getByRole("textbox", { name: "About your project" }).fill("Dolor sit amet.");
+  await form.getByRole("button", { name: "Send" }).click();
+
+  const failure = page.getByText("Your message didn’t send.", { exact: true }).locator("..");
+  await expect(failure.getByRole("link", { name: "ipsum@example.com" })).toHaveAttribute("href", "mailto:ipsum@example.com");
+  await expect(failure.getByRole("link", { name: "message us on WhatsApp" })).toHaveAttribute("href", "https://wa.me/910000000005");
 });

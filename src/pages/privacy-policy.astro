@@ -6,7 +6,7 @@ import { getPolicy } from "../lib/content";
 const policy = await getPolicy("privacy-policy");
 ---
 
-<Page meta={{ ...policy.meta, title: policy.meta.title || "Privacy Policy · One Dream Architecture" }}>
+<Page meta={policy.meta} name="Privacy Policy">
   <ShortHeader />
   <article class="doc">
     <Fragment set:html={policy.titleHTML} />
