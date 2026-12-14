@@ -1,9 +1,12 @@
 ---
 import lockup from "../../docs/design/logo/svg/oda-lockup-horizontal-light.svg";
+import About from "../components/About.astro";
+import Clients from "../components/Clients.astro";
 import Contact from "../components/Contact.astro";
 import Page from "../layouts/Page.astro";
 import { getHome } from "../lib/content";
 import Projects from "../components/Projects.astro";
+import Services from "../components/Services.astro";
 
 const home = await getHome();
 ---
@@ -31,6 +34,9 @@ const home = await getHome();
         <>
           {s.type === "projects" && <Projects {...s} />}
           {s.type === "contact" && <Contact {...s} />}
+          {s.type === "services" && <Services {...s} />}
+          {s.type === "about" && <About {...s} />}
+          {s.type === "clients" && <Clients {...s} />}
         </>
       ))
     }
