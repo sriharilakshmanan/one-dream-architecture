@@ -1,0 +1,65 @@
+{
+  "id": "clients",
+  "type": "SharedSlice",
+  "name": "Clients",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "Default",
+      "imageUrl": "",
+      "docURL": "...",
+      "version": "initial",
+      "primary": {
+        "menu_label": {
+          "type": "Text",
+          "config": {
+            "label": "Menu Label",
+            "placeholder": "the text label on the header's navigation menu for this section"
+          }
+        },
+        "show_on_page": {
+          "type": "Boolean",
+          "config": {
+            "label": "Show On Page?",
+            "default_value": true,
+            "placeholder_true": "true",
+            "placeholder_false": "false"
+          }
+        },
+        "testimonials": {
+          "type": "Group",
+          "config": {
+            "label": "Testimonials",
+            "repeat": true,
+            "fields": {
+              "image": {
+                "type": "Image",
+                "config": {
+                  "label": "Image",
+                  "constraint": {},
+                  "thumbnails": []
+                }
+              },
+              "quote": {
+                "type": "Text",
+                "config": {
+                  "label": "Quote",
+                  "placeholder": "the testimonial quote/text"
+                }
+              },
+              "attribution": {
+                "type": "Text",
+                "config": {
+                  "label": "Attribution",
+                  "placeholder": "the attribution the testimonial is attributed to"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "description": "Clients"
+}

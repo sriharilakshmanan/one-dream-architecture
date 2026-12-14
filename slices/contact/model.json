@@ -1,0 +1,78 @@
+{
+  "id": "contact",
+  "type": "SharedSlice",
+  "name": "Contact",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "Default",
+      "imageUrl": "",
+      "docURL": "...",
+      "version": "initial",
+      "primary": {
+        "menu_label": {
+          "type": "Text",
+          "config": {
+            "label": "Menu Label",
+            "placeholder": "the text label on the header's navigation menu for this section"
+          }
+        },
+        "show_on_page": {
+          "type": "Boolean",
+          "config": {
+            "label": "Show On Page?",
+            "default_value": true,
+            "placeholder_true": "true",
+            "placeholder_false": "false"
+          }
+        },
+        "headline": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Headline",
+            "placeholder": "",
+            "single": "heading2,em",
+            "allowTargetBlank": false
+          }
+        },
+        "subheadline": {
+          "type": "Text",
+          "config": {
+            "label": "Subheadline",
+            "placeholder": ""
+          }
+        },
+        "email": {
+          "type": "Text",
+          "config": {
+            "label": "Email",
+            "placeholder": ""
+          }
+        },
+        "phone": {
+          "type": "Text",
+          "config": {
+            "label": "Phone",
+            "placeholder": "the phone number with country code"
+          }
+        },
+        "address": {
+          "type": "Text",
+          "config": {
+            "label": "Address",
+            "placeholder": ""
+          }
+        },
+        "whatsapp_number": {
+          "type": "Text",
+          "config": {
+            "label": "WhatsApp Number",
+            "placeholder": "the WhatsApp number with country code"
+          }
+        }
+      }
+    }
+  ],
+  "description": "Contact"
+}

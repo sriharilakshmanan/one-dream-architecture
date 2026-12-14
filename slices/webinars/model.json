@@ -1,0 +1,98 @@
+{
+  "id": "webinars",
+  "type": "SharedSlice",
+  "name": "Webinars",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "Default",
+      "imageUrl": "",
+      "docURL": "...",
+      "version": "initial",
+      "primary": {
+        "menu_label": {
+          "type": "Text",
+          "config": {
+            "label": "Menu Label",
+            "placeholder": "the text label on the header's navigation menu for this section"
+          }
+        },
+        "show_on_page": {
+          "type": "Boolean",
+          "config": {
+            "label": "Show On Page?",
+            "default_value": true,
+            "placeholder_true": "true",
+            "placeholder_false": "false"
+          }
+        },
+        "webinars": {
+          "type": "Group",
+          "config": {
+            "label": "Webinars",
+            "repeat": true,
+            "fields": {
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Title",
+                  "placeholder": "the webinar's title"
+                }
+              },
+              "description": {
+                "type": "Text",
+                "config": {
+                  "label": "Description",
+                  "placeholder": "one or two line description about the webinar"
+                }
+              },
+              "start_time": {
+                "type": "Timestamp",
+                "config": {
+                  "label": "Start Time",
+                  "placeholder": ""
+                }
+              },
+              "duration_in_minutes": {
+                "type": "Number",
+                "config": {
+                  "label": "Duration In Minutes",
+                  "placeholder": ""
+                }
+              },
+              "price_in_inr": {
+                "type": "Number",
+                "config": {
+                  "label": "Price In INR",
+                  "placeholder": ""
+                }
+              },
+              "is_sold_out": {
+                "type": "Boolean",
+                "config": {
+                  "label": "Is Sold Out?",
+                  "default_value": false,
+                  "placeholder_true": "true",
+                  "placeholder_false": "false"
+                }
+              },
+              "registration_link": {
+                "type": "Link",
+                "config": {
+                  "label": "Registration Link",
+                  "placeholder": "the webinar's registration link",
+                  "select": null,
+                  "allowTargetBlank": true,
+                  "allowText": false,
+                  "repeat": false
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "description": "Webinars"
+}

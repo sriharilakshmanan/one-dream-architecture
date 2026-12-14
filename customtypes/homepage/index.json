@@ -1,9 +1,7 @@
 {
   "id": "homepage",
   "label": "Homepage",
-  "format": "page",
   "repeatable": false,
-  "status": true,
   "json": {
     "Main": {
       "hero_headline": {
@@ -36,7 +34,28 @@
       "slices": {
         "type": "Slices",
         "fieldset": "Slice Zone",
-        "config": { "choices": {} }
+        "config": {
+          "choices": {
+            "about": {
+              "type": "SharedSlice"
+            },
+            "clients": {
+              "type": "SharedSlice"
+            },
+            "projects": {
+              "type": "SharedSlice"
+            },
+            "services": {
+              "type": "SharedSlice"
+            },
+            "webinars": {
+              "type": "SharedSlice"
+            },
+            "contact": {
+              "type": "SharedSlice"
+            }
+          }
+        }
       }
     },
     "SEO & Metadata": {
@@ -55,5 +74,7 @@
         }
       }
     }
-  }
+  },
+  "status": true,
+  "format": "page"
 }

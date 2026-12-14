@@ -1,0 +1,61 @@
+{
+  "id": "thank_you_page",
+  "label": "Thank You Page",
+  "repeatable": false,
+  "json": {
+    "Main": {
+      "headline": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Headline",
+          "placeholder": "the headline on the thank-you page (eg. Thanks for joining us.)",
+          "single": "heading1,em",
+          "allowTargetBlank": false
+        }
+      },
+      "subheadline": {
+        "type": "Text",
+        "config": {
+          "label": "Subheadline",
+          "placeholder": ""
+        }
+      },
+      "slices": {
+        "type": "Slices",
+        "fieldset": "Slice Zone",
+        "config": {
+          "choices": {}
+        }
+      }
+    },
+    "SEO & Metadata": {
+      "meta_title": {
+        "type": "Text",
+        "config": {
+          "label": "Meta Title",
+          "placeholder": "A title of the page used for social media and search engines"
+        }
+      },
+      "meta_description": {
+        "type": "Text",
+        "config": {
+          "label": "Meta Description",
+          "placeholder": "A brief summary of the page"
+        }
+      },
+      "meta_image": {
+        "type": "Image",
+        "config": {
+          "label": "Meta Image",
+          "constraint": {
+            "width": 2400,
+            "height": 1260
+          },
+          "thumbnails": []
+        }
+      }
+    }
+  },
+  "status": true,
+  "format": "page"
+}

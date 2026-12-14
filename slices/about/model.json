@@ -1,0 +1,95 @@
+{
+  "id": "about",
+  "type": "SharedSlice",
+  "name": "About",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "Default",
+      "imageUrl": "",
+      "docURL": "...",
+      "version": "initial",
+      "primary": {
+        "menu_label": {
+          "type": "Text",
+          "config": {
+            "label": "Menu Label",
+            "placeholder": "the text label on the header's navigation menu for this section"
+          }
+        },
+        "show_on_page": {
+          "type": "Boolean",
+          "config": {
+            "label": "Show On Page?",
+            "default_value": true,
+            "placeholder_true": "true",
+            "placeholder_false": "false"
+          }
+        },
+        "description": {
+          "type": "Text",
+          "config": {
+            "label": "Description",
+            "placeholder": ""
+          }
+        },
+        "credentials": {
+          "type": "Group",
+          "config": {
+            "label": "Credentials",
+            "repeat": true,
+            "fields": {
+              "label": {
+                "type": "Text",
+                "config": {
+                  "label": "Label",
+                  "placeholder": "the credential's label text (eg. No. of projects completed)"
+                }
+              },
+              "value": {
+                "type": "Text",
+                "config": {
+                  "label": "Value",
+                  "placeholder": "the credential's value"
+                }
+              }
+            }
+          }
+        },
+        "team_member": {
+          "type": "Group",
+          "config": {
+            "label": "Team Member",
+            "repeat": true,
+            "fields": {
+              "image": {
+                "type": "Image",
+                "config": {
+                  "label": "Image",
+                  "constraint": {},
+                  "thumbnails": []
+                }
+              },
+              "name": {
+                "type": "Text",
+                "config": {
+                  "label": "Name",
+                  "placeholder": ""
+                }
+              },
+              "role": {
+                "type": "Text",
+                "config": {
+                  "label": "Role",
+                  "placeholder": ""
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "description": "About"
+}
