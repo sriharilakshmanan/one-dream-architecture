@@ -1,0 +1,24 @@
+---
+// The Contact slice: headline, ways to reach the Firm, and the enquiry form beside them.
+import type { Contact } from "../lib/content";
+import EnquiryForm from "./EnquiryForm.astro";
+
+type Props = Contact;
+const { headlineHTML, subheadline, email, phone, address, whatsappURL } = Astro.props;
+---
+
+<section class="contact" id="contact">
+  <div>
+    <Fragment set:html={headlineHTML} />
+    {subheadline && <p class="lead">{subheadline}</p>}
+  </div>
+  <div class="cgrid">
+    <dl class="cdl">
+      {email && <div><dt class="label muted">Email</dt><dd><a href={`mailto:${email}`}>{email}</a></dd></div>}
+      {phone && <div><dt class="label muted">Phone</dt><dd><a href={`tel:${phone.replace(/[^\d+]/g, "")}`}>{phone}</a></dd></div>}
+      {whatsappURL && <div><dt class="label muted">WhatsApp</dt><dd><a href={whatsappURL}>Message us on WhatsApp</a></dd></div>}
+      {address && <div><dt class="label muted">Studio</dt><dd>{address}</dd></div>}
+    </dl>
+    <EnquiryForm subject="Website enquiry" email={email} whatsappURL={whatsappURL} />
+  </div>
+</section>

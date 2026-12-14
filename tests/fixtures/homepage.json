@@ -49,6 +49,38 @@
           "link_type": "Web",
           "url": "https://www.instagram.com/instagram/"
         },
+        "slices": [
+          {
+            "id": "contact$fixture",
+            "slice_type": "contact",
+            "slice_label": null,
+            "variation": "default",
+            "version": "initial",
+            "items": [],
+            "primary": {
+              "menu_label": "Contact",
+              "show_on_page": true,
+              "headline": [
+                {
+                  "type": "heading2",
+                  "text": "Lorem ipsum dolor sit.",
+                  "spans": [
+                    {
+                      "start": 6,
+                      "end": 11,
+                      "type": "em"
+                    }
+                  ]
+                }
+              ],
+              "subheadline": "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
+              "email": "lorem@example.com",
+              "phone": "+91 00000 00001",
+              "address": "Lorem ipsum 12, Dolor 600001",
+              "whatsapp_number": "+91 00000 00002"
+            }
+          }
+        ],
         "meta_title": "Fixture home title",
         "meta_description": "Fixture home description."
       }

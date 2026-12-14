@@ -1,5 +1,6 @@
 ---
 import lockup from "../../docs/design/logo/svg/oda-lockup-horizontal-light.svg";
+import Contact from "../components/Contact.astro";
 import Page from "../layouts/Page.astro";
 import { getHome } from "../lib/content";
 
@@ -17,4 +18,5 @@ const home = await getHome();
       <a class="btn" href="#contact">Start a project</a>
     </div>
   </section>
+  {home.contact && <Contact {...home.contact} />}
 </Page>
