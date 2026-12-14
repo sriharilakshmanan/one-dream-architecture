@@ -1,0 +1,94 @@
+import { expect, test } from "@playwright/test";
+
+// Fixture slices, in order: Projects "Lorem" (shown), Projects "Hidden" (show on page off), Contact (shown), Projects "Ipsum" (shown).
+// Project photos live on Prismic's image CDN; tests don't fetch them.
+test.beforeEach(({ page }) => page.route("https://images.prismic.io/**", (r) => r.abort()));
+
+test("visible slices render in Prismic order; a slice with show on page off is absent", async ({ page }) => {
+  await page.goto("/");
+
+  await expect(page.locator("main > section[id]").getByRole("heading", { level: 2 })).toHaveText(["Lorem", "Lorem ipsum dolor sit.", "Ipsum"]);
+  await expect(page.getByText("Hidden")).toHaveCount(0);
+});
+
+test("the menu lists the visible slices in page order and links to their sections", async ({ page }) => {
+  await page.goto("/");
+
+  const nav = page.getByRole("navigation", { name: "Main" });
+  await expect(page.getByRole("button", { name: "Menu" })).toBeHidden();
+  await expect(nav.getByRole("link")).toHaveText(["Lorem", "Contact", "Ipsum"]);
+  for (const link of await nav.getByRole("link").all()) {
+    const id = (await link.getAttribute("href"))!.slice(1);
+    await expect(page.locator(`section[id="${id}"]`)).toHaveCount(1);
+  }
+});
+
+test.describe("on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("Menu opens the sheet; Esc, tapping outside, Close and following a link close it", async ({ page }) => {
+    await page.goto("/");
+    const menu = page.getByRole("button", { name: "Menu" });
+    const nav = page.getByRole("navigation", { name: "Main" });
+    await expect(nav).toBeHidden();
+
+    await menu.click();
+    await expect(nav).toBeVisible();
+    const box = (await nav.getByRole("link", { name: "Lorem" }).boundingBox())!;
+    expect(box.height).toBeGreaterThanOrEqual(44);
+    await page.keyboard.press("Escape");
+    await expect(nav).toBeHidden();
+
+    await menu.click();
+    await page.mouse.click(195, 800);
+    await expect(nav).toBeHidden();
+
+    await menu.click();
+    await nav.getByRole("button", { name: "Close" }).click();
+    await expect(nav).toBeHidden();
+
+    await menu.click();
+    await nav.getByRole("link", { name: "Ipsum" }).click();
+    await expect(nav).toBeHidden();
+    await expect(page).toHaveURL(/#projects-2$/);
+  });
+
+  test("every Project runs full width with no offset", async ({ page }) => {
+    await page.goto("/");
+    const section = page.locator("main > section[id]").first();
+    const width = (await section.boundingBox())!.width;
+    for (const project of await section.locator("article").all()) {
+      expect((await project.boundingBox())!.width).toBe(width);
+    }
+  });
+});
+
+test("a Project shows its photo, name, place · year and description", async ({ page }) => {
+  await page.goto("/");
+
+  const project = page.locator("article").filter({ has: page.getByRole("heading", { name: "Dolor House" }) });
+  await expect(project).toContainText("Sit Amet, Chennai · 2025");
+  await expect(project).toContainText("Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.");
+  await expect(project).not.toContainText("Our work");
+
+  const img = project.getByRole("img", { name: "Lorem courtyard at dusk" });
+  await expect(img).toHaveAttribute("src", /^https:\/\/images\.prismic\.io\//);
+  const srcset = (await img.getAttribute("srcset"))!;
+  expect(srcset.split(",").length).toBeGreaterThanOrEqual(3);
+  expect(srcset).toMatch(/^https:\/\/images\.prismic\.io\/\S+width=640 640w,/);
+});
+
+test("landscape photos run full width; others at 62%, alternating left and right", async ({ page }) => {
+  await page.goto("/");
+  const section = page.locator("main > section[id]").first();
+  const s = (await section.boundingBox())!;
+  const [portrait, square, landscape] = await Promise.all(
+    (await section.locator("article").all()).map(async (a) => (await a.boundingBox())!),
+  );
+
+  expect(portrait.width).toBeCloseTo(s.width * 0.62, 0);
+  expect(portrait.x).toBeCloseTo(s.x, 0);
+  expect(square.width).toBeCloseTo(s.width * 0.62, 0);
+  expect(square.x + square.width).toBeCloseTo(s.x + s.width, 0);
+  expect(landscape.width).toBeCloseTo(s.width, 0);
+});
