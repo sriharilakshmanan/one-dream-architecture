@@ -51,6 +51,122 @@
         },
         "slices": [
           {
+            "id": "projects$1",
+            "slice_type": "projects",
+            "slice_label": null,
+            "variation": "default",
+            "version": "initial",
+            "primary": {
+              "menu_label": "Lorem",
+              "show_on_page": true,
+              "projects": [
+                {
+                  "image": {
+                    "dimensions": {
+                      "width": 1600,
+                      "height": 2000
+                    },
+                    "alt": "Lorem courtyard at dusk",
+                    "copyright": null,
+                    "id": "dolor",
+                    "edit": {
+                      "x": 0,
+                      "y": 0,
+                      "zoom": 1,
+                      "background": "transparent"
+                    },
+                    "url": "https://images.prismic.io/fixture/dolor.jpg?auto=format,compress"
+                  },
+                  "title": "Dolor House",
+                  "place": "Sit Amet, Chennai",
+                  "year": "2025",
+                  "description": "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore."
+                },
+                {
+                  "image": {
+                    "dimensions": {
+                      "width": 1800,
+                      "height": 1800
+                    },
+                    "alt": "Magna studio interior",
+                    "copyright": null,
+                    "id": "magna",
+                    "edit": {
+                      "x": 0,
+                      "y": 0,
+                      "zoom": 1,
+                      "background": "transparent"
+                    },
+                    "url": "https://images.prismic.io/fixture/magna.jpg?auto=format,compress"
+                  },
+                  "title": "Magna Studio",
+                  "place": "Aliqua, Chennai",
+                  "year": "2024",
+                  "description": "Ut enim ad minim veniam, quis nostrud exercitation."
+                },
+                {
+                  "image": {
+                    "dimensions": {
+                      "width": 2400,
+                      "height": 1600
+                    },
+                    "alt": "Veniam villa terrace",
+                    "copyright": null,
+                    "id": "veniam",
+                    "edit": {
+                      "x": 0,
+                      "y": 0,
+                      "zoom": 1,
+                      "background": "transparent"
+                    },
+                    "url": "https://images.prismic.io/fixture/veniam.jpg?auto=format,compress"
+                  },
+                  "title": "Veniam Villa",
+                  "place": "Nostrud, Chennai",
+                  "year": "2023",
+                  "description": "Duis aute irure dolor in reprehenderit in voluptate velit esse."
+                }
+              ]
+            },
+            "items": []
+          },
+          {
+            "id": "projects$2",
+            "slice_type": "projects",
+            "slice_label": null,
+            "variation": "default",
+            "version": "initial",
+            "primary": {
+              "menu_label": "Hidden",
+              "show_on_page": false,
+              "projects": [
+                {
+                  "image": {
+                    "dimensions": {
+                      "width": 2000,
+                      "height": 1500
+                    },
+                    "alt": "Occaecat hall",
+                    "copyright": null,
+                    "id": "occaecat",
+                    "edit": {
+                      "x": 0,
+                      "y": 0,
+                      "zoom": 1,
+                      "background": "transparent"
+                    },
+                    "url": "https://images.prismic.io/fixture/occaecat.jpg?auto=format,compress"
+                  },
+                  "title": "Occaecat Hall",
+                  "place": "Cupidatat, Chennai",
+                  "year": "2022",
+                  "description": "Excepteur sint occaecat cupidatat non proident."
+                }
+              ]
+            },
+            "items": []
+          },
+          {
             "id": "contact$fixture",
             "slice_type": "contact",
             "slice_label": null,
@@ -79,6 +195,42 @@
               "address": "Lorem ipsum 12, Dolor 600001",
               "whatsapp_number": "+91 00000 00002"
             }
+          },
+          {
+            "id": "projects$3",
+            "slice_type": "projects",
+            "slice_label": null,
+            "variation": "default",
+            "version": "initial",
+            "primary": {
+              "menu_label": "Ipsum",
+              "show_on_page": true,
+              "projects": [
+                {
+                  "image": {
+                    "dimensions": {
+                      "width": 1500,
+                      "height": 2000
+                    },
+                    "alt": "Fugiat duplex facade",
+                    "copyright": null,
+                    "id": "fugiat",
+                    "edit": {
+                      "x": 0,
+                      "y": 0,
+                      "zoom": 1,
+                      "background": "transparent"
+                    },
+                    "url": "https://images.prismic.io/fixture/fugiat.jpg?auto=format,compress"
+                  },
+                  "title": "Fugiat Duplex",
+                  "place": "Pariatur, Chennai",
+                  "year": "2022",
+                  "description": "Sunt in culpa qui officia deserunt mollit anim."
+                }
+              ]
+            },
+            "items": []
           }
         ],
         "meta_title": "Fixture home title",

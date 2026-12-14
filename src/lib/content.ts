@@ -6,9 +6,7 @@ type ContactSlice = prismic.SharedSlice<
   "contact",
   prismic.SharedSliceVariation<
     "default",
-    {
-      menu_label: prismic.KeyTextField;
-      show_on_page: prismic.BooleanField;
+    SectionFields & {
       headline: prismic.RichTextField;
       subheadline: prismic.KeyTextField;
       email: prismic.KeyTextField;
@@ -24,11 +22,36 @@ type HomeDocument = prismic.PrismicDocument<
     hero_headline: prismic.RichTextField;
     hero_subheadline: prismic.KeyTextField;
     instagram_url: prismic.LinkField;
-    slices: prismic.SliceZone<ContactSlice>;
     meta_title: prismic.KeyTextField;
     meta_description: prismic.KeyTextField;
+    slices: prismic.SliceZone<ProjectsSlice | ContactSlice | NotYetRenderedSlice>;
   },
   "homepage"
+>;
+
+// Every slice carries these two; show_on_page off keeps the content but drops the section and its menu link.
+type SectionFields = { menu_label: prismic.KeyTextField; show_on_page: prismic.BooleanField };
+
+// Slice types in the model that the site doesn't render yet; they're left out of the page and the menu.
+type NotYetRenderedSlice = prismic.SharedSlice<
+  "about" | "clients" | "services" | "webinars",
+  prismic.SharedSliceVariation<"default", SectionFields>
+>;
+
+type ProjectsSlice = prismic.SharedSlice<
+  "projects",
+  prismic.SharedSliceVariation<
+    "default",
+    SectionFields & {
+      projects: prismic.GroupField<{
+        image: prismic.ImageField;
+        title: prismic.KeyTextField;
+        description: prismic.KeyTextField;
+        place: prismic.KeyTextField;
+        year: prismic.KeyTextField;
+      }>;
+    }
+  >
 >;
 
 type PolicyDocument = prismic.PrismicDocument<
@@ -52,8 +75,21 @@ export type Home = {
   heroHeadlineHTML: string;
   heroSubheadline: string;
   instagramURL: string | null;
-  contact: Contact | null;
   meta: Meta;
+  sections: Section[];
+};
+
+// A visible slice, in page order. `id` is its anchor; the menu links to every section with a menu label.
+export type Section = { id: string; menuLabel: string } & (
+  { type: "projects"; projects: Project[] } | ({ type: "contact" } & Contact)
+);
+
+export type Project = {
+  title: string;
+  place: string;
+  year: string;
+  description: string;
+  image: { src: string; srcset: string; alt: string; width: number; height: number; landscape: boolean } | null;
 };
 
 export type Contact = {
@@ -90,16 +126,49 @@ async function client() {
 
 export async function getHome(): Promise<Home> {
   const doc = await (await client()).getSingle<HomeDocument>("homepage");
-  // ponytail: the first visible Contact slice, placed after the hero; the slice zone (#28) takes over placement and order.
-  const contact = doc.data.slices.find((s) => s.slice_type === "contact" && s.primary.show_on_page);
   return {
     heroHeadlineHTML: headingsHTML(doc.data.hero_headline),
     heroSubheadline: doc.data.hero_subheadline ?? "",
     instagramURL: prismic.asLink(doc.data.instagram_url),
-    contact: contact ? toContact(contact) : null,
     meta: { title: doc.data.meta_title ?? "", description: doc.data.meta_description ?? "" },
+    sections: sections(doc.data.slices),
   };
 }
+
+function sections(slices: HomeDocument["data"]["slices"]): Section[] {
+  const seen = new Map<string, number>();
+  return slices
+    .filter((slice) => slice.primary.show_on_page)
+    .flatMap((slice): Section[] => {
+      // The slice type is the anchor (#projects, #contact); a repeated type gets #projects-2 and so on.
+      const n = (seen.get(slice.slice_type) ?? 0) + 1;
+      seen.set(slice.slice_type, n);
+      const base = { id: n > 1 ? `${slice.slice_type}-${n}` : slice.slice_type, menuLabel: slice.primary.menu_label ?? "" };
+      switch (slice.slice_type) {
+        case "projects":
+          return [{ ...base, type: slice.slice_type, projects: slice.primary.projects.map(project) }];
+        case "contact":
+          return [{ ...base, type: slice.slice_type, ...toContact(slice) }];
+        default:
+          return [];
+      }
+    });
+}
+
+const project = (p: ProjectsSlice["primary"]["projects"][number]): Project => ({
+  title: p.title ?? "",
+  place: p.place ?? "",
+  year: p.year ?? "",
+  description: p.description ?? "",
+  image: prismic.isFilled.image(p.image)
+    ? {
+        ...prismic.asImageWidthSrcSet(p.image, { widths: [640, 1080, 1600, 2400] })!,
+        alt: p.image.alt ?? "",
+        ...p.image.dimensions,
+        landscape: p.image.dimensions.width > p.image.dimensions.height,
+      }
+    : null,
+});
 
 export async function getPolicy(uid: string): Promise<Policy> {
   const doc = await (await client()).getByUID<PolicyDocument>("policy", uid);

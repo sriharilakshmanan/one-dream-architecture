@@ -3,6 +3,7 @@ import lockup from "../../docs/design/logo/svg/oda-lockup-horizontal-light.svg";
 import Contact from "../components/Contact.astro";
 import Page from "../layouts/Page.astro";
 import { getHome } from "../lib/content";
+import Projects from "../components/Projects.astro";
 
 const home = await getHome();
 ---
@@ -10,13 +11,36 @@ const home = await getHome();
 <Page meta={home.meta}>
   <header>
     <a href="/"><img src={lockup.src} alt="One Dream Architecture" /></a>
+    <button class="menu-btn" type="button" popovertarget="site-nav">Menu</button>
+    <nav class="site" id="site-nav" popover aria-label="Main">
+      <button class="close" type="button" popovertarget="site-nav" popovertargetaction="hide">Close</button>
+      {home.sections.filter((s) => s.menuLabel).map((s) => <a href={`#${s.id}`}>{s.menuLabel}</a>)}
+    </nav>
   </header>
-  <section class="hero">
-    <Fragment set:html={home.heroHeadlineHTML} />
-    <div class="side">
-      <p class="muted">{home.heroSubheadline}</p>
-      <a class="btn" href="#contact">Start a project</a>
-    </div>
-  </section>
-  {home.contact && <Contact {...home.contact} />}
+  <main>
+    <section class="hero">
+      <Fragment set:html={home.heroHeadlineHTML} />
+      <div class="side">
+        <p class="muted">{home.heroSubheadline}</p>
+        <a class="btn" href="#contact">Start a project</a>
+      </div>
+    </section>
+    {/* One line per slice type; a new slice adds its line here and its case in content.ts. */}
+    {
+      home.sections.map((s) => (
+        <>
+          {s.type === "projects" && <Projects {...s} />}
+          {s.type === "contact" && <Contact {...s} />}
+        </>
+      ))
+    }
+  </main>
 </Page>
+
+<script>
+  // Following a link in the phone sheet closes it, so the section isn't hidden under it.
+  const nav = document.getElementById("site-nav")!;
+  nav.addEventListener("click", (e) => {
+    if ((e.target as Element).closest("a") && nav.matches(":popover-open")) nav.hidePopover();
+  });
+</script>

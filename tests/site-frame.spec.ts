@@ -14,10 +14,12 @@ test("the hero headline comes from Prismic and ends in a terracotta full stop", 
   await expect(h1).toHaveCSS("font-family", /Outfit/);
 });
 
-test("the page loads everything, fonts included, from its own origin", async ({ page, baseURL }) => {
+// Project photos are the exception: they come from Prismic's imgix CDN by design.
+test("the page loads everything but Project photos, fonts included, from its own origin", async ({ page, baseURL }) => {
+  await page.route("https://images.prismic.io/**", (r) => r.abort());
   const elsewhere: string[] = [];
   page.on("request", (r) => {
-    if (!r.url().startsWith(baseURL!)) elsewhere.push(r.url());
+    if (!r.url().startsWith(baseURL!) && !r.url().startsWith("https://images.prismic.io/")) elsewhere.push(r.url());
   });
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
