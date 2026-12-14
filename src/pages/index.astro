@@ -54,4 +54,6 @@ const contactId = home.sections.find((s) => s.type === "contact")?.id;
   nav.addEventListener("click", (e) => {
     if ((e.target as Element).closest("a") && nav.matches(":popover-open")) nav.hidePopover();
   });
+  // An open sheet would stay in the top layer when the window widens; closing it lets the nav sit inline.
+  matchMedia("(min-width: 860px)").addEventListener("change", (e) => e.matches && nav.matches(":popover-open") && nav.hidePopover());
 </script>

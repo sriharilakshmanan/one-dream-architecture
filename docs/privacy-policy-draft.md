@@ -9,11 +9,11 @@ No "last updated" date until the policy is revised for DPDP.
 
 Title: Privacy Policy.
 
-This page says what we collect, why, and how long we keep it. We're One Dream Architecture, Street address, Chennai. Write to hello@onedreamarchitecture.com with any question.
+This page says what we collect, why, and how long we keep it. We're One Dream Architecture, Street address, Chennai. Write to us at hello@onedreamarchitecture.com.
 
 ## When you write to us
 
-The contact form asks for your name, email, phone (optional), what you need help with, and a message. If you write from the page you see after a Webinar, the form also tells us which Webinar you joined.
+The contact form asks for your name, email, phone (optional), what you need help with, and a message. If you write from the page you see after a Webinar, the form also sends the Webinar name from that page's link.
 
 We use these details only to reply to you. The form is sent through Web3Forms, which forwards it to our inbox by email and doesn't store it. Its servers are in the US, and it deletes its logs every two months.
 
@@ -29,7 +29,7 @@ We count visits with Cloudflare Web Analytics, which sets no cookies and doesn't
 
 ## How long we keep it
 
-Up to two years after we last hear from you. Each January we delete anything older.
+Up to two years after we last hear from you: each January we delete anything we last heard about more than a year ago. What webinar.gg keeps on its side falls under webinar.gg's privacy policy.
 
 ## Your choices
 

@@ -10,7 +10,7 @@ export default defineConfig({
   use: { baseURL: `http://localhost:${port}` },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    command: `export PRISMIC_FIXTURES=tests/fixtures PRISMIC_REPOSITORY=fixture WEB3FORMS_ACCESS_KEY=00000000-0000-4000-8000-000000000001 && CF_WEB_ANALYTICS_TOKEN=fixture-token astro build --outDir dist-analytics && astro build && astro preview --ignore-lock --port ${port}`,
+    command: `export PRISMIC_FIXTURES=tests/fixtures PRISMIC_REPOSITORY=fixture WEB3FORMS_ACCESS_KEY=00000000-0000-4000-8000-000000000001 && CF_WEB_ANALYTICS_TOKEN=fixture-token astro build --outDir dist-analytics && CF_WEB_ANALYTICS_TOKEN= astro build && astro preview --ignore-lock --port ${port}`,
     url: `http://localhost:${port}`,
     timeout: 120_000,
   },

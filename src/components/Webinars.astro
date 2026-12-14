@@ -35,7 +35,7 @@ const price = (inr: number | null) => (inr == null ? null : `₹${inr.toLocaleSt
   import { istDay, istTime } from "../lib/ist";
 
   // The build drops Webinars already past; this drops those that start while the page is up, with the year judged by today's date.
-  // A list left empty takes its menu link with it; the Next Webinar line follows the first bookable row, or goes.
+  // A list left empty takes its menu link with it; the Next Webinar line follows the earliest bookable row, or goes.
   function prune() {
     const now = Date.now();
     for (const li of document.querySelectorAll<HTMLElement>("li[data-start]")) {
@@ -47,13 +47,15 @@ const price = (inr: number | null) => (inr == null ? null : `₹${inr.toLocaleSt
       s.remove();
     }
     const next = document.getElementById("next-webinar");
-    const li = document.querySelector<HTMLElement>("li[data-start]:has(a.book)");
+    const li = [...document.querySelectorAll<HTMLElement>("li[data-start]:has(a.book)")]
+      .sort((a, b) => a.dataset.start!.localeCompare(b.dataset.start!))[0];
     if (!next) return;
     if (!li) return next.remove();
     next.querySelector(".when")!.textContent = `${istDay(li.dataset.start!, now)}, ${istTime(li.dataset.start!)}`;
     const a = next.querySelector<HTMLAnchorElement>("a.book")!;
     a.href = li.querySelector<HTMLAnchorElement>("a.book")!.href;
     a.textContent = li.querySelector("h3")!.textContent;
+    next.querySelector<HTMLAnchorElement>("a.all")!.href = `#${li.closest("section")!.id}`;
   }
   prune();
   setInterval(prune, 60_000);

@@ -144,6 +144,12 @@ export type Webinar = {
   bookingURL: string | null;
 };
 
+// Booking links are labelled "Book on webinar.gg", so any other destination is dropped.
+const webinarGG = (url: string | null) => {
+  const host = url && URL.canParse(url) ? new URL(url).hostname : "";
+  return host === "webinar.gg" || host.endsWith(".webinar.gg") ? url : null;
+};
+
 // Upcoming Webinars only, soonest first; ones without a start time are left out. The page drops those that start after the build.
 const upcoming = (items: WebinarsSlice["primary"]["webinars"]): Webinar[] =>
   items
@@ -157,7 +163,7 @@ const upcoming = (items: WebinarsSlice["primary"]["webinars"]): Webinar[] =>
         durationMinutes: w.duration_in_minutes,
         priceINR: w.price_in_inr,
         soldOut: w.is_sold_out,
-        bookingURL: prismic.asLink(w.registration_link) ?? null,
+        bookingURL: webinarGG(prismic.asLink(w.registration_link)),
       }];
     })
     .sort((a, b) => a.start.localeCompare(b.start));
