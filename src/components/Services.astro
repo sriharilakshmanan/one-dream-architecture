@@ -2,11 +2,11 @@
 import type { Section } from "../lib/content";
 
 type Props = Extract<Section, { type: "services" }>;
-const { id, menuLabel, services } = Astro.props;
+const { id, menuLabel, titleHTML, services } = Astro.props;
 ---
 
 <section id={id} class="sec">
-  <h2>{menuLabel}</h2>
+  {titleHTML ? <Fragment set:html={titleHTML} /> : <h2>{menuLabel}</h2>}
   <ol class="svc">
     {
       services.map((s, i) => (

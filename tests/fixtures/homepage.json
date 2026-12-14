@@ -44,7 +44,7 @@
             ]
           }
         ],
-        "hero_subheadline": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+        "hero_tagline": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
         "instagram_url": {
           "link_type": "Web",
           "url": "https://www.instagram.com/instagram/"
@@ -234,14 +234,14 @@
             "primary": {
               "menu_label": "Hidden",
               "show_on_page": false,
-              "headline": [
+              "title": [
                 {
                   "type": "heading2",
                   "text": "Hidden contact.",
                   "spans": []
                 }
               ],
-              "subheadline": "Hidden lead.",
+              "tagline": "Hidden lead.",
               "email": "ipsum@example.com",
               "phone": "+91 00000 00004",
               "address": "Ipsum dolor 34, Amet 600002",
@@ -258,7 +258,7 @@
             "primary": {
               "menu_label": "Contact",
               "show_on_page": true,
-              "headline": [
+              "title": [
                 {
                   "type": "heading2",
                   "text": "Lorem ipsum dolor sit.",
@@ -271,7 +271,7 @@
                   ]
                 }
               ],
-              "subheadline": "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
+              "tagline": "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
               "email": "lorem@example.com",
               "phone": "+91 00000 00001",
               "address": "Lorem ipsum 12, Dolor 600001",
@@ -592,6 +592,7 @@
             "primary": {
               "menu_label": "Services",
               "show_on_page": true,
+              "title": [{ "type": "heading2", "text": "Dolor sit amet, consectetur.", "spans": [{ "start": 6, "end": 15, "type": "em" }] }],
               "services": [
                 {
                   "title": "Lorem",

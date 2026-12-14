@@ -14,6 +14,7 @@ const send = async (page: Page, path: string) => {
   await form.getByRole("radio", { name: "Architecture" }).check();
   await form.getByRole("textbox", { name: "Name" }).fill("Lorem Ipsum");
   await form.getByRole("textbox", { name: "Email" }).fill("lorem@example.com");
+  await form.getByRole("textbox", { name: "Location" }).fill("Chennai");
   await form.getByRole("textbox", { name: "About your project" }).fill("Dolor sit amet.");
   await form.getByRole("button", { name: "Send" }).click();
   await expect(page.getByRole("status")).toHaveText("Message sent.");
@@ -23,7 +24,7 @@ const send = async (page: Page, path: string) => {
 test("an enquiry after a Webinar carries its subject and the Webinar's short name", async ({ page }) => {
   const body = await send(page, "/thank-you?webinar=reading-a-site");
 
-  expect(body.subject).toBe("After-Webinar enquiry");
+  expect(body.subject).toBe("Enquiry after the webinar");
   expect(body.webinar).toBe("reading-a-site");
 });
 
@@ -94,6 +95,7 @@ test("contact details come from the home page's first Contact slice, shown or no
   await form.getByRole("radio", { name: "Architecture" }).check();
   await form.getByRole("textbox", { name: "Name" }).fill("Lorem Ipsum");
   await form.getByRole("textbox", { name: "Email" }).fill("lorem@example.com");
+  await form.getByRole("textbox", { name: "Location" }).fill("Chennai");
   await form.getByRole("textbox", { name: "About your project" }).fill("Dolor sit amet.");
   await form.getByRole("button", { name: "Send" }).click();
 

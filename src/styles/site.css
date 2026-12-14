@@ -21,6 +21,9 @@ p { margin: 0; }
 
 /* The Mark's terracotta O as the full stop on every H1 and H2 that ends in one. */
 .dot { color: var(--logo-o); }
+/* Headlines and section titles mix two weights: set light, with the words italicised in Prismic in medium. */
+:is(.hero h1, .contact > div > :is(h1, h2), .sec > h2) { font-weight: var(--weight-light); }
+:is(.hero h1, .contact > div > :is(h1, h2), .sec > h2) em { font-style: normal; font-weight: var(--weight-medium); }
 
 header { display: grid; grid-template-columns: 1fr auto; align-items: center; border-bottom: var(--rule); padding: 16px 0; }
 header img { height: 36px; width: auto; }
@@ -28,7 +31,6 @@ header img { height: 36px; width: auto; }
 
 .hero { display: grid; gap: 24px; padding: 48px 0 32px; border-bottom: var(--rule); }
 .hero h1 { font-size: clamp(2.6rem, 12vw, 4.5rem); line-height: .95; letter-spacing: -.035em; text-wrap: balance; }
-.hero h1 em { font-style: normal; font-weight: var(--weight-light); }
 .hero .side { display: grid; gap: 16px; align-content: end; justify-items: start; }
 @media (min-width: 860px) { .hero { grid-template-columns: 9fr 3fr; } .hero h1 { font-size: clamp(2.6rem, 9vw, 7.5rem); } }
 
@@ -40,13 +42,11 @@ footer { border-top: 1px solid var(--color-border); padding: 24px 0; font-size: 
 
 /* Contact (F2): the closing bookend to the hero. Same light/medium type, 3/9 grid, details beside the form. */
 .contact { padding: 32px 0; display: grid; gap: 40px; }
-.contact h2 { font-size: clamp(2.4rem, 11vw, 3.5rem); line-height: 1; letter-spacing: -.03em; max-width: 15ch; text-wrap: balance; }
 /* The thank-you headline (an h1 from Prismic) runs smaller than the home Contact headline. */
 .contact h1 { font-size: clamp(2rem, 4.6vw, 3.8rem); line-height: 1.05; letter-spacing: -.03em; max-width: 20ch; text-wrap: balance; }
-.contact :is(h1, h2) em { font-style: normal; font-weight: var(--weight-light); }
 .contact .lead { font-size: var(--text-lead); font-weight: var(--weight-light); line-height: 1.5; max-width: 44ch; margin-top: 20px; text-wrap: pretty; }
 .cgrid { display: grid; gap: 40px; }
-@media (min-width: 860px) { .contact { padding: 48px 0; gap: 56px; } .contact h2 { font-size: clamp(2.4rem, 6.5vw, 5.25rem); } .cgrid { grid-template-columns: 3fr 9fr; column-gap: 16px; } }
+@media (min-width: 860px) { .contact { padding: 48px 0; gap: 56px; } .cgrid { grid-template-columns: 3fr 9fr; column-gap: 16px; } }
 .cdl { margin: 0; display: grid; gap: 16px 32px; align-content: start; overflow-wrap: anywhere; }
 .cdl dd { margin: 4px 0 0; }
 .cdl a { display: inline-block; padding: 6px 0; }
@@ -154,11 +154,12 @@ nav.site[popover]::backdrop { background: color-mix(in srgb, var(--oda-ink) 35%,
 /* Every section but Contact: its title, then the content, one column.
    Sections (Contact too) are ruled off on wide screens only; on a phone the titles and space do it, leaving rules to the lists inside. */
 .sec { display: grid; gap: 32px; padding: 32px 0; } /* 64px between sections on phones, 96px on wide screens */
-.sec > h2 { font-size: var(--text-h1); line-height: 1.1; letter-spacing: -.015em; text-wrap: balance; }
-@media (min-width: 860px) { .sec { padding: 48px 0; } .sec, .contact { border-top: var(--rule); } }
+/* Section titles, Contact's included, speak like the hero headline at one size; only the hero is bigger. */
+:is(.sec, .contact > div) > h2 { font-size: clamp(2.2rem, 10vw, 3rem); line-height: 1; letter-spacing: -.03em; text-wrap: balance; }
+@media (min-width: 860px) { .sec { padding: 48px 0; } .sec, .contact { border-top: var(--rule); } :is(.sec, .contact > div) > h2 { font-size: clamp(2.4rem, 5vw, 4.25rem); } }
 .svc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
 .svc li { border-top: 1px solid var(--color-border); padding: 16px 16px 16px 0; }
-.svc h3 { font-size: var(--text-body); font-weight: var(--weight-semibold); margin-bottom: 6px; }
+.svc h3 { font-size: var(--text-h4); line-height: 1.25; margin-bottom: 6px; }
 .about { display: grid; gap: 32px; }
 /* About: the photo at full width, then the statement; the credentials sit beside it on wide screens like a drawing's title block. */
 .about img { width: 100%; height: auto; max-height: 80svh; object-fit: cover; background: var(--color-bg-subtle); } /* ponytail: a tall photo is cropped to 80% of the screen height */

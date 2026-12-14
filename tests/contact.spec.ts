@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
   await page.route(WEB3FORMS, (route) => route.abort());
 });
 
-test("the Contact section shows the headline and ways to reach the Firm, Instagram included, from Prismic", async ({ page }) => {
+test("the Contact section shows the title and ways to reach the Firm, Instagram included, from Prismic", async ({ page }) => {
   await page.goto("/");
   const contact = page.locator("#contact");
 
@@ -29,6 +29,7 @@ const enquiryForm = (page: Page) => {
     name: form.getByRole("textbox", { name: "Name" }),
     email: form.getByRole("textbox", { name: "Email" }),
     phone: form.getByRole("textbox", { name: "Phone" }),
+    location: form.getByRole("textbox", { name: "Location" }),
     message: form.getByRole("textbox", { name: "About your project" }),
     send: form.getByRole("button", { name: /^Send/ }),
   };
@@ -46,6 +47,8 @@ test("sending an empty form names each missing field and focuses the first", asy
   await expect(f.name).toHaveAttribute("aria-invalid", "true");
   await expect(f.email).toHaveAccessibleDescription("Enter an email we can reply to, like name@example.com.");
   await expect(f.email).toHaveAttribute("aria-invalid", "true");
+  await expect(f.location).toHaveAccessibleDescription("Enter your district, state or country.");
+  await expect(f.location).toHaveAttribute("aria-invalid", "true");
   await expect(f.message).toHaveAccessibleDescription("Tell us a little about the project.");
   await expect(f.message).toHaveAttribute("aria-invalid", "true");
   await expect(f.phone).not.toHaveAttribute("aria-invalid", "true");
@@ -73,6 +76,7 @@ const draft = {
   name: "Lorem Ipsum",
   email: "lorem@example.com",
   phone: "+91 00000 00003",
+  location: "Chennai",
   message: "Dolor sit amet, consectetur adipiscing elit.",
 };
 
@@ -82,6 +86,7 @@ const fillDraft = async (page: Page) => {
   await f.name.fill(draft.name);
   await f.email.fill(draft.email);
   await f.phone.fill(draft.phone);
+  await f.location.fill(draft.location);
   await f.message.fill(draft.message);
   return f;
 };
@@ -110,7 +115,7 @@ test("a valid enquiry is sent to Web3Forms as JSON and confirmed", async ({ page
   expect(sent).toEqual([
     {
       access_key: "00000000-0000-4000-8000-000000000001",
-      subject: "Website enquiry",
+      subject: "Enquiry from the website",
       ...draft,
     },
   ]);
@@ -132,6 +137,7 @@ test("a failed send keeps everything typed and offers email and WhatsApp", async
   await expect(f.name).toHaveValue(draft.name);
   await expect(f.email).toHaveValue(draft.email);
   await expect(f.phone).toHaveValue(draft.phone);
+  await expect(f.location).toHaveValue(draft.location);
   await expect(f.message).toHaveValue(draft.message);
   await expect(f.send).toBeEnabled();
   await expect(f.send).toHaveText("Send");

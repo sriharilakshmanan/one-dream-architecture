@@ -1,18 +1,18 @@
 ---
-// The Contact slice: headline, ways to reach the Firm, and the enquiry form beside them.
-// /thank-you reuses it with its own headline and subject; extra hidden form fields go in the default slot.
+// The Contact slice: title, ways to reach the Firm, and the enquiry form beside them.
+// /thank-you reuses it with its own headline, tagline and subject; extra hidden form fields go in the default slot.
 import { getHome, type Section } from "../lib/content";
 import EnquiryForm from "./EnquiryForm.astro";
 
 type Props = Omit<Extract<Section, { type: "contact" }>, "type" | "menuLabel"> & { subject?: string };
-const { id, headlineHTML, subheadline, email, phone, address, whatsappURL, subject = "Enquiry from the website" } = Astro.props;
+const { id, titleHTML, tagline, email, phone, address, whatsappURL, subject = "Enquiry from the website" } = Astro.props;
 const { instagramURL } = await getHome();
 ---
 
 <section class="contact" id={id}>
   <div>
-    <Fragment set:html={headlineHTML} />
-    {subheadline && <p class="lead">{subheadline}</p>}
+    <Fragment set:html={titleHTML} />
+    {tagline && <p class="lead">{tagline}</p>}
   </div>
   <div class="cgrid">
     <dl class="cdl">

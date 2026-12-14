@@ -27,6 +27,15 @@
             "placeholder_false": "false"
           }
         },
+        "title": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Title",
+            "placeholder": "",
+            "single": "heading2,em",
+            "allowTargetBlank": false
+          }
+        },
         "projects": {
           "type": "Group",
           "config": {

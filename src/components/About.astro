@@ -2,11 +2,11 @@
 import type { Section } from "../lib/content";
 
 type Props = Extract<Section, { type: "about" }>;
-const { id, menuLabel, image, description, credentials } = Astro.props;
+const { id, menuLabel, titleHTML, image, description, credentials } = Astro.props;
 ---
 
 <section id={id} class="sec">
-  <h2>{menuLabel}</h2>
+  {titleHTML ? <Fragment set:html={titleHTML} /> : <h2>{menuLabel}</h2>}
   <div class="about">
     {image && <img src={image.src} srcset={image.srcset} sizes="(min-width: 1240px) 1160px, 100vw" alt={image.alt} width={image.width} height={image.height} loading="lazy" />}
     {description && <p class="lead">{description}</p>}

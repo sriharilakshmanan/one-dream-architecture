@@ -3,13 +3,13 @@
 import type { Section } from "../lib/content";
 import { istDay, istTime } from "../lib/ist";
 
-type Props = Omit<Extract<Section, { type: "webinars" }>, "type">;
-const { id, menuLabel, webinars } = Astro.props;
+type Props = Omit<Extract<Section, { type: "webinars" }>, "type" | "titleHTML"> & { titleHTML?: string };
+const { id, menuLabel, titleHTML, webinars } = Astro.props;
 const price = (inr: number | null) => (inr == null ? null : `₹${inr.toLocaleString("en-IN")}`);
 ---
 
 <section id={id} class="sec webinars">
-  <h2>{menuLabel}</h2>
+  {titleHTML ? <Fragment set:html={titleHTML} /> : <h2>{menuLabel}</h2>}
   <ul class="wl">
     {
       webinars.map((w) => (

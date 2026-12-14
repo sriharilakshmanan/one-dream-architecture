@@ -7,8 +7,7 @@ type ContactSlice = prismic.SharedSlice<
   prismic.SharedSliceVariation<
     "default",
     SectionFields & {
-      headline: prismic.RichTextField;
-      subheadline: prismic.KeyTextField;
+      tagline: prismic.KeyTextField;
       email: prismic.KeyTextField;
       phone: prismic.KeyTextField;
       address: prismic.KeyTextField;
@@ -20,7 +19,7 @@ type ContactSlice = prismic.SharedSlice<
 type HomeDocument = prismic.PrismicDocument<
   {
     hero_headline: prismic.RichTextField;
-    hero_subheadline: prismic.KeyTextField;
+    hero_tagline: prismic.KeyTextField;
     instagram_url: prismic.LinkField;
     meta_title: prismic.KeyTextField;
     meta_description: prismic.KeyTextField;
@@ -29,8 +28,8 @@ type HomeDocument = prismic.PrismicDocument<
   "homepage"
 >;
 
-// Every slice carries these two; show_on_page off keeps the content but drops the section and its menu link.
-type SectionFields = { menu_label: prismic.KeyTextField; show_on_page: prismic.BooleanField };
+// Every slice carries these; show_on_page off keeps the content but drops the section and its menu link.
+type SectionFields = { menu_label: prismic.KeyTextField; show_on_page: prismic.BooleanField; title: prismic.RichTextField };
 
 type ProjectsSlice = prismic.SharedSlice<
   "projects",
@@ -113,7 +112,7 @@ export type Policy = {
 
 export type Home = {
   heroHeadlineHTML: string;
-  heroSubheadline: string;
+  heroTagline: string;
   instagramURL: string | null;
   meta: Meta;
   sections: Section[];
@@ -122,7 +121,8 @@ export type Home = {
 };
 
 // A visible slice, in page order. `id` is its anchor; the menu links to every section with a menu label.
-export type Section = { id: string; menuLabel: string } & (
+// `titleHTML` is the section's H2; empty, the section is titled with its menu label.
+export type Section = { id: string; menuLabel: string; titleHTML: string } & (
   | { type: "projects"; projects: Project[] }
   | ({ type: "contact" } & Contact)
   | { type: "services"; services: Service[] }
@@ -191,8 +191,8 @@ export type Project = {
 };
 
 export type Contact = {
-  headlineHTML: string;
-  subheadline: string;
+  titleHTML: string;
+  tagline: string;
   email: string;
   phone: string;
   address: string;
@@ -201,8 +201,8 @@ export type Contact = {
 };
 
 const toContact = ({ primary: p }: ContactSlice): Contact => ({
-  headlineHTML: headingsHTML(p.headline),
-  subheadline: p.subheadline ?? "",
+  titleHTML: headingsHTML(p.title),
+  tagline: p.tagline ?? "",
   email: p.email ?? "",
   phone: p.phone ?? "",
   address: p.address ?? "",
@@ -235,7 +235,7 @@ export async function getHome(): Promise<Home> {
   const contact = doc.data.slices.flatMap((s) => (s.slice_type === "contact" ? [s] : []))[0];
   return {
     heroHeadlineHTML: headingsHTML(doc.data.hero_headline),
-    heroSubheadline: doc.data.hero_subheadline ?? "",
+    heroTagline: doc.data.hero_tagline ?? "",
     instagramURL: prismic.asLink(doc.data.instagram_url),
     meta: toMeta(doc.data),
     sections: sections(doc.data.slices),
@@ -251,7 +251,11 @@ function sections(slices: HomeDocument["data"]["slices"]): Section[] {
       // The slice type is the anchor (#projects, #contact); a repeated type gets #projects-2 and so on.
       const n = (seen.get(slice.slice_type) ?? 0) + 1;
       seen.set(slice.slice_type, n);
-      const base = { id: n > 1 ? `${slice.slice_type}-${n}` : slice.slice_type, menuLabel: slice.primary.menu_label ?? "" };
+      const base = {
+        id: n > 1 ? `${slice.slice_type}-${n}` : slice.slice_type,
+        menuLabel: slice.primary.menu_label ?? "",
+        titleHTML: headingsHTML(slice.primary.title),
+      };
       switch (slice.slice_type) {
         case "projects":
           return [{ ...base, type: slice.slice_type, projects: slice.primary.projects.map(project) }];
@@ -313,7 +317,7 @@ export async function getPolicy(uid: string): Promise<Policy> {
 type ThankYouDocument = prismic.PrismicDocument<
   {
     headline: prismic.RichTextField;
-    subheadline: prismic.KeyTextField;
+    tagline: prismic.KeyTextField;
     meta_title: prismic.KeyTextField;
     meta_description: prismic.KeyTextField;
     meta_image: prismic.ImageField;
@@ -321,7 +325,7 @@ type ThankYouDocument = prismic.PrismicDocument<
   "thank_you_page"
 >;
 
-export type ThankYou = { headlineHTML: string; subheadline: string; meta: Meta };
+export type ThankYou = { headlineHTML: string; tagline: string; meta: Meta };
 
 export async function getThankYou(): Promise<ThankYou> {
   const doc = await (await client()).getSingle<ThankYouDocument>("thank_you_page");
@@ -331,7 +335,7 @@ export async function getThankYou(): Promise<ThankYou> {
         ? doc.data.headline
         : [{ type: "heading1", text: "Thanks for joining us.", spans: [] }],
     ),
-    subheadline: doc.data.subheadline ?? "",
+    tagline: doc.data.tagline ?? "",
     meta: toMeta(doc.data),
   };
 }

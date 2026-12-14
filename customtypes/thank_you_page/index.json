@@ -13,10 +13,10 @@
           "allowTargetBlank": false
         }
       },
-      "subheadline": {
+      "tagline": {
         "type": "Text",
         "config": {
-          "label": "Subheadline",
+          "label": "Tagline",
           "placeholder": ""
         }
       },
