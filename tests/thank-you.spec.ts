@@ -45,7 +45,7 @@ test("Upcoming Webinars are listed under the form", async ({ page }) => {
   await page.goto("/thank-you?webinar=reading-a-site");
 
   const section = page.locator("section.webinars");
-  await expect(section.getByRole("heading", { level: 2 })).toHaveText("Upcoming Webinars");
+  await expect(section.getByRole("heading", { level: 2 })).toHaveText("Upcoming Webinars.");
   await expect(section.getByRole("heading", { level: 3 })).toHaveText(["Lorem webinar", "Ipsum webinar", "Dolor webinar", "Amet webinar"]);
   const form = (await page.getByRole("form", { name: "Enquiry" }).boundingBox())!;
   expect((await section.boundingBox())!.y).toBeGreaterThan(form.y + form.height);

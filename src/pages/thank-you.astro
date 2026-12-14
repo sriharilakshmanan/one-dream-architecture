@@ -29,7 +29,7 @@ const webinars = home.sections
     >
       <input type="hidden" name="webinar" disabled data-webinar />
     </Contact>
-    {webinars.length > 0 && <Webinars id="webinars" menuLabel="Upcoming Webinars" webinars={webinars} />}
+    {webinars.length > 0 && <Webinars id="webinars" menuLabel="Upcoming Webinars" titleHTML={'<h2>Upcoming Webinars<span class="dot">.</span></h2>'} webinars={webinars} />}
   </main>
 </Page>
 
