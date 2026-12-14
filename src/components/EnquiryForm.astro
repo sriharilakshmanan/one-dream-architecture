@@ -1,0 +1,148 @@
+---
+// The enquiry form, posted as JSON to Web3Forms. Reused on /thank-you with its own subject;
+// extra hidden fields (such as `webinar`) go in the default slot and are sent with the rest.
+interface Props {
+  subject: string;
+  /** Offered with WhatsApp when sending fails. */
+  email: string;
+  whatsappURL: string | null;
+}
+const { subject, email, whatsappURL } = Astro.props;
+
+const accessKey = import.meta.env.WEB3FORMS_ACCESS_KEY;
+if (!accessKey) throw new Error("Set WEB3FORMS_ACCESS_KEY to the Web3Forms access key.");
+
+const projectTypes = ["Whole project (A to Z)", "Architecture", "Planning", "Construction", "Interiors", "Something else"];
+---
+
+<div class="enquiry" data-enquiry>
+<form class="cf" novalidate action="https://api.web3forms.com/submit" method="post" aria-label="Enquiry">
+  <input type="hidden" name="access_key" value={accessKey} />
+  <input type="hidden" name="subject" value={subject} />
+  <slot />
+  <input type="checkbox" name="botcheck" class="vh" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <fieldset class="f" aria-describedby="project_type-err">
+    <legend>What do you need help with?</legend>
+    <div class="pills">
+      {projectTypes.map((t) => <label><input type="radio" name="project_type" value={t} required />{t}</label>)}
+    </div>
+    <p class="err" id="project_type-err"></p>
+  </fieldset>
+  <div class="pair">
+    <div class="f">
+      <label for="cf-name">Name</label>
+      <input type="text" id="cf-name" name="name" autocomplete="name" required aria-describedby="name-err" />
+      <p class="err" id="name-err"></p>
+    </div>
+    <div class="f">
+      <label for="cf-email">Email</label>
+      <input type="email" id="cf-email" name="email" autocomplete="email" required aria-describedby="email-err" />
+      <p class="err" id="email-err"></p>
+    </div>
+  </div>
+  <div class="f">
+    <label for="cf-phone">Phone <span class="opt">(optional, with country code if outside India)</span></label>
+    <input type="tel" id="cf-phone" name="phone" autocomplete="tel" />
+  </div>
+  <div class="f">
+    <label for="cf-message">About your project</label>
+    <textarea id="cf-message" name="message" required aria-describedby="message-err"
+      placeholder="Where it is, what you have in mind, and roughly when."></textarea>
+    <p class="err" id="message-err"></p>
+  </div>
+  <div class="send">
+    <div class="fail" hidden tabindex="-1">
+      <b>Your message didn’t send.</b> Everything you typed is still here. Try again, or email
+      <a href={`mailto:${email}`}>{email}</a>{whatsappURL && <> or <a href={whatsappURL}>message us on WhatsApp</a></>}.
+    </div>
+    <button class="btn" type="submit">Send</button>
+    <p class="privacy">We use these details only to reply to you. See our <a href="/privacy-policy">privacy policy</a>.</p>
+  </div>
+</form>
+<p class="vh" role="status"></p>
+<div class="sent" hidden tabindex="-1">
+  <h3></h3>
+  <p class="muted"></p>
+  {whatsappURL && <p class="muted">If it’s easier, you can also <a href={whatsappURL}>message us on WhatsApp</a>.</p>}
+</div>
+</div>
+
+<script>
+  const MESSAGES: Record<string, string> = {
+    project_type: "Choose what you need help with.",
+    name: "Enter your name.",
+    email: "Enter an email we can reply to, like name@example.com.",
+    message: "Tell us a little about the project.",
+  };
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-enquiry]")) {
+    const form = root.querySelector("form")!;
+    const status = root.querySelector<HTMLElement>("[role=status]")!;
+    const fail = root.querySelector<HTMLElement>(".fail")!;
+    const sent = root.querySelector<HTMLElement>(".sent")!;
+    const button = form.querySelector("button")!;
+    let tried = false;
+
+    // Shows or clears each required field's message; returns the first bad control.
+    const validate = () => {
+      let first: HTMLElement | null = null;
+      for (const [name, message] of Object.entries(MESSAGES)) {
+        const controls = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(`[name=${name}]`)];
+        const value = new FormData(form).get(name)?.toString().trim() ?? "";
+        const ok = !!value && controls.every((c) => c.checkValidity());
+        const partEmail = name === "email" && value;
+        root.querySelector(`#${name}-err`)!.textContent = ok
+          ? ""
+          : partEmail ? "That email looks incomplete. Check it, like name@example.com." : message;
+        for (const c of controls) c.setAttribute("aria-invalid", String(!ok));
+        if (!ok) first ??= controls[0];
+      }
+      return first;
+    };
+
+    form.addEventListener("input", () => tried && validate());
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      tried = true;
+      const bad = validate();
+      if (bad) {
+        bad.focus();
+        status.textContent = "Some fields need attention.";
+        return;
+      }
+      if (form.botcheck.checked) return; // the honeypot: a person never ticks it
+
+      const data = Object.fromEntries(new FormData(form));
+      button.disabled = true;
+      button.textContent = "Sending…";
+      fail.hidden = true;
+      status.textContent = "Sending…";
+      let ok = false;
+      try {
+        const res = await fetch(form.action, {
+          method: "POST",
+          headers: { "content-type": "application/json", accept: "application/json" },
+          body: JSON.stringify(data),
+        });
+        ok = res.ok && (await res.json()).success === true;
+      } catch {}
+      button.disabled = false;
+      button.textContent = "Send";
+
+      if (!ok) {
+        status.textContent = "Your message didn’t send. Everything you typed is still here.";
+        fail.hidden = false;
+        fail.focus();
+        return;
+      }
+      const phone = String(data.phone ?? "").trim();
+      sent.querySelector("h3")!.textContent = `Thanks, ${String(data.name).trim().split(/\s+/)[0]}. Your message is with us.`;
+      sent.querySelector("p")!.textContent =
+        `We’ll reply by email or phone, using the details you gave: ${data.email}${phone ? `, ${phone}` : ""}.`;
+      status.textContent = "Message sent.";
+      form.hidden = true;
+      sent.hidden = false;
+      sent.focus();
+    });
+  }
+</script>
