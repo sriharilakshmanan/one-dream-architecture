@@ -1,0 +1,18 @@
+---
+import lockup from "../../docs/design/logo/svg/oda-lockup-horizontal-light.svg";
+import Page from "../layouts/Page.astro";
+import { getPolicy } from "../lib/content";
+
+const policy = await getPolicy("privacy-policy");
+---
+
+<Page title="Privacy Policy · One Dream Architecture">
+  <header>
+    <a href="/"><img src={lockup.src} alt="One Dream Architecture, home" /></a>
+    <nav class="site"><a href="/">See our work</a></nav>
+  </header>
+  <article class="doc">
+    <Fragment set:html={policy.titleHTML} />
+    <div class="body"><Fragment set:html={policy.bodyHTML} /></div>
+  </article>
+</Page>

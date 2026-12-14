@@ -30,3 +30,13 @@ header img { height: 36px; width: auto; }
 
 footer { border-top: 1px solid var(--color-border); padding: 24px 0; font-size: var(--text-small);
          display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+
+/* Privacy page: a Prismic rich-text document, one column; measure kept to ~64ch. */
+nav.site { display: flex; gap: 20px; font-size: var(--text-small); }
+nav.site a { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.doc { padding: 48px 0 72px; display: grid; gap: 24px; }
+@media (min-width: 860px) { .doc { padding: 72px 0 96px; } }
+.doc h1 { font-size: clamp(2.4rem, 6.5vw, 5.25rem); line-height: 1; letter-spacing: -.03em; }
+.doc .body { max-width: 64ch; display: grid; gap: 14px; }
+.doc .body h2 { font-size: var(--text-h4); padding-top: 24px; margin-top: 12px; border-top: 1px solid var(--color-border); }
+.doc .body ul, .doc .body ol { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
