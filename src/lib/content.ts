@@ -1,6 +1,14 @@
 // The content source: the only code that talks to Prismic. Pages get plain content back.
 import * as prismic from "@prismicio/client";
+import { PRISMIC_ACCESS_TOKEN, PRISMIC_FIXTURES, PRISMIC_REPOSITORY } from "astro:env/server";
 import { headingsHTML } from "./rich-text";
+
+// A build fetches each document once, however many components ask, so every page sees one version of the content.
+// The dev server fetches afresh each time, so edits published in Prismic show on reload.
+const once = <T>(load: () => Promise<T>) => {
+  let cached: Promise<T> | undefined;
+  return () => (import.meta.env.DEV ? load() : (cached ??= load()));
+};
 
 type ContactSlice = prismic.SharedSlice<
   "contact",
@@ -221,16 +229,12 @@ const toMeta = (d: MetaFields): Meta => ({
   image: d.meta_image && prismic.asImageSrc(d.meta_image, { width: 1200 }),
 });
 
-async function client() {
-  const repository = import.meta.env.PRISMIC_REPOSITORY;
-  if (!repository) throw new Error("Set PRISMIC_REPOSITORY to the Prismic repository's name.");
-  // Test builds set PRISMIC_FIXTURES to a folder of recorded Prismic responses, read instead of the network.
-  const fixtures = import.meta.env.PRISMIC_FIXTURES;
-  const fetch = fixtures ? (await import("../../tests/fixtures/fetch")).fixtureFetch(fixtures) : undefined;
-  return prismic.createClient(repository, { fetch, accessToken: import.meta.env.PRISMIC_ACCESS_TOKEN });
-}
+const client = once(async () => {
+  const fetch = PRISMIC_FIXTURES ? (await import("../../tests/fixtures/fetch")).fixtureFetch(PRISMIC_FIXTURES) : undefined;
+  return prismic.createClient(PRISMIC_REPOSITORY, { fetch, accessToken: PRISMIC_ACCESS_TOKEN });
+});
 
-export async function getHome(): Promise<Home> {
+export const getHome = once(async (): Promise<Home> => {
   const doc = await (await client()).getSingle<HomeDocument>("homepage");
   const contact = doc.data.slices.flatMap((s) => (s.slice_type === "contact" ? [s] : []))[0];
   return {
@@ -241,7 +245,7 @@ export async function getHome(): Promise<Home> {
     sections: sections(doc.data.slices),
     contact: contact ? toContact(contact) : null,
   };
-}
+});
 
 function sections(slices: HomeDocument["data"]["slices"]): Section[] {
   const seen = new Map<string, number>();
@@ -327,7 +331,7 @@ type ThankYouDocument = prismic.PrismicDocument<
 
 export type ThankYou = { headlineHTML: string; tagline: string; meta: Meta };
 
-export async function getThankYou(): Promise<ThankYou> {
+export const getThankYou = once(async (): Promise<ThankYou> => {
   const doc = await (await client()).getSingle<ThankYouDocument>("thank_you_page");
   return {
     headlineHTML: headingsHTML(
@@ -338,4 +342,4 @@ export async function getThankYou(): Promise<ThankYou> {
     tagline: doc.data.tagline ?? "",
     meta: toMeta(doc.data),
   };
-}
+});

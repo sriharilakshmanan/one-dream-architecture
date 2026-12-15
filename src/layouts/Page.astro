@@ -1,9 +1,7 @@
 ---
-import "@fontsource/outfit/300.css";
-import "@fontsource/outfit/400.css";
-import "@fontsource/outfit/500.css";
-import "@fontsource/outfit/600.css";
-import "../../docs/design/logo/tokens/tokens.css";
+import { Font } from "astro:assets";
+import { CF_WEB_ANALYTICS_TOKEN as analyticsToken } from "astro:env/server";
+import "../assets/logo/tokens/tokens.css";
 import "../styles/site.css";
 import type { Meta } from "../lib/content";
 
@@ -18,8 +16,7 @@ const { meta, name, noindex } = Astro.props;
 const title = meta.title || (name ? `${name} · One Dream Architecture` : "One Dream Architecture");
 const description =
   meta.description || "One Dream Architecture is a Chennai firm that takes projects from architecture through planning, construction and interiors.";
-// Cloudflare Web Analytics: cookieless, so no consent banner. Without the build token nothing loads.
-const analyticsToken = import.meta.env.CF_WEB_ANALYTICS_TOKEN;
+// Cloudflare Web Analytics (analyticsToken): cookieless, so no consent banner. Without the build token nothing loads.
 const image = meta.image || new URL("/og.png", Astro.site).href;
 ---
 
@@ -28,13 +25,15 @@ const image = meta.image || new URL("/og.png", Astro.site).href;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <Font cssVariable="--font-outfit" preload />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href} />
+    <meta property="og:url" content={new URL(Astro.url.pathname.replace(/\.html$/, ""), Astro.site).href} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={image} />

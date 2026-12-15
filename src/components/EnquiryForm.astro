@@ -9,10 +9,9 @@ interface Props {
   email: string;
   whatsappURL: string | null;
 }
-const { id, subject, email, whatsappURL } = Astro.props;
+import { WEB3FORMS_ACCESS_KEY as accessKey } from "astro:env/server";
 
-const accessKey = import.meta.env.WEB3FORMS_ACCESS_KEY;
-if (!accessKey) throw new Error("Set WEB3FORMS_ACCESS_KEY to the Web3Forms access key.");
+const { id, subject, email, whatsappURL } = Astro.props;
 
 const projectTypes = ["Whole project (A to Z)", "Architecture", "Planning", "Construction", "Interiors", "Something else"];
 ---

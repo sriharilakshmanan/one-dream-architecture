@@ -60,3 +60,26 @@ test("with a token set, the build includes the Cloudflare Web Analytics script c
   const beacon = page.locator('script[src="https://static.cloudflareinsights.com/beacon.min.js"]');
   await expect(beacon).toHaveAttribute("data-cf-beacon", '{"token":"fixture-token"}');
 });
+
+test("a page's preview URL is the clean one Cloudflare serves, without .html or a trailing slash", async ({ page }) => {
+  await page.goto("/privacy-policy");
+
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", "https://onedreamarchitecture.com/privacy-policy");
+});
+
+test("an unknown URL gets the 404 page, kept out of search", async ({ page }) => {
+  const res = await page.goto("/no-such-page");
+
+  expect(res?.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Page not found.");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+  await expect(page.getByRole("link", { name: "Go to the home page" })).toHaveAttribute("href", "/");
+});
+
+test("robots.txt points to the sitemap, which lists the indexable pages only", async ({ request }) => {
+  expect(await (await request.get("/robots.txt")).text()).toContain("Sitemap: https://onedreamarchitecture.com/sitemap-index.xml");
+
+  const sitemap = await (await request.get("/sitemap-0.xml")).text();
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  expect(urls).toEqual(["https://onedreamarchitecture.com/", "https://onedreamarchitecture.com/privacy-policy"]);
+});
