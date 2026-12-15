@@ -33,7 +33,7 @@ const image = meta.image || new URL("/og.png", Astro.site).href;
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={new URL(Astro.url.pathname.replace(/\.html$/, ""), Astro.site).href} />
+    <meta property="og:url" content={new URL(Astro.url.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, ""), Astro.site).href} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={image} />

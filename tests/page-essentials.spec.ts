@@ -63,8 +63,10 @@ test("with a token set, the build includes the Cloudflare Web Analytics script c
 
 test("a page's preview URL is the clean one Cloudflare serves, without .html or a trailing slash", async ({ page }) => {
   await page.goto("/privacy-policy");
-
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", "https://onedreamarchitecture.com/privacy-policy");
+
+  await page.goto("/");
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", "https://onedreamarchitecture.com/");
 });
 
 test("an unknown URL gets the 404 page, kept out of search", async ({ page }) => {
