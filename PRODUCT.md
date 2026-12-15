@@ -46,7 +46,7 @@ One firm from A to Z. The Firm handles a whole building project, covering archit
 - The stacked O-D-A Mark (an "A" of stacked pieces holding an O and a D), gapped and rounded, plus a small-size Mark. Outfit wordmark.
 - Palette F, Slate & Terracotta, shared by logo and site.
 - Look F from the design-direction prototype: a large-type ruled hero on a light ground, then large offset project photos.
-- The logo set and tokens (`tokens/tokens.css`, `tokens.json`) live under `docs/design/logo/`, and the site uses them directly; `tokens.css` differs from the prototype branch only in loading Outfit self-hosted instead of from Google Fonts. Look F is `docs/design/prototype-direction.html` on the same branch.
+- The logo set and tokens (`tokens/tokens.css`, `tokens.json`) live under `src/assets/logo/`, and the site uses them directly; `tokens.css` differs from the prototype branch only in loading Outfit self-hosted instead of from Google Fonts. Look F is `docs/design/prototype-direction.html` on the same branch.
 
 ## Evidence on Hand
 

@@ -5,5 +5,7 @@ export default defineConfig({
   worker: {
     name: "one-dream-architecture",
     compatibilityDate: "2026-12-14",
+    // Unknown URLs get dist/404.html with a 404 status.
+    assets: { notFoundHandling: "404-page" },
   },
 });

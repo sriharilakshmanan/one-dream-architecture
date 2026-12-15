@@ -1,0 +1,12 @@
+---
+import ShortHeader from "../components/ShortHeader.astro";
+import Page from "../layouts/Page.astro";
+---
+
+<Page meta={{ title: "", description: "" }} name="Page not found" noindex>
+  <ShortHeader />
+  <main class="doc">
+    <h1>Page not found<span class="dot">.</span></h1>
+    <p>This page has moved or never existed. <a href="/">Go to the home page</a>.</p>
+  </main>
+</Page>
