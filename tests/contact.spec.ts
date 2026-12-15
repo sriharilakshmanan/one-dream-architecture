@@ -17,7 +17,7 @@ test("the Contact section shows the title and ways to reach the Firm, Instagram 
   await expect(contact.getByRole("link", { name: "+91 00000 00001" })).toHaveAttribute("href", "tel:+910000000001");
   await expect(contact.getByRole("link", { name: "Message us on WhatsApp" }).first()).toHaveAttribute("href", "https://wa.me/910000000002");
   await expect(contact.getByText("Address", { exact: true })).toBeVisible();
-  await expect(contact).toContainText("Lorem ipsum 12, Dolor 600001");
+  await expect(contact).toContainText("Lorem ipsum 12, Dolor, Sit 600001, Amet");
   await expect(contact.getByRole("link", { name: "Instagram" })).toHaveAttribute("href", "https://www.instagram.com/instagram/");
 });
 

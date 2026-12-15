@@ -45,10 +45,6 @@
           }
         ],
         "hero_tagline": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-        "instagram_url": {
-          "link_type": "Web",
-          "url": "https://www.instagram.com/instagram/"
-        },
         "slices": [
           {
             "id": "projects$1",
@@ -244,8 +240,13 @@
               "tagline": "Hidden lead.",
               "email": "ipsum@example.com",
               "phone": "+91 00000 00004",
-              "address": "Ipsum dolor 34, Amet 600002",
-              "whatsapp_number": "+91 00000 00005"
+              "street_address": "Ipsum dolor 34",
+              "city": "Amet",
+              "state": "",
+              "postal_code": "600002",
+              "country": "",
+              "whatsapp_number": "+91 00000 00005",
+              "instagram_url": { "link_type": "Web", "url": "https://www.instagram.com/fixture/" }
             }
           },
           {
@@ -274,8 +275,13 @@
               "tagline": "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
               "email": "lorem@example.com",
               "phone": "+91 00000 00001",
-              "address": "Lorem ipsum 12, Dolor 600001",
-              "whatsapp_number": "+91 00000 00002"
+              "street_address": "Lorem ipsum 12",
+              "city": "Dolor",
+              "state": "Sit",
+              "postal_code": "600001",
+              "country": "Amet",
+              "whatsapp_number": "+91 00000 00002",
+              "instagram_url": { "link_type": "Web", "url": "https://www.instagram.com/instagram/" }
             }
           },
           {
@@ -795,7 +801,17 @@
           }
         ],
         "meta_title": "Fixture home title",
-        "meta_description": "Fixture home description."
+        "meta_description": "Fixture home description.",
+        "area_served": "Lorem Dolor",
+        "opening_hours": [
+          { "day": "Monday", "opens": "09:00", "closes": "18:00" },
+          { "day": "Saturday", "opens": "9.30am", "closes": "13:00" },
+          { "day": null, "opens": "10:00", "closes": "14:00" }
+        ],
+        "other_social_profiles": [
+          { "url": { "link_type": "Web", "url": "https://www.linkedin.com/company/fixture" } },
+          { "url": { "link_type": "Any" } }
+        ]
       }
     }
   ]

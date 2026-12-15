@@ -1,12 +1,13 @@
 ---
 // The Contact slice: title, ways to reach the Firm, and the enquiry form beside them.
 // /thank-you reuses it with its own headline, tagline and subject; extra hidden form fields go in the default slot.
-import { getHome, type Section } from "../lib/content";
+import type { Address, Section } from "../lib/content";
 import EnquiryForm from "./EnquiryForm.astro";
 
-type Props = Omit<Extract<Section, { type: "contact" }>, "type" | "menuLabel"> & { subject?: string };
-const { id, titleHTML, tagline, email, phone, address, whatsappURL, subject = "Enquiry from the website" } = Astro.props;
-const { instagramURL } = await getHome();
+type Props = Omit<Extract<Section, { type: "contact" }>, "type" | "menuLabel" | "address"> & { address?: Address; subject?: string };
+const { id, titleHTML, tagline, email, phone, address, instagramURL, whatsappURL, subject = "Enquiry from the website" } = Astro.props;
+// One line, in the usual Indian order: street, city, state and PIN, country. Empty parts are skipped.
+const addressLine = address ? [address.street, address.city, `${address.state} ${address.postalCode}`.trim(), address.country].filter(Boolean).join(", ") : "";
 ---
 
 <section class="contact" id={id}>
@@ -19,7 +20,7 @@ const { instagramURL } = await getHome();
       {email && <div><dt class="label muted">Email</dt><dd><a href={`mailto:${email}`}>{email}</a></dd></div>}
       {phone && <div><dt class="label muted">Phone</dt><dd><a href={`tel:${phone.replace(/[^\d+]/g, "")}`}>{phone}</a></dd></div>}
       {whatsappURL && <div><dt class="label muted">WhatsApp</dt><dd><a href={whatsappURL}>Message us on WhatsApp</a></dd></div>}
-      {address && <div><dt class="label muted">Address</dt><dd>{address}</dd></div>}
+      {addressLine && <div><dt class="label muted">Address</dt><dd>{addressLine}</dd></div>}
       {instagramURL && <div><dt class="label muted">Instagram</dt><dd><a href={instagramURL}>Follow us on Instagram</a></dd></div>}
     </dl>
     <EnquiryForm id={id} subject={subject} email={email} whatsappURL={whatsappURL}><slot /></EnquiryForm>

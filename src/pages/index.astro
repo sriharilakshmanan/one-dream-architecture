@@ -12,9 +12,39 @@ import Webinars from "../components/Webinars.astro";
 
 const home = await getHome();
 const contactId = home.sections.find((s) => s.type === "contact")?.id;
+const c = home.contact;
+// The firm for search engines (schema.org); empty Prismic fields drop out, as JSON.stringify skips undefined.
+const profiles = [c?.instagramURL, ...home.otherProfileURLs].filter(Boolean);
+const business = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "One Dream Architecture",
+  url: new URL("/", Astro.site).href,
+  image: new URL("/og.png", Astro.site).href,
+  description: home.meta.description || undefined,
+  telephone: c?.phone || undefined,
+  email: c?.email || undefined,
+  address: c && Object.values(c.address).some(Boolean)
+    ? {
+        "@type": "PostalAddress",
+        streetAddress: c.address.street || undefined,
+        addressLocality: c.address.city || undefined,
+        addressRegion: c.address.state || undefined,
+        postalCode: c.address.postalCode || undefined,
+        addressCountry: c.address.country || undefined,
+      }
+    : undefined,
+  areaServed: home.areaServed || undefined,
+  openingHoursSpecification: home.openingHours.length
+    ? home.openingHours.map((h) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: h.day, opens: h.opens, closes: h.closes }))
+    : undefined,
+  sameAs: profiles.length ? profiles : undefined,
+};
 ---
 
 <Page meta={home.meta}>
+  {/* \u003c keeps a "</script>" typed in Prismic from closing the tag. */}
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(business).replaceAll("<", "\\u003c")} />
   <header>
     <a class="brand" href="/"><img src={lockup.src} alt="One Dream Architecture" /></a>
     {contactId && <a class="btn cta" href={`#${contactId}`}>Start a project</a>}
