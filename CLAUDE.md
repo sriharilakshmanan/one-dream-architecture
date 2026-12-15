@@ -1,3 +1,7 @@
+## Project
+
+@README.md
+
 ## Agent skills
 
 ### Issue tracker
