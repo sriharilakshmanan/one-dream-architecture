@@ -85,3 +85,25 @@ test("robots.txt points to the sitemap, which lists the indexable pages only", a
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   expect(urls).toEqual(["https://onedreamarchitecture.com/", "https://onedreamarchitecture.com/privacy-policy"]);
 });
+
+test("indexed pages name their clean URL as canonical; noindex pages name none", async ({ page }) => {
+  await page.goto("/privacy-policy");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://onedreamarchitecture.com/privacy-policy");
+
+  await page.goto("/no-such-page");
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+});
+
+test("the home page describes the firm to search engines with its Prismic contact details", async ({ page }) => {
+  await page.goto("/");
+  const business = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+
+  expect(business).toMatchObject({ "@type": "ProfessionalService", name: "One Dream Architecture", url: "https://onedreamarchitecture.com/" });
+  expect(business.telephone).toMatch(/^\+91 00000 0000\d$/);
+  // The first Contact slice (hidden here) leaves State and Country empty, so they're left out.
+  expect(business.address).toEqual({ "@type": "PostalAddress", streetAddress: "Ipsum dolor 34", addressLocality: "Amet", postalCode: "600002" });
+  expect(business.areaServed).toBe("Lorem Dolor");
+  // Rows with a mistyped time or no day are left out.
+  expect(business.openingHoursSpecification).toEqual([{ "@type": "OpeningHoursSpecification", dayOfWeek: "Monday", opens: "09:00", closes: "18:00" }]);
+  expect(business.sameAs).toEqual(["https://www.instagram.com/fixture/", "https://www.linkedin.com/company/fixture"]);
+});

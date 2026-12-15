@@ -57,18 +57,57 @@
             "placeholder": "the phone number with country code"
           }
         },
-        "address": {
-          "type": "Text",
-          "config": {
-            "label": "Address",
-            "placeholder": ""
-          }
-        },
         "whatsapp_number": {
           "type": "Text",
           "config": {
             "label": "WhatsApp Number",
             "placeholder": "the WhatsApp number with country code"
+          }
+        },
+        "instagram_url": {
+          "type": "Link",
+          "config": {
+            "label": "Instagram URL",
+            "placeholder": "",
+            "select": null,
+            "allowTargetBlank": true,
+            "allowText": false,
+            "repeat": false
+          }
+        },
+        "street_address": {
+          "type": "Text",
+          "config": {
+            "label": "Street Address",
+            "placeholder": ""
+          }
+        },
+        "city": {
+          "type": "Text",
+          "config": {
+            "label": "City",
+            "placeholder": ""
+          }
+        },
+        "state": {
+          "type": "Text",
+          "config": {
+            "label": "State",
+            "placeholder": ""
+          }
+        },
+        "postal_code": {
+          "type": "Text",
+          "config": {
+            "label": "Postal Code",
+            "placeholder": ""
+          }
+        },
+        "country": {
+          "type": "Text",
+          "config": {
+            "label": "Country",
+            "placeholder": ""
           }
         }
       }

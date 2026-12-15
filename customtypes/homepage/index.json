@@ -20,17 +20,6 @@
           "placeholder": "the supporting tagline that's besides/below the headline"
         }
       },
-      "instagram_url": {
-        "type": "Link",
-        "config": {
-          "label": "Instagram URL",
-          "placeholder": "link to the instagram profile",
-          "select": null,
-          "allowTargetBlank": true,
-          "allowText": false,
-          "repeat": false
-        }
-      },
       "slices": {
         "type": "Slices",
         "fieldset": "Slice Zone",
@@ -71,6 +60,72 @@
         "config": {
           "label": "Meta Description",
           "placeholder": "A brief summary of the page"
+        }
+      },
+      "area_served": {
+        "type": "Text",
+        "config": {
+          "label": "Area Served",
+          "placeholder": "Where we take projects (e.g. Tamil Nadu)"
+        }
+      },
+      "opening_hours": {
+        "type": "Group",
+        "config": {
+          "label": "Opening Hours",
+          "repeat": true,
+          "fields": {
+            "day": {
+              "type": "Select",
+              "config": {
+                "label": "Day",
+                "placeholder": "",
+                "options": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday"
+                ]
+              }
+            },
+            "opens": {
+              "type": "Text",
+              "config": {
+                "label": "Opens",
+                "placeholder": "Opens in HH:MM, 24-hour format (e.g. 09:00)"
+              }
+            },
+            "closes": {
+              "type": "Text",
+              "config": {
+                "label": "Closes",
+                "placeholder": "Closes in HH:MM, 24-hour format (e.g. 18:00)"
+              }
+            }
+          }
+        }
+      },
+      "other_social_profiles": {
+        "type": "Group",
+        "config": {
+          "label": "Other Social Profiles",
+          "repeat": true,
+          "fields": {
+            "url": {
+              "type": "Link",
+              "config": {
+                "label": "URL",
+                "placeholder": "",
+                "select": null,
+                "allowTargetBlank": false,
+                "allowText": false,
+                "repeat": false
+              }
+            }
+          }
         }
       }
     }

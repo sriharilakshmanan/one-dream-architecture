@@ -89,7 +89,8 @@ test("contact details come from the home page's first Contact slice, shown or no
   await expect(contact.getByRole("link", { name: "ipsum@example.com" }).first()).toHaveAttribute("href", "mailto:ipsum@example.com");
   await expect(contact.getByRole("link", { name: "+91 00000 00004" })).toHaveAttribute("href", "tel:+910000000004");
   await expect(contact.getByRole("link", { name: "Message us on WhatsApp" })).toHaveAttribute("href", "https://wa.me/910000000005");
-  await expect(contact).toContainText("Ipsum dolor 34, Amet 600002");
+  await expect(contact).toContainText("Ipsum dolor 34, Amet, 600002");
+  await expect(contact.getByRole("link", { name: "Follow us on Instagram" })).toHaveAttribute("href", "https://www.instagram.com/fixture/");
 
   const form = page.getByRole("form", { name: "Enquiry" });
   await form.getByRole("radio", { name: "Architecture" }).check();

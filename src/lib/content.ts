@@ -18,8 +18,13 @@ type ContactSlice = prismic.SharedSlice<
       tagline: prismic.KeyTextField;
       email: prismic.KeyTextField;
       phone: prismic.KeyTextField;
-      address: prismic.KeyTextField;
       whatsapp_number: prismic.KeyTextField;
+      instagram_url: prismic.LinkField;
+      street_address: prismic.KeyTextField;
+      city: prismic.KeyTextField;
+      state: prismic.KeyTextField;
+      postal_code: prismic.KeyTextField;
+      country: prismic.KeyTextField;
     }
   >
 >;
@@ -28,9 +33,11 @@ type HomeDocument = prismic.PrismicDocument<
   {
     hero_headline: prismic.RichTextField;
     hero_tagline: prismic.KeyTextField;
-    instagram_url: prismic.LinkField;
     meta_title: prismic.KeyTextField;
     meta_description: prismic.KeyTextField;
+    area_served: prismic.KeyTextField;
+    opening_hours: prismic.GroupField<{ day: prismic.SelectField<Day>; opens: prismic.KeyTextField; closes: prismic.KeyTextField }>;
+    other_social_profiles: prismic.GroupField<{ url: prismic.LinkField }>;
     slices: prismic.SliceZone<ProjectsSlice | ContactSlice | ServicesSlice | AboutSlice | ClientsSlice | WebinarsSlice>;
   },
   "homepage"
@@ -121,8 +128,11 @@ export type Policy = {
 export type Home = {
   heroHeadlineHTML: string;
   heroTagline: string;
-  instagramURL: string | null;
   meta: Meta;
+  /** For search engines: where the Firm takes projects, its hours, and its profiles beyond Instagram. */
+  areaServed: string;
+  openingHours: OpeningHours[];
+  otherProfileURLs: string[];
   sections: Section[];
   /** The first Contact slice, shown on the page or not; /thank-you takes its details from here. */
   contact: Contact | null;
@@ -198,12 +208,26 @@ export type Project = {
   landscape: boolean;
 };
 
+type Day = "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday" | "Sunday";
+
+/** One open day; `opens` and `closes` are 24-hour HH:MM. */
+export type OpeningHours = { day: Day; opens: string; closes: string };
+
+// Hours are typed by hand: a row without a day or with a time not in HH:MM is left out rather than misread.
+const hhmm = (t: string | null): t is string => !!t && /^([01]\d|2[0-3]):[0-5]\d$/.test(t.trim());
+const openingHours = (rows: HomeDocument["data"]["opening_hours"]): OpeningHours[] =>
+  rows.flatMap((r) => (r.day && hhmm(r.opens) && hhmm(r.closes) ? [{ day: r.day, opens: r.opens.trim(), closes: r.closes.trim() }] : []));
+
+/** Each part as entered; any may be empty. */
+export type Address = { street: string; city: string; state: string; postalCode: string; country: string };
+
 export type Contact = {
   titleHTML: string;
   tagline: string;
   email: string;
   phone: string;
-  address: string;
+  address: Address;
+  instagramURL: string | null;
   /** A wa.me link, or null when no WhatsApp number is set. */
   whatsappURL: string | null;
 };
@@ -213,7 +237,8 @@ const toContact = ({ primary: p }: ContactSlice): Contact => ({
   tagline: p.tagline ?? "",
   email: p.email ?? "",
   phone: p.phone ?? "",
-  address: p.address ?? "",
+  instagramURL: prismic.asLink(p.instagram_url),
+  address: { street: p.street_address ?? "", city: p.city ?? "", state: p.state ?? "", postalCode: p.postal_code ?? "", country: p.country ?? "" },
   whatsappURL: p.whatsapp_number ? `https://wa.me/${p.whatsapp_number.replace(/\D/g, "")}` : null,
 });
 
@@ -240,8 +265,10 @@ export const getHome = once(async (): Promise<Home> => {
   return {
     heroHeadlineHTML: headingsHTML(doc.data.hero_headline),
     heroTagline: doc.data.hero_tagline ?? "",
-    instagramURL: prismic.asLink(doc.data.instagram_url),
     meta: toMeta(doc.data),
+    areaServed: doc.data.area_served ?? "",
+    openingHours: openingHours(doc.data.opening_hours),
+    otherProfileURLs: doc.data.other_social_profiles.flatMap((p) => prismic.asLink(p.url) ?? []),
     sections: sections(doc.data.slices),
     contact: contact ? toContact(contact) : null,
   };
